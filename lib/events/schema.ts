@@ -74,12 +74,20 @@ const sections = z.discriminatedUnion("type", [
     type: z.literal("schedule"),
     items: z
       .array(
-        z.object({
-          time: copy,
-          title: copy,
-          description: copy.optional(),
-          resources: z.array(resource).optional(),
-        }),
+        z
+          .object({
+            time: copy,
+            title: copy,
+            description: copy.optional(),
+            startsOn: z.iso.date().optional(),
+            endsOn: z.iso.date().optional(),
+            resources: z.array(resource).optional(),
+          })
+          .refine(
+            (item) =>
+              !item.endsOn || (item.startsOn && item.startsOn <= item.endsOn),
+            "A schedule item's end date needs an earlier or equal start date",
+          ),
       )
       .min(1),
   }),
@@ -198,7 +206,8 @@ export const eventSchema = z
       "postponed",
       "cancelled",
     ]),
-    visibility: z.enum(["draft", "published"]).default("draft"),
+    // Unlisted pages open by link but stay out of listings and search engines.
+    visibility: z.enum(["draft", "unlisted", "published"]).default("draft"),
     color: z.enum(["blue", "green", "yellow", "red"]),
     date: z
       .object({
@@ -257,8 +266,8 @@ export const eventSchema = z
       if (new Set(values).size !== values.length)
         issue(`Duplicate ${path} IDs`, [path]);
     };
-    if (event.visibility === "published" && !event.media.length)
-      issue("Published events need at least one carousel slide", ["media"]);
+    if (event.visibility !== "draft" && !event.media.length)
+      issue("Public pages need at least one carousel slide", ["media"]);
     unique(
       event.media.map((item) => item.id),
       "media",

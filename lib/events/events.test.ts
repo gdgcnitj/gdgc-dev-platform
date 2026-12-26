@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import {
   allEvents,
+  eventPages,
   getEvent,
   getEventById,
   getFeaturedEvents,
@@ -15,6 +16,7 @@ import {
   eventProblems,
   eventSummary,
   eventTime,
+  isCurrentItem,
   registrationStatus,
   visibleSections,
 } from "./helpers";
@@ -351,4 +353,60 @@ test("archive summaries do not serialize full challenge specifications", () => {
   assert.equal("sections" in summary, false);
   assert.equal(summary.media.length, 1);
   assert.equal("website" in eventSummary(getEvent("hackmol")!), false);
+});
+
+test("unlisted events open by link but stay out of every listing", () => {
+  const event = getEvent("winter-with-murphy")!;
+  assert.equal(event.visibility, "unlisted");
+  assert.equal(getEventById(event.id), event);
+  assert.ok(eventPages.includes(event));
+  assert.equal(allEvents.includes(event), false);
+  assert.equal(getFeaturedEvents().includes(event), false);
+  assert.equal(canRegister(event), false);
+  for (const slide of event.media)
+    assert.equal(existsSync(`public${slide.src}`), true, slide.src);
+  assert.equal(
+    eventSchema.safeParse({ ...event, media: [], coverId: undefined }).success,
+    false,
+  );
+});
+
+test("the schedule marks one current week, using the event's timezone", () => {
+  const event = getEvent("winter-with-murphy")!;
+  const weeks = event.sections.find((section) => section.id === "schedule");
+  assert.ok(weeks?.type === "schedule");
+  const current = (time: string) =>
+    weeks.items.flatMap((item, index) =>
+      isCurrentItem(event, item, Date.parse(time)) ? [index + 1] : [],
+    );
+  assert.deepEqual(current("2026-12-26T23:59:59+05:30"), []);
+  assert.deepEqual(current("2026-12-27T00:00:00+05:30"), [1]);
+  assert.deepEqual(current("2027-01-02T23:59:59+05:30"), [1]);
+  assert.deepEqual(current("2027-01-03T00:00:00+05:30"), [2]);
+  assert.deepEqual(current("2027-01-16T23:59:59+05:30"), [3]);
+  assert.deepEqual(current("2027-01-17T00:00:00+05:30"), []);
+  const week = weeks.items[0];
+  const now = Date.parse("2026-12-28T12:00:00+05:30");
+  assert.equal(isCurrentItem({ ...event, status: "cancelled" }, week, now), false);
+  assert.equal(isCurrentItem(event, { endsOn: "2027-01-02" }, now), false);
+});
+
+test("schedule items reject an end date without a valid start date", () => {
+  const event = workshop();
+  const parse = (dates: object) =>
+    eventSchema.safeParse({
+      ...event,
+      sections: [
+        {
+          id: "plan",
+          type: "schedule",
+          title: "Plan",
+          items: [{ time: "Week 1", title: "Start", ...dates }],
+        },
+      ],
+    }).success;
+  assert.equal(parse({}), true);
+  assert.equal(parse({ startsOn: "2027-01-10" }), true);
+  assert.equal(parse({ endsOn: "2027-01-10" }), false);
+  assert.equal(parse({ startsOn: "2027-01-10", endsOn: "2027-01-09" }), false);
 });

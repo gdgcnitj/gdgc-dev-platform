@@ -16,7 +16,7 @@ import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
 import { InductionDeadline } from "@/components/inductions/deadline";
 import { Button } from "@/components/ui/button";
-import { allEvents, getEvent, getRelatedEvents } from "@/lib/content/events";
+import { eventPages, getEvent, getRelatedEvents } from "@/lib/content/events";
 import {
   canRegister,
   eventDate,
@@ -31,13 +31,19 @@ type Props = { params: Promise<{ id: string }> };
 export const revalidate = 60;
 
 export function generateStaticParams() {
-  return allEvents.map((event) => ({ id: event.slug }));
+  return eventPages.map((event) => ({ id: event.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const event = getEvent((await params).id);
   return event
-    ? { title: `${event.title} · GDGC NITJ`, description: event.summary }
+    ? {
+        title: `${event.title} · GDGC NITJ`,
+        description: event.summary,
+        ...(event.visibility === "unlisted" && {
+          robots: { index: false, follow: false },
+        }),
+      }
     : {};
 }
 

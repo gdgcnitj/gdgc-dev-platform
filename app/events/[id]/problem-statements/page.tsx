@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { ProblemStatementsView } from "@/components/events/problem-statements-view";
 import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
-import { allEvents, getEvent } from "@/lib/content/events";
+import { eventPages, getEvent } from "@/lib/content/events";
 import { getProblemStatements } from "@/lib/content/problem-statements";
 
 type Props = { params: Promise<{ id: string }> };
 
 export function generateStaticParams() {
-  return allEvents
+  return eventPages
     .filter((event) => getProblemStatements(event.id))
     .map((event) => ({ id: event.slug }));
 }

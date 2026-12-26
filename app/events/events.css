@@ -305,6 +305,14 @@
   border-radius: 50%;
   margin-bottom: 16px;
 }
+.event-speaker-initials {
+  display: grid;
+  place-items: center;
+  background: var(--club-tone-soft);
+  color: var(--club-ink);
+  font-size: 26px;
+  font-weight: 500;
+}
 .event-notice {
   padding: 28px;
   border: 1px solid var(--club-line);
@@ -334,6 +342,16 @@
 .event-schedule {
   list-style: none;
   padding-left: 0;
+}
+.event-schedule-now {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: var(--club-action);
+  color: var(--club-paper);
+  font-size: 12px;
+  font-weight: 500;
 }
 .event-schedule .event-resource-link {
   justify-content: flex-start;

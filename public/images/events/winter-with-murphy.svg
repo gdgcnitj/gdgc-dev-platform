@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <clipPath id="bell"><path d="M-84 62C-38 62 -34 -70 0 -70C34 -70 38 62 84 62Z"/></clipPath>
+    <g id="flake" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path id="arm" d="M0 0V-34M-9 -30L0 -21L9 -30"/>
+      <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" rx="32" fill="#F8F9FA"/>
+  <path stroke="#E5E7EB" d="M0 100H1600M0 200H1600M0 300H1600M0 400H1600M0 500H1600M0 600H1600M0 700H1600M0 800H1600M100 0V900M200 0V900M300 0V900M400 0V900M500 0V900M600 0V900M700 0V900M800 0V900M900 0V900M1000 0V900M1100 0V900M1200 0V900M1300 0V900M1400 0V900M1500 0V900"/>
+  <path d="M632 512L556 392M800 520V372M968 512L1044 392M350 560C420 640 455 650 520 652M1080 652C1145 650 1180 640 1250 560" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 14"/>
+  <g stroke="#222" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(508 240) rotate(-5)">
+      <rect x="-126" y="-122" width="252" height="244" rx="28" fill="#D2E3FC"/>
+      <path d="M-84 62C-38 62 -34 -70 0 -70C34 -70 38 62 84 62Z" fill="white"/>
+      <path d="M-24 -80H24V62H-24Z" fill="#4285F4" clip-path="url(#bell)"/>
+      <path d="M-84 62C-38 62 -34 -70 0 -70C34 -70 38 62 84 62Z"/>
+      <path d="M-96 62H96"/>
+    </g>
+    <g transform="translate(800 222) rotate(2)">
+      <rect x="-126" y="-122" width="252" height="244" rx="28" fill="#CEEAD6"/>
+      <path d="M-68 -78H-90V78H-68M68 -78H90V78H68"/>
+      <g fill="white"><circle cy="-48" r="15"/><circle cx="48" cy="-48" r="15"/><circle cx="-48" r="15"/><circle cx="48" r="15"/><circle cx="-48" cy="48" r="15"/><circle cy="48" r="15"/></g>
+      <g fill="#34A853"><circle cx="-48" cy="-48" r="15"/><circle r="15"/><circle cx="48" cy="48" r="15"/></g>
+    </g>
+    <g transform="translate(1092 240) rotate(5)">
+      <rect x="-126" y="-122" width="252" height="244" rx="28" fill="#FEEFC3"/>
+      <g transform="rotate(-24)"><ellipse rx="100" ry="78" fill="white"/><ellipse rx="70" ry="52"/><ellipse rx="38" ry="26" fill="#FBBC05"/></g>
+      <path d="M-92 -46L-58 38L-40 -22L4 2" stroke="#EA4335" stroke-width="7"/>
+      <g fill="white"><circle cx="-92" cy="-46" r="9"/><circle cx="-58" cy="38" r="9"/><circle cx="-40" cy="-22" r="9"/></g>
+      <circle cx="4" cy="2" r="10" fill="#EA4335"/>
+    </g>
+    <path d="M536 566V782C640 758 744 764 800 806C856 764 960 758 1064 782V566Z" fill="#4285F4"/>
+    <path d="M800 578C742 532 646 526 560 546V756C646 736 742 742 800 786Z" fill="white"/>
+    <path d="M800 578C858 532 954 526 1040 546V756C954 736 858 742 800 786Z" fill="white"/>
+    <path d="M604 592C658 584 712 590 756 610M604 634C658 626 712 632 756 652M604 676C642 670 680 672 712 682"/>
+    <path d="M850 690C894 676 904 598 926 596C948 594 958 668 1000 668M846 704C894 688 948 682 1002 688"/>
+    <path d="M976 534V604L994 588L1012 606V539" fill="#EA4335"/>
+    <g transform="translate(226 450) rotate(-6)">
+      <rect x="-112" y="-128" width="224" height="256" rx="28" fill="#FAD2CF"/>
+      <rect x="-64" y="-88" width="128" height="172" rx="14" fill="white"/>
+      <path d="M-24 -36C-24 -66 26 -66 26 -34C26 -10 0 -12 0 12M0 34V35" stroke-width="8"/>
+      <path d="M-36 60H36"/>
+      <path d="M46 92L56 58L112 2L136 26L80 82Z" fill="#FBBC05"/><path d="M56 58L80 82M98 16L122 40"/>
+    </g>
+    <g transform="translate(1374 450) rotate(6)">
+      <rect x="-112" y="-128" width="224" height="256" rx="28" fill="#D2E3FC"/>
+      <path d="M-58 -78H58C70 -78 78 -70 78 -58V26C78 38 70 46 58 46H-2L-40 80V46H-58C-70 46 -78 38 -78 26V-58C-78 -70 -70 -78 -58 -78Z" fill="white"/>
+      <path d="M-34 -14L-8 12L38 -40" stroke="#34A853" stroke-width="9"/>
+    </g>
+  </g>
+  <g stroke="#4285F4"><use href="#flake" transform="translate(150 178)"/><use href="#flake" transform="translate(1300 160) scale(.8)"/><use href="#flake" transform="translate(1430 752)"/><use href="#flake" transform="translate(400 780) scale(.8)"/></g>
+  <g stroke="#34A853"><use href="#flake" transform="translate(300 140) scale(.7)"/><use href="#flake" transform="translate(1466 210) scale(.9)"/><use href="#flake" transform="translate(180 744) scale(.9)"/><use href="#flake" transform="translate(1206 780) scale(.7)"/></g>
+</svg>

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { allEvents, getEvent } from "@/lib/content/events";
+import { eventPages, getEvent } from "@/lib/content/events";
 import { eventCover, eventDate } from "@/lib/events/helpers";
 import { eventKindLabels } from "@/lib/events/labels";
 import { shareImage, shareImageSize, shareImageType } from "@/lib/share/share-image";
@@ -9,7 +9,7 @@ export const size = shareImageSize;
 export const contentType = shareImageType;
 
 export function generateStaticParams() {
-  return allEvents.map((event) => ({ id: event.slug }));
+  return eventPages.map((event) => ({ id: event.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
