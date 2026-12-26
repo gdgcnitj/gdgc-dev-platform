@@ -12,14 +12,14 @@ an admin editor or a new database schema.
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
 | `id`                        | Permanent identity used by registrations; never rename an existing ID                             |
 | `slug`                      | URL segment at `/events/<slug>`; existing URLs are preserved                                      |
-| `title`, `summary`          | Confirmed event name and short description                                                        |
+| `title`, `summary`          | Confirmed event name and a description of up to 160 characters, also shown in search results     |
 | `kind`                      | `induction`, `hackathon`, `workshop`, `bootcamp`, `meetup`, `orientation`, `festival`, or `other` |
 | `categoryLabel`             | Optional display label, such as “Workshops & contests”                                            |
 | `status`                    | `scheduled`, `live`, `completed`, `postponed`, or `cancelled`                                     |
 | `visibility`                | `draft` (default), `unlisted`, or `published`; drafts have no public page                         |
 | `color`                     | `blue`, `green`, `yellow`, or `red`                                                               |
 | `date`                      | Optional exact timestamps, calendar dates, or historical labels                                   |
-| `location`                  | Optional `mode` (`in-person`, `online`, `hybrid`), `name`, and HTTP(S) `url`                      |
+| `location`                  | Optional `mode` (`in-person`, `online`, `hybrid`), `name`, `url`, and `address` when off campus   |
 | `media`                     | Ordered carousel slides; unlisted and published events require at least one                       |
 | `coverId`                   | Optional slide ID for cards; defaults to the first slide                                          |
 | `registration`              | `none`, `internal`, or `external`; defaults to `none`                                             |

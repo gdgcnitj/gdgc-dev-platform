@@ -33,7 +33,7 @@ export type Department = {
   links?: ProfileLinks;
   color: BrandColor;
 };
-export type GalleryMoment = { id: string; caption?: string; image?: string };
+export type GalleryMoment = { id: string; alt: string; caption?: string; image?: string };
 
 export const socialLinks = {
   instagram: "https://www.instagram.com/gdgcnitj/",
@@ -232,11 +232,11 @@ export const departments: Department[] = departmentCatalog.map(
 );
 
 export const galleryMoments: GalleryMoment[] = [
-  { id: "life1", image: "/images/life/life1.jpg" },
-  { id: "life2", image: "/images/life/life2.jpg" },
-  { id: "life3", image: "/images/life/life3.jpg" },
-  { id: "life4", image: "/images/life/life4.jpg" },
-  { id: "life5", image: "/images/life/life5.jpg" },
+  { id: "life1", alt: "A presenter speaks to students seated at wooden desks in a lecture hall", image: "/images/life/life1.jpg" },
+  { id: "life2", alt: "A presentation at the front of a lecture theatre, seen from the back", image: "/images/life/life2.jpg" },
+  { id: "life3", alt: "Students gather around laptops at a round table", image: "/images/life/life3.jpg" },
+  { id: "life4", alt: "Students listen from long desks in a lecture hall", image: "/images/life/life4.jpg" },
+  { id: "life5", alt: "Students talk in a circle beside desks with laptops", image: "/images/life/life5.jpg" },
 ];
 
 // These answers give next steps. Confirm membership and event policies before adding them.

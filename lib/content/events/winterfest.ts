@@ -22,7 +22,7 @@ export const winterfest = defineEvent({
     {
       id: "cover",
       src: "/images/events/winterfest.jpg",
-      alt: "WinterFest event photo",
+      alt: "Students cheer and pose for a group photo in a lecture hall",
       kind: "photo",
     },
   ],

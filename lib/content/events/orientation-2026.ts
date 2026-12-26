@@ -6,7 +6,7 @@ export const orientation = defineEvent({
   title: "Orientation 2026",
   kind: "orientation",
   summary:
-    "We welcomed the incoming batch to GDG on Campus NIT Jalandhar, introducing our eight specialized domains and sharing how to build, learn, and grow with the community.",
+    "We welcomed the new batch to GDG on Campus NIT Jalandhar, introduced our eight domains, and shared how to learn and build with the community.",
   status: "completed",
   visibility: "published",
   color: "yellow",

@@ -6,7 +6,7 @@ import localFont from "next/font/local";
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-import siteIcon from "@/app/assets/gdgc.png";
+import { siteOpenGraph } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
 const googleSans = localFont({
@@ -19,13 +19,13 @@ const googleSans = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "GDGC NITJ · Learn. Build. Belong.",
-  description:
-    "Meet the GDG on Campus community at NIT Jalandhar. Explore our events, domains, student leads, and campus moments.",
-  icons: {
-    icon: siteIcon.src,
+  title: {
+    default: "GDGC NITJ · Google Developer Groups, NIT Jalandhar",
+    template: "%s · GDGC NITJ",
   },
-  openGraph: { type: "website", siteName: "GDGC NITJ", locale: "en_IN" },
+  description:
+    "The student developer community at NIT Jalandhar. See our hackathons and workshops, meet the leads of all eight domains, and find out how to join.",
+  openGraph: siteOpenGraph,
   twitter: { card: "summary_large_image" },
 };
 

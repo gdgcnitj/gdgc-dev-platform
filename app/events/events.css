@@ -701,7 +701,7 @@
   margin-top: 24px;
   gap: 4px;
 }
-.challenge-index button {
+.challenge-index a {
   display: flex;
   gap: 12px;
   align-items: baseline;
@@ -715,13 +715,13 @@
   line-height: 1.5;
   cursor: pointer;
 }
-.challenge-index button[aria-current] {
+.challenge-index a[aria-current] {
   color: var(--club-action);
   border-left-color: var(--club-action);
   background: #f0f5ff;
   font-weight: 500;
 }
-.challenge-index button:hover {
+.challenge-index a:hover {
   color: var(--club-action);
   background: var(--club-soft);
 }
@@ -861,7 +861,7 @@
   padding-top: 24px;
   border-top: 1px solid var(--club-line);
 }
-.challenge-pagination button {
+.challenge-pagination a {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -871,7 +871,7 @@
   line-height: 1.5;
   cursor: pointer;
 }
-.challenge-pagination button:last-child {
+.challenge-pagination a:last-child {
   justify-self: end;
   text-align: right;
 }
@@ -950,7 +950,7 @@
   .challenge-pagination {
     gap: 16px;
   }
-  .challenge-pagination button {
+  .challenge-pagination a {
     font-size: 13px;
   }
 }

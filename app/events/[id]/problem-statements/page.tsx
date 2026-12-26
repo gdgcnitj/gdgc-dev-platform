@@ -5,6 +5,8 @@ import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
 import { eventPages, getEvent } from "@/lib/content/events";
 import { getProblemStatements } from "@/lib/content/problem-statements";
+import { eventPath } from "@/lib/events/helpers";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -24,8 +26,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `Problem Statements · ${event.title} · GDGC NITJ`,
-    description: problemData.description,
+    ...pageMetadata({
+      title: `${event.title} problem statements`,
+      description: problemData.description,
+      path: `${eventPath(event)}/problem-statements`,
+    }),
+    ...(event.visibility === "unlisted" && {
+      robots: { index: false, follow: false },
+    }),
   };
 }
 

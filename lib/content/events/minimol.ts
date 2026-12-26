@@ -6,7 +6,7 @@ export const minimol = defineEvent({
   title: "MiniMol",
   kind: "hackathon",
   summary:
-    "MiniMol featured an intensive 8-hour development round in which participating teams conceptualized, designed, and developed functional prototypes and MVPs evaluated by mentors and judges.",
+    "An 8-hour hackathon where teams designed and built working prototypes, evaluated by mentors and judges.",
   status: "completed",
   visibility: "published",
   color: "yellow",

@@ -234,6 +234,8 @@ export const eventSchema = z
       .object({
         mode: z.enum(["in-person", "online", "hybrid"]),
         name: copy.optional(),
+        // Only for events away from campus. Search engines read it.
+        address: copy.optional(),
         url: webUrl.optional(),
       })
       .optional(),

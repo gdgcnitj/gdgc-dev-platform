@@ -125,7 +125,8 @@ When current leads graduate, add them to `alumni` with their batch and departmen
 ## Gallery
 
 Add items to `galleryMoments`.
-Each item needs a unique `id` and a short `caption`.
+Each item needs a unique `id` and an `alt` that says what the photo shows.
+Add a short `caption` only when it tells visitors something more.
 Set `image` when its photo is ready.
 The first item uses the large frame. The other four use the smaller frames.
 On phones, the first item is full width and the others use two columns.
