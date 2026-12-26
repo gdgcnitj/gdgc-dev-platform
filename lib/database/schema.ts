@@ -72,6 +72,8 @@ export const appDevResponse = pgTable("app_dev_response", {
 	createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).defaultNow().notNull(),
 });
 
+// The four tables below belonged to member sign-in, which has been removed.
+// They stay here so that drizzle-kit does not generate a migration that drops them.
 export const verification = pgTable("verification", {
 	id: text().primaryKey().notNull(),
 	identifier: text().notNull(),

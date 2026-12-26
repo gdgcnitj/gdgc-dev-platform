@@ -37,7 +37,7 @@ function ViewerPhoto({ photo }: { photo: GalleryMoment }) {
           >
             <MediaFrame
               src={item.image}
-              alt={item.caption ?? "Community photo"}
+              alt={item.alt}
               label="Community photo"
               className="club-viewer-photo"
               sizes="(max-width: 700px) 100vw, 90vw"
@@ -84,10 +84,10 @@ export function GalleryGrid({ moments }: { moments: GalleryMoment[] }) {
           const frame = (
             <MediaFrame
               src={moment.image}
-              alt={moment.caption ?? "Community photo"}
+              alt={moment.alt}
               label="Community photo"
               className="club-gallery-photo"
-              sizes={index < 2 ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 50vw, 33vw"}
+              sizes={index ? "(max-width: 700px) 50vw, 25vw" : "(max-width: 700px) 100vw, 50vw"}
             />
           );
           const open = (current: HTMLElement) => {
@@ -100,7 +100,7 @@ export function GalleryGrid({ moments }: { moments: GalleryMoment[] }) {
                 <a
                   href={moment.image}
                   className="club-gallery-open"
-                  aria-label={moment.caption ? `View photo: ${moment.caption}` : "View photo"}
+                  aria-label={`View photo: ${moment.alt}`}
                   aria-haspopup="dialog"
                   onClick={(event) => {
                     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -115,7 +115,7 @@ export function GalleryGrid({ moments }: { moments: GalleryMoment[] }) {
                 <button
                   type="button"
                   className="club-gallery-open"
-                  aria-label={moment.caption ? `View photo: ${moment.caption}` : "View photo"}
+                  aria-label={`View photo: ${moment.alt}`}
                   aria-haspopup="dialog"
                   onClick={(event) => open(event.currentTarget)}
                 >

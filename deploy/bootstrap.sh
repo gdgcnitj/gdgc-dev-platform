@@ -8,7 +8,7 @@ if [[ "$(id -u)" -ne 0 ]]; then
 fi
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-NODE_VERSION=v22.23.3
+NODE_VERSION=v26.15.1
 REPO_URL="https://github.com/gdgcnitj/gdgc-dev-platform.git"
 APP_ROOT=/var/www/gdgc
 SRC="${APP_ROOT}/src"
@@ -40,10 +40,10 @@ install -d -o root -g root -m 755 /etc/ssh/authorized_keys
 
 if [[ ! -f /etc/gdgc/env ]]; then
   umask 077
-  auth_secret="$(openssl rand -base64 32)"
+  hash_secret="$(openssl rand -base64 32)"
   cat > /etc/gdgc/env << EOF
 NODE_ENV=production
-BETTER_AUTH_SECRET=${auth_secret}
+FORM_HASH_SECRET=${hash_secret}
 EOF
   umask 022
 fi

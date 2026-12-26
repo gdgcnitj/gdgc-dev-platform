@@ -2,7 +2,7 @@
 
 The GDGC NIT Jalandhar club website. A place to build digital solutions together.
 
-The app uses Next.js, TypeScript, Tailwind CSS, PostgreSQL, Drizzle, and Better Auth.
+The app uses Next.js, TypeScript, Tailwind CSS, PostgreSQL, and Drizzle.
 
 ## Start development
 

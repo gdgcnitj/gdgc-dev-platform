@@ -42,7 +42,7 @@ import { leadPhones } from "@/lib/content/inductions/contacts";
 import { DepartmentIcon } from "./department-icon";
 import { useInductionFlow } from "./flow-provider";
 import { InductionDeadline, useInductionDeadline } from "./deadline";
-import { inductionTimeLeft } from "@/lib/inductions/deadline";
+import { inductionDeadlinePassed } from "@/lib/inductions/deadline";
 
 const labels = commonQuestionLabels;
 const ordinal = ["First", "Second", "Third", "Fourth"];
@@ -268,10 +268,7 @@ export function ApplicationFlow({
 
   async function submit() {
     if (busy) return;
-    if (
-      closedByServer ||
-      (closesAt && inductionTimeLeft(closesAt, Date.now()).totalSeconds === 0)
-    ) {
+    if (closedByServer || (closesAt && inductionDeadlinePassed(closesAt))) {
       setAlert("Applications are closed. The deadline has passed.");
       return;
     }
@@ -430,13 +427,13 @@ export function ApplicationFlow({
     return (
       <div className="induction-flow">
         <div className="induction-form-surface induction-form-receipt">
-          <h2>
+          <h1>
             {status === "upcoming"
               ? "Applications open soon"
               : status === "waitlist"
                 ? "Applications are on a waitlist"
                 : "Applications are closed"}
-          </h2>
+          </h1>
           <p>Check the induction event page for the latest updates.</p>
           <Button asChild className="club-button">
             <Link href={`/events/${eventSlug}`}>

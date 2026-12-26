@@ -14,6 +14,10 @@ export function inductionTimeLeft(closesAt: string, now: number) {
   };
 }
 
+export function inductionDeadlinePassed(closesAt: string, now = Date.now()) {
+  return inductionTimeLeft(closesAt, now).totalSeconds === 0;
+}
+
 export function inductionDeadlineLabel(closesAt: string) {
   const deadline = new Date(closesAt);
   const midnight =

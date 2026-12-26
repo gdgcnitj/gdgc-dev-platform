@@ -18,8 +18,8 @@
 
 ## Project conventions
 
-- This is a Next.js App Router app using TypeScript, Tailwind CSS, Drizzle, and Better Auth.
-- Keep server-only auth and database code out of client components.
+- This is a Next.js App Router app using TypeScript, Tailwind CSS, and Drizzle.
+- Keep server-only database code out of client components.
 - Reuse existing UI primitives and the `@/` import alias where appropriate.
 - Read [the code map](docs/architecture.md) before changing a subsystem.
 - Keep credentials in environment variables and never commit local `.env` files.

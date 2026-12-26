@@ -1,12 +1,24 @@
 import Link from "next/link";
 import { getEventInduction } from "@/lib/content/inductions";
 import { DepartmentChoices } from "@/components/inductions/department-choices";
-import { canRegister, registrationStatus } from "@/lib/events/helpers";
+import {
+  canRegister,
+  isCurrentItem,
+  registrationStatus,
+} from "@/lib/events/helpers";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { eventPath } from "@/lib/events/helpers";
+import { eventStatusLabels } from "@/lib/events/labels";
 import type { ClubEvent, EventSection } from "@/lib/events/schema";
+
+function personInitials(name: string) {
+  const words = name.split(/\s+/).filter(Boolean);
+  return [words[0], words.length > 1 ? words.at(-1) : undefined]
+    .map((word) => word?.[0]?.toUpperCase() ?? "")
+    .join("");
+}
 
 function SectionContent({
   section,
@@ -73,35 +85,47 @@ function SectionContent({
     case "schedule":
       return (
         <ol className="club-timeline event-schedule">
-          {section.items.map((item, index) => (
-            <li key={`${item.title}-${index}`} className="club-timeline-item">
-              <div className="club-timeline-track" aria-hidden="true">
-                <span className="club-timeline-dot" />
-                {index < section.items.length - 1 && (
-                  <span className="club-timeline-line" />
-                )}
-              </div>
-              <div className="club-timeline-body">
-                <span className="club-timeline-time">{item.time}</span>
-                <h3 className="club-timeline-title">{item.title}</h3>
-                {item.description && (
-                  <p className="club-timeline-desc">{item.description}</p>
-                )}
-                {item.resources?.map((resource) => (
-                  <a
-                    className="event-resource-link"
-                    href={resource.url}
-                    key={resource.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {resource.title}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </li>
-          ))}
+          {section.items.map((item, index) => {
+            const current = isCurrentItem(event, item);
+            return (
+              <li
+                key={`${item.title}-${index}`}
+                className="club-timeline-item"
+                aria-current={current ? "date" : undefined}
+              >
+                <div className="club-timeline-track" aria-hidden="true">
+                  <span className="club-timeline-dot" />
+                  {index < section.items.length - 1 && (
+                    <span className="club-timeline-line" />
+                  )}
+                </div>
+                <div className="club-timeline-body">
+                  <span className="club-timeline-time">{item.time}</span>
+                  {current && (
+                    <span className="event-schedule-now">
+                      {eventStatusLabels.live}
+                    </span>
+                  )}
+                  <h3 className="club-timeline-title">{item.title}</h3>
+                  {item.description && (
+                    <p className="club-timeline-desc">{item.description}</p>
+                  )}
+                  {item.resources?.map((resource) => (
+                    <a
+                      className="event-resource-link"
+                      href={resource.url}
+                      key={resource.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {resource.title}
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
         </ol>
       );
     case "resources":
@@ -129,7 +153,7 @@ function SectionContent({
         <div className="event-detail-grid">
           {section.people.map((person) => (
             <article className="event-detail-card" key={person.name}>
-              {person.image && (
+              {person.image ? (
                 <Image
                   src={person.image}
                   alt={person.name}
@@ -137,6 +161,13 @@ function SectionContent({
                   height={80}
                   className="event-speaker-photo"
                 />
+              ) : (
+                <span
+                  className="event-speaker-photo event-speaker-initials"
+                  aria-hidden="true"
+                >
+                  {personInitials(person.name)}
+                </span>
               )}
               <h3>
                 {person.url ? (

@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { getEventById } from "@/lib/content/events";
 import { getEventInduction } from "@/lib/content/inductions";
+import { formHashSecret } from "@/lib/form-hash-secret";
 import { prepareInductionSubmission } from "@/lib/inductions/submission";
 import { storeInductionSubmission } from "@/lib/inductions/store";
 import type { InductionResult } from "@/lib/inductions/schema";
@@ -22,7 +23,7 @@ export async function submitInductionApplication(
     };
   const prepared = prepareInductionSubmission(event, cycle, input);
   if (!prepared.ok) return prepared;
-  const secret = process.env.BETTER_AUTH_SECRET;
+  const secret = formHashSecret();
   if (!secret || !process.env.DATABASE_URL)
     return {
       ok: false,

@@ -14,7 +14,7 @@ export const bootcamp = defineEvent({
     {
       id: "cover",
       src: "/images/events/bootcamp.jpg",
-      alt: "Bootcamp event photo",
+      alt: "A video call with participants beside a shared screen",
       kind: "photo",
     },
   ],

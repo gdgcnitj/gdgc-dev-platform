@@ -23,10 +23,10 @@ The implementation uses original artwork and this club's content.
 | --- | --- | --- |
 | Hero | Introduce the club and its purpose | White field with a faint grid, large sans-serif heading, two actions, animated flat artwork |
 | Department strip | Divide the hero from the sections | Tilted dark band with the eight department names scrolling slowly |
-| Our events | Show upcoming and past events | Blue grid field, compact announcement state, featured confirmed events, and a photo archive |
-| Departments and leads | Show all eight departments and their leads | Yellow grid field with a slanted top edge. Portrait first, then name, domain, and short description |
-| Faculty coordinators | Show the faculty who coordinate the chapter | Light gray field after the student leads. Two centered cards: portrait, name, title, and email |
-| Gallery | Show life in the community | Green grid field with a slanted top edge. Two wide photos and three smaller photos on desktop |
+| Our events | Show upcoming and past events | Blue grid field, one large event card first, smaller cards after it, and a slim note when nothing is scheduled |
+| Departments and leads | Show all eight departments and their leads | Yellow grid field with a slanted top edge. Portrait first, then name, domain, short description, and profile links |
+| Faculty coordinators | Show the faculty who coordinate the chapter | Light gray field after the student leads. Heading on the left, two cards on the right: portrait, name, title, and email |
+| Gallery | Show life in the community | Green grid field with a slanted top edge. One large photo beside four smaller photos |
 | Common questions | Answer questions about taking part | Light gray field before the footer with native disclosure controls |
 | Footer | Give visitors a next step and key links | Plain dark panel with the invitation, club identity, social channels, and grouped links |
 
@@ -34,8 +34,10 @@ The implementation uses original artwork and this club's content.
 
 Give each section one field color: blue, yellow, green, light gray, then `#222222`.
 Draw a faint white grid on each field.
-Put headings, cards, and body text on white surfaces.
-White text on brand blue or green only passes contrast at large sizes.
+Set the main heading of a colored section directly on its field, aligned left (`SectionHeading`).
+Use white headings on blue and `#222222` headings on yellow, green, and gray.
+Put cards, buttons, small headings, and body text on white surfaces.
+White text on brand blue only passes contrast at large sizes.
 On yellow, use `#222222` text.
 Divide fields with the tilted department strip and slanted top edges.
 
@@ -58,14 +60,15 @@ Show its name beside the icon or color marker.
 
 ## Type
 
-Use Google Sans for the home page and shared navigation.
+Use Google Sans on every page. It is the only font the site loads.
 The local Latin font file is in `app/fonts/google-sans/`.
 Keep its source note and license with the file.
-The existing fonts remain available to the other app pages.
 
 Use responsive headings.
 The hero reaches `88px` on a wide screen.
-Section headings reach `52px`.
+Section headings on a color field reach `68px`. Other section headings reach `52px`.
+Use `13px` or more for all text.
+Use sentence case for headings, labels, and buttons.
 Use normal tracking for body text and controls.
 Use tighter tracking for large headings.
 The supplied board gives reference sizes. It is not the mobile type scale.
@@ -95,7 +98,8 @@ Turn off all nonessential motion when the visitor prefers reduced motion.
 Show selected events in a spotlight, then confirmed upcoming and recent events.
 Feature placement is independent of whether an event is upcoming or completed.
 Link to `/events` for the full searchable archive.
-If neither a featured nor an upcoming event exists, show a compact announcement strip.
+Make the first card large. When nothing is featured or upcoming, that is the most recent event.
+If nothing is scheduled, say so in one line below the events, with a link to Instagram.
 Add a date and venue only after they are confirmed.
 Give the photo most of the card; clamp archive descriptions to two lines.
 Event pages share a title and status, essential details, a prominent photo
@@ -105,8 +109,12 @@ competition sections. Completed events prioritize recaps and useful materials.
 Problem statements use a compact index and a document reading pane, with a
 statement selector on phones. Keep headings restrained and specifications in
 plain tables. Event cards share one media ratio, one local page link, and aligned
-actions; external event sites belong on the event page. Show lifecycle notices
+actions; external event sites belong on the event page. The title link covers the
+whole card, so each card has one link. On phones, smaller cards become rows with
+the photo on the left. Show lifecycle notices
 only when useful, such as a live, postponed, or cancelled event.
+Each event page ends with up to three other events.
+On wide screens the section links stay in view and mark the current section.
 See [the event content guide](event-content.md).
 Published events need at least one supplied poster, illustration, or photo.
 Event headers, reading areas, and application forms use solid surfaces. Keep grid
@@ -118,8 +126,8 @@ Do not use a draft event description as a record of what happened.
 ### Departments and leads
 
 Give all eight leads the same card layout.
-Use four columns on wide screens and two columns on smaller screens.
-Use one column below `380px`.
+Use four columns down to `701px` and two columns on phones.
+On phones, show the three co-leads as a list with the portrait on the left.
 Do not put leads in an automatic carousel.
 Use line icons for departments and initials until portraits are available.
 Keep each portrait beside its name in the reading order.
@@ -131,13 +139,13 @@ Place this section after Departments and leads, on its own light gray field.
 Keep the cards plain: a square portrait, the name, the academic title, and the email.
 The name links to the institute faculty profile.
 Say the department once in the section introduction.
-Keep two narrow columns centered on every screen size.
+Keep two columns on every screen size.
 
 ### Gallery
 
 Show community photos and brief captions.
 Keep the gallery separate from event registration and event recaps.
-Use two wide photos above three smaller photos on desktop.
+Use one large photo beside four smaller photos on desktop and tablets.
 Use one wide photo above a two-column grid on phones.
 Do not number the captions.
 
@@ -151,6 +159,9 @@ The footer uses the layout structure from `~/git/layr/landing/components/layout/
 Keep the Google type and colors used by this site.
 Place the join invitation above the club identity and grouped navigation links.
 Use the existing Instagram channel for contact until a joining route is confirmed.
+Give an answer a link when a page or channel covers the next step.
+Make every control at least `40px` tall on phones.
+Hide decorative drawings when the layout becomes one column and they push content down.
 Use a mobile menu with a clear open and close control.
 Close the menu when a visitor selects a link or presses Escape.
 Use native disclosure controls for the common questions. Open one answer at a time.

@@ -12,10 +12,6 @@ Pages use server components unless they declare `"use client"`.
 | `app/events/`                                  | Searchable archive, shared event page, challenge archive, scoped styles, and registration server action    |
 | `app/events/[id]/apply/`                       | Single induction application, legacy department redirects, and submission server action                    |
 | `app/forms/mobile26/`                          | Unlisted app-dev response form. It is not linked from navigation or events.                                |
-| `app/(auth)/`                                  | Sign-in and sign-up pages                                                                                  |
-| `app/(dashboard)/`                             | Dashboard pages                                                                                            |
-| `app/api/auth/[...all]/route.ts`               | Better Auth request handlers                                                                               |
-| `app/actions/auth.ts`                          | Server actions for authentication                                                                          |
 | `components/`                                  | Website components                                                                                         |
 | `components/ui/`                               | Shared UI components                                                                                       |
 | `components/home-hero.tsx`, `components/home/` | Home-page sections, artwork, and photo frames                                                              |
@@ -29,17 +25,32 @@ Pages use server components unless they declare `"use client"`.
 | `components/events/`                           | Shared carousel, event cards, directory filters, content sections, registration form, and challenge viewer |
 | `lib/content/problem-statements.ts`            | Challenge archive lookup derived from event sections                                                       |
 | `lib/content/alumni.ts`                        | Alumni roster and batch grouping                                                                           |
+| `lib/share/`, `opengraph-image.tsx` files      | Link preview images, drawn at build time from page and event content                                       |
+| `lib/site.ts`                                  | Public origin used for absolute links in page metadata                                                     |
+| `lib/seo.ts`, `components/structured-data.tsx` | Page titles, descriptions, canonical addresses, and facts for search engines                               |
+| `app/sitemap.ts`, `app/robots.ts`              | Published pages for search engines, built from the event registry                                          |
+| `app/icon.png`, `favicon.ico`, `apple-icon.png` | Site icons at fixed addresses                                                                              |
+| `lib/form-hash-secret.ts`                      | Secret that keys the hashes in form attempt limits                                                         |
 | `app/home.css`                                 | Home-page and navigation styles                                                                            |
 | `app/fonts/google-sans/`                       | Local home-page font and its license                                                                       |
-| `lib/auth/`                                    | Server and client auth configuration                                                                       |
 | `lib/database/`                                | Database connection, schema, and relations                                                                 |
 | `drizzle/`                                     | Database migrations and metadata                                                                           |
-| `middleware.ts`                                | Route checks for protected pages                                                                           |
+
+## Search engines
+
+Give each public page its title, description, and path with `pageMetadata`. The
+layout adds "· GDGC NITJ" to the title. Do not set a canonical address in the
+layout, because error pages and forms would inherit it.
+
+Published events enter the sitemap on their own. Drafts, unlisted events, and forms
+stay out, and unlisted events and forms also set `noindex`. An event gets `Event`
+structured data only when it has a place and an exact date. Text that visitors read
+must be in the first response, not only after scripts run.
+
+Cloudflare adds its own lines above `robots.txt` on the live site.
 
 ## Data flow
 
-Auth forms call server actions or the Better Auth client.
-Better Auth uses the Drizzle adapter to access PostgreSQL.
 Event content is stored in typed files, validated with Zod on import. Published
 records supply the homepage, archive, event pages, and challenge pages. Drafts do
 not appear in public lookups or static route parameters. Section types determine
@@ -62,8 +73,11 @@ enforces duplicates, the department cap, and transactional attempt budgets. See 
 The app reads `DATABASE_URL` when it creates the database connection pool.
 A remote database also uses the CA certificate at `DATABASE_CA_PATH`.
 
-Keep database code and server auth helpers in server components, server actions, or request handlers.
+Keep database code in server components, server actions, or request handlers.
 Use named `GET` and `POST` exports for App Router request handlers.
+
+The site has no member sign-in. The `user`, `account`, `session`, and `verification`
+tables remain in the schema from an earlier version, so no migration drops them.
 
 ## Setup files
 

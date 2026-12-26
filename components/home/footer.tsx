@@ -20,7 +20,6 @@ const footerGroups = [
     title: "Community",
     links: [
       { label: "Alumni", href: "/alumni" },
-      { label: "Member sign-in", href: "/sign-in" },
       { label: "GDG chapter page", href: socialLinks.chapter },
       { label: "dsc@nitj.ac.in", href: socialLinks.email },
     ],

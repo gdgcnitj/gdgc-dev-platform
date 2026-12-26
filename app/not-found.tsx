@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
@@ -33,7 +36,7 @@ export default function NotFound() {
               </Link>
             </Button>
             <Button asChild variant="outline" className="club-button club-button-secondary">
-              <Link href="/#events">See events</Link>
+              <Link href="/events">See events</Link>
             </Button>
           </div>
         </div>

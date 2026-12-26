@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import { MediaFrame } from "@/components/home/media-frame";
 import { ProfileLinks } from "@/components/home/profile-links";
+import { SectionHeading } from "@/components/home/section-heading";
 import { chapterLeads, departments } from "@/lib/content/home";
 
 export function HomeDepartments() {
@@ -11,12 +12,9 @@ export function HomeDepartments() {
       aria-labelledby="departments-title"
     >
       <div className="club-container club-section">
-        <div className="club-title-card club-team-heading" data-reveal>
-          <h2 id="departments-title">Domains & leads.</h2>
-          <p>Meet the chapter&apos;s co-leads and the leads of our {departments.length} domains.</p>
-        </div>
+        <SectionHeading id="departments-title" title="Domains & leads." />
         <h3 className="club-subsection-title">Chapter co-leads</h3>
-        <div className="club-department-grid club-alumni-grid">
+        <div className="club-department-grid club-colead-grid">
           {chapterLeads.map((lead, index) => (
             <article className="club-department-card" data-tone={lead.color} key={lead.id}>
               <div data-reveal="portrait" data-reveal-order={index}>
@@ -28,7 +26,7 @@ export function HomeDepartments() {
                   initials={lead.initials}
                   showLabel={false}
                   className="club-lead-photo club-alumni-photo"
-                  sizes="(max-width: 380px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 700px) 120px, 33vw"
                 />
               </div>
               <div className="club-lead-copy">
@@ -61,7 +59,7 @@ export function HomeDepartments() {
                     initials={department.initials}
                     showLabel={false}
                     className="club-lead-photo"
-                    sizes="(max-width: 380px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                   />
                 </div>
                 <div className="club-lead-copy">

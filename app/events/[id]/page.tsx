@@ -10,13 +10,16 @@ import {
   MapPin,
 } from "lucide-react";
 import { EventCarousel } from "@/components/events/event-carousel";
+import { EventSectionNav } from "@/components/events/event-section-nav";
 import { EventSections } from "@/components/events/event-sections";
+import { MoreEvents } from "@/components/events/more-events";
 import { EventRegistration } from "@/components/events/event-registration";
 import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
 import { InductionDeadline } from "@/components/inductions/deadline";
+import { StructuredData } from "@/components/structured-data";
 import { Button } from "@/components/ui/button";
-import { allEvents, getEvent, getRelatedEvents } from "@/lib/content/events";
+import { eventPages, getEvent, getRelatedEvents } from "@/lib/content/events";
 import {
   canRegister,
   eventDate,
@@ -25,19 +28,29 @@ import {
   visibleSections,
 } from "@/lib/events/helpers";
 import { eventKindLabels, eventStatusLabels } from "@/lib/events/labels";
+import { eventStructuredData, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
 export const revalidate = 60;
 
 export function generateStaticParams() {
-  return allEvents.map((event) => ({ id: event.slug }));
+  return eventPages.map((event) => ({ id: event.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const event = getEvent((await params).id);
   return event
-    ? { title: `${event.title} · GDGC NITJ`, description: event.summary }
+    ? {
+        ...pageMetadata({
+          title: event.title,
+          description: event.summary,
+          path: eventPath(event),
+        }),
+        ...(event.visibility === "unlisted" && {
+          robots: { index: false, follow: false },
+        }),
+      }
     : {};
 }
 
@@ -86,6 +99,9 @@ export default async function EventPage({ params }: Props) {
 
   return (
     <HomeMotion>
+      {event.visibility === "published" && (
+        <StructuredData data={eventStructuredData(event)} />
+      )}
       <div
         className="event-page"
         data-tone={event.color}
@@ -203,15 +219,12 @@ export default async function EventPage({ params }: Props) {
         </section>
 
         {sections.length > 1 && (
-          <nav className="event-section-nav" aria-label="On this page">
-            <div className="club-container">
-              {sections.map((section) => (
-                <a href={`#section-${section.id}`} key={section.id}>
-                  {section.navLabel ?? section.title}
-                </a>
-              ))}
-            </div>
-          </nav>
+          <EventSectionNav
+            items={sections.map((section) => ({
+              id: `section-${section.id}`,
+              label: section.navLabel ?? section.title,
+            }))}
+          />
         )}
 
         {(sections.length > 0 ||
@@ -245,6 +258,7 @@ export default async function EventPage({ params }: Props) {
             )}
           </div>
         )}
+        <MoreEvents event={event} />
       </div>
       <HomeFooter />
     </HomeMotion>

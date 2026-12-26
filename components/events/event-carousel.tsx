@@ -96,6 +96,7 @@ export function EventCarousel({
               alt={slide.alt}
               label="Event photo"
               className="event-carousel-photo"
+              imagePosition={slide.position}
               sizes="(max-width: 900px) 100vw, 75vw"
               priority={index === 0}
             />

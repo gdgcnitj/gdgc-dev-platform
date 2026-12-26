@@ -21,8 +21,8 @@ For the hero, set `communityPhoto` to an image path.
 If it is absent, the hero shows the flat SVG artwork.
 
 Decorative illustrations live in `public/images/illustrations/`.
-They are transparent WebP files used by the empty events state, the
-questions section, the alumni hero, and the 404 page.
+They are transparent WebP files used by the events page, the questions
+section, the alumni hero, and the 404 page.
 Keep the same file names when you replace one.
 
 ## Events
@@ -34,8 +34,9 @@ sections, workshop example, registration settings, and publication checks.
 Set `homepage.featured: true` to put an event in the homepage spotlight, including
 a completed event. Optional `featuredUntil` expires the placement. Event status
 controls upcoming and completed lists independently of featuring. The homepage
-shows up to three upcoming and three recent unfeatured events; `/events` lists
-all published events with search and a type filter.
+shows up to three upcoming and three recent unfeatured events. When nothing is
+featured, the first group on the page starts with one extra, large card.
+`/events` lists all published events with search and type filters.
 
 Active events appear before completed recaps, including announcements without dates.
 Each card always links to its local event page. A dedicated external event site
@@ -50,8 +51,8 @@ wider lecture-theatre view, and group photo. Web copies are resized to 2000 × 1
 and saved as WebP without EXIF metadata; retain the original files outside the repo.
 
 MiniMol uses its existing project-demonstration photo as the card cover, with
-all three real photos retained in its gallery. MiniMol appears in Recent events;
-Inductions 2026 is the only current spotlight. The old MiniMol and Orientation
+all three real photos retained in its gallery. MiniMol and Inductions
+2026 appear in Recent events; no event is in the spotlight. The old MiniMol and Orientation
 illustration covers have been removed.
 
 ## Faculty coordinators
@@ -124,11 +125,11 @@ When current leads graduate, add them to `alumni` with their batch and departmen
 ## Gallery
 
 Add items to `galleryMoments`.
-Each item needs a unique `id` and a short `caption`.
+Each item needs a unique `id` and an `alt` that says what the photo shows.
+Add a short `caption` only when it tells visitors something more.
 Set `image` when its photo is ready.
-The first two items use the wide frames on desktop.
-The next three items use the smaller frames.
-On phones, the first item uses the wide frame. The other items use two columns.
+The first item uses the large frame. The other four use the smaller frames.
+On phones, the first item is full width and the others use two columns.
 Keep five selected items on the home page.
 The current captions name photo categories. Replace them when real photos are available.
 Use captions that describe the actual photo.
@@ -137,6 +138,7 @@ Use captions that describe the actual photo.
 
 Edit `commonQuestions` to update the questions and answers.
 Use a short question and a clear answer.
+Set the optional `link` to the page or channel that covers the next step.
 The current answers give next steps for joining, eligibility, departments, events, and projects.
 Membership rules still require confirmation from the club.
 Do not promise eligibility, fees, or recruitment dates without confirmation.

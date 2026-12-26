@@ -8,7 +8,7 @@
 }
 .induction-deadline-label {
   margin: 0 0 8px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -66,7 +66,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--club-muted);
 }
 .induction-countdown > span > span::before {
@@ -233,7 +233,7 @@
 }
 .induction-sheet-header .club-eyebrow {
   margin: 0 0 4px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--club-muted);
 }
 .induction-sheet .induction-sheet-header h2 {
@@ -321,7 +321,7 @@
   flex-shrink: 0;
 }
 .induction-ranking-number {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--club-muted);
   flex-shrink: 0;
 }
@@ -492,7 +492,7 @@
   border: 1px solid var(--club-line);
   border-radius: 50%;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 13px;
 }
 .induction-progress [data-active] {
   color: var(--club-action);
@@ -585,7 +585,7 @@
   height: 24px;
   border: 1.5px solid #bdc1c6;
   border-radius: 50%;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: #fff;
 }
@@ -644,7 +644,7 @@
   border-radius: 999px;
   background: #e8f0fe;
   color: #174ea6;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -679,11 +679,11 @@
   font-size: 14px;
 }
 .induction-form-intro .club-eyebrow {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--club-muted);
 }
 .induction-form-intro h2,
-.induction-form-receipt h2 {
+.induction-form-receipt :is(h1, h2) {
   font-size: clamp(25px, 3vw, 32px);
   line-height: 1.15;
   font-weight: 500;
@@ -872,7 +872,7 @@
   }
   .induction-progress li {
     gap: 5px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .induction-progress li > span {
     width: 21px;
@@ -1129,7 +1129,7 @@
   align-items: center;
   justify-content: center;
   background: var(--club-tone-soft, #e8f0fe);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--club-ink);
 }
@@ -1629,7 +1629,7 @@
     gap: 0;
   }
   .induction-progress li > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .induction-form-intro {
     margin-bottom: 20px;

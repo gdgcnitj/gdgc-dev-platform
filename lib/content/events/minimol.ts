@@ -6,7 +6,7 @@ export const minimol = defineEvent({
   title: "MiniMol",
   kind: "hackathon",
   summary:
-    "MiniMol featured an intensive 8-hour development round in which participating teams conceptualized, designed, and developed functional prototypes and MVPs evaluated by mentors and judges.",
+    "An 8-hour hackathon where teams designed and built working prototypes, evaluated by mentors and judges.",
   status: "completed",
   visibility: "published",
   color: "yellow",
@@ -65,7 +65,7 @@ export const minimol = defineEvent({
     {
       id: "results",
       type: "results",
-      title: "Winners & Results",
+      title: "Winners and results",
       navLabel: "Results",
       items: [
         {
@@ -97,20 +97,20 @@ export const minimol = defineEvent({
     {
       id: "challenges",
       type: "challenges",
-      title: "Problem Statements",
+      title: "Problem statements",
       navLabel: "Challenges",
       description:
         "Official problem statements for MiniMol 2026. Teams had 8 hours to design, build, and deploy functional prototypes evaluated across rigorous benchmarks.",
       tracks: [
         {
           id: "main",
-          title: "Main Track",
+          title: "Main track",
           description:
             "Distributed systems, peer-to-peer compute, and multi-agent AI architecture.",
         },
         {
           id: "freshers",
-          title: "Freshers Track",
+          title: "Freshers track",
           description:
             "Dedicated challenge exclusively for first-year builders focusing on UI/UX and practical utility.",
         },
@@ -495,23 +495,23 @@ export const minimol = defineEvent({
     {
       id: "prizes",
       type: "prizes",
-      title: "Prizes & Incentives",
+      title: "Prizes and incentives",
       navLabel: "Prizes",
       items: [
         {
-          title: "₹15,000 Prize Pool",
+          title: "₹15,000 prize pool",
           description:
             "₹10,000 in direct cash prizes awarded to top-performing teams.",
           highlight: true,
         },
         {
-          title: "Direct Entry to HackMOL 8.0",
+          title: "Direct entry to HackMOL 8.0",
           description:
             "Winners secure guaranteed qualification to NIT Jalandhar's flagship hackathon.",
           highlight: true,
         },
         {
-          title: "15 GDGC Club Induction Spots",
+          title: "15 GDGC induction spots",
           description:
             "15 direct spots offered for upcoming GDGC NITJ club recruitments.",
         },
@@ -520,29 +520,29 @@ export const minimol = defineEvent({
     {
       id: "schedule",
       type: "schedule",
-      title: "Stages & Timelines",
+      title: "Stages and timeline",
       navLabel: "Schedule",
       items: [
         {
           time: "09:30 AM – 10:30 AM",
-          title: "Problem Statement Release",
+          title: "Problem statement release",
           description:
             "Briefing, Q&A, and official release of competition problem statements.",
         },
         {
           time: "10:00 AM – 01:00 PM",
-          title: "Development Begins",
+          title: "Development begins",
           description:
             "Participants commenced working and coding on their chosen problem statements.",
         },
         {
           time: "01:00 PM – 02:00 PM",
-          title: "Lunch Break",
+          title: "Lunch break",
           description: "Participants were given a lunch break.",
         },
         {
           time: "02:00 PM – 05:00 PM",
-          title: "Development Resumes",
+          title: "Development resumes",
           description:
             "Final sprint for prototyping, feature development, and testing.",
         },
@@ -554,13 +554,13 @@ export const minimol = defineEvent({
         },
         {
           time: "05:30 PM – 06:00 PM",
-          title: "Final Pitching",
+          title: "Final pitching",
           description:
             "Shortlisted teams delivered their live pitch and product demonstration to judges.",
         },
         {
           time: "06:00 PM – 06:10 PM",
-          title: "Closing Ceremony",
+          title: "Closing ceremony",
           description: "Final winners announced and prize awards distributed.",
         },
       ],
@@ -568,7 +568,7 @@ export const minimol = defineEvent({
     {
       id: "rules",
       type: "list",
-      title: "Rules & Guidelines",
+      title: "Rules and guidelines",
       navLabel: "Guidelines",
       style: "numbered",
       items: [

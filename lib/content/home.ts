@@ -33,7 +33,7 @@ export type Department = {
   links?: ProfileLinks;
   color: BrandColor;
 };
-export type GalleryMoment = { id: string; caption?: string; image?: string };
+export type GalleryMoment = { id: string; alt: string; caption?: string; image?: string };
 
 export const socialLinks = {
   instagram: "https://www.instagram.com/gdgcnitj/",
@@ -232,39 +232,51 @@ export const departments: Department[] = departmentCatalog.map(
 );
 
 export const galleryMoments: GalleryMoment[] = [
-  { id: "life1", image: "/images/life/life1.jpg" },
-  { id: "life2", image: "/images/life/life2.jpg" },
-  { id: "life3", image: "/images/life/life3.jpg" },
-  { id: "life4", image: "/images/life/life4.jpg" },
-  { id: "life5", image: "/images/life/life5.jpg" },
+  { id: "life1", alt: "A presenter speaks to students seated at wooden desks in a lecture hall", image: "/images/life/life1.jpg" },
+  { id: "life2", alt: "A presentation at the front of a lecture theatre, seen from the back", image: "/images/life/life2.jpg" },
+  { id: "life3", alt: "Students gather around laptops at a round table", image: "/images/life/life3.jpg" },
+  { id: "life4", alt: "Students listen from long desks in a lecture hall", image: "/images/life/life4.jpg" },
+  { id: "life5", alt: "Students talk in a circle beside desks with laptops", image: "/images/life/life5.jpg" },
 ];
 
 // These answers give next steps. Confirm membership and event policies before adding them.
-export const commonQuestions = [
+export type CommonQuestion = {
+  question: string;
+  answer: string;
+  /** The page or channel the answer points to. */
+  link?: { label: string; href: string };
+};
+
+export const commonQuestions: CommonQuestion[] = [
   {
     question: "How do I join GDGC NITJ?",
     answer:
-      "Contact the chapter on Instagram for the current joining process and recruitment updates.",
+      "We take in new members through inductions. The 2026 round has finished, and Instagram is where we announce the next one.",
+    link: { label: "See how Inductions 2026 worked", href: "/events/inductions-2026" },
   },
   {
     question: "Who can join the chapter?",
     answer:
-      "Contact the team to check the current membership requirements. For an event, check the eligibility details in its announcement.",
+      "Message the team to check the current membership requirements. For an event, check the eligibility details on its page.",
+    link: { label: "Message us on Instagram", href: socialLinks.instagram },
   },
   {
     question: "What if I’m new to a domain?",
     answer:
-      "Find the domain lead in the grid above. Contact the chapter to discuss where to start and which skills to learn.",
+      "Start with that domain’s expectations guide. It lists the topics to learn, and you don’t need to know all of them to get in. The domain’s lead is a good person to ask next.",
+    link: { label: "Read the domain guides", href: "/events/inductions-2026#section-departments" },
   },
   {
     question: "How do I register for an event?",
     answer:
-      "Check the event announcement for registration instructions. Follow the chapter on Instagram for upcoming event updates.",
+      "Open the event’s page. If it takes registrations, the form or link is there while they are open.",
+    link: { label: "Browse events", href: "/events" },
   },
   {
     question: "How can I contribute to a club project?",
     answer:
-      "Explore the chapter’s GitHub repositories. Check the project’s README for setup and contribution details.",
+      "Pick a repository on our GitHub and follow the setup steps in its README.",
+    link: { label: "Open our GitHub", href: socialLinks.github },
   },
 ];
 export const communityPhoto: string | undefined = undefined;

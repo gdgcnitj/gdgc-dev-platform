@@ -12,21 +12,26 @@ an admin editor or a new database schema.
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
 | `id`                        | Permanent identity used by registrations; never rename an existing ID                             |
 | `slug`                      | URL segment at `/events/<slug>`; existing URLs are preserved                                      |
-| `title`, `summary`          | Confirmed event name and short description                                                        |
+| `title`, `summary`          | Confirmed event name and a description of up to 160 characters, also shown in search results     |
 | `kind`                      | `induction`, `hackathon`, `workshop`, `bootcamp`, `meetup`, `orientation`, `festival`, or `other` |
 | `categoryLabel`             | Optional display label, such as “Workshops & contests”                                            |
 | `status`                    | `scheduled`, `live`, `completed`, `postponed`, or `cancelled`                                     |
-| `visibility`                | `draft` (default) or `published`; drafts are excluded from public routes and lookups              |
+| `visibility`                | `draft` (default), `unlisted`, or `published`; drafts have no public page                         |
 | `color`                     | `blue`, `green`, `yellow`, or `red`                                                               |
 | `date`                      | Optional exact timestamps, calendar dates, or historical labels                                   |
-| `location`                  | Optional `mode` (`in-person`, `online`, `hybrid`), `name`, and HTTP(S) `url`                      |
-| `media`                     | Ordered carousel slides; published events require at least one                                    |
+| `location`                  | Optional `mode` (`in-person`, `online`, `hybrid`), `name`, `url`, and `address` when off campus   |
+| `media`                     | Ordered carousel slides; unlisted and published events require at least one                       |
 | `coverId`                   | Optional slide ID for cards; defaults to the first slide                                          |
 | `registration`              | `none`, `internal`, or `external`; defaults to `none`                                             |
 | `homepage`                  | Optional `featured` and `featuredUntil` placement settings                                        |
 | `website`                   | Optional dedicated site, with a display `label` and HTTP(S) `url`                                 |
 | `seriesId`, `parentEventId` | Optional grouping for recurring editions or constituent activities                                |
 | `sections`                  | Ordered content sections; an empty array is valid                                                 |
+
+Use `unlisted` for an internal event, such as a reading group for one team. Its page
+opens for anyone with the link. It stays off the homepage, `/events`, and search
+engines. It is not private: do not put meeting links, phone numbers, or other private
+details on it. Change the value to `published` to list the event.
 
 Keep status, featuring, and registration independent. A completed event can remain
 featured with registration closed. Status is editorial: an elapsed date does not
@@ -44,7 +49,8 @@ Completed events omit missing facts; scheduled events show “To be announced”
 
 A slide contains `id`, local `src` under `/images/`, descriptive `alt`, optional
 `caption`, and `kind` (`photo`, `poster`, or `illustration`). Posters and artwork
-use a contained fit; photos use a center crop. Use posters before an event and
+use a contained fit; photos use a center crop. Set `position`, such as
+`"center 25%"`, when the crop cuts off faces. Use posters before an event and
 real photos afterward. Keep a different `coverId` when a card should show the
 poster while the event page opens with photos.
 
@@ -67,7 +73,7 @@ Event kinds do not restrict which sections are allowed. The suggestions in
 | `story`        | `paragraphs` and optional `cards` (`title`, `description`)                                                                 |
 | `notice`       | `body` and optional short `label`                                                                                          |
 | `list`         | `items` and optional `style` (`bullets` or `numbered`); useful for learning outcomes, prerequisites, rules, or eligibility |
-| `schedule`     | `items` with `time`, `title`, optional `description` and `resources`                                                       |
+| `schedule`     | `items` with `time`, `title`, optional `description`, `resources`, `startsOn`, and `endsOn`                                |
 | `speakers`     | `people` with `name`, optional `role`, `bio`, `image`, and profile `url`                                                   |
 | `resources`    | `links` with `title`, `url`, and optional `description`                                                                    |
 | `faq`          | `items` with `question` and `answer`                                                                                       |
@@ -88,6 +94,10 @@ A single selected challenge is shown as a readable document, with a statement
 selector on phones. Choosing another challenge scrolls to its heading after the
 new content loads and moves keyboard focus there; reduced motion is respected. Empty tracks are omitted from the viewer. Runtime specifications, architecture, and feature lists
 are optional so nontechnical challenges can use the same viewer.
+
+Give a schedule item `startsOn` and `endsOn` dates (`YYYY-MM-DD`) to mark it "Happening
+now" on those days. The page updates by itself. The mark shows only while the event is
+`scheduled` or `live`. People without an `image` show their initials.
 
 Resource URLs can be HTTP(S) links or local paths such as
 `/resources/workshop-slides.pdf`. The track ID `all` is reserved for the filter
@@ -171,6 +181,12 @@ time window and before its known end. The server action checks this on each
 submission and only accepts internal registrations. Waitlist and closed states
 do not submit to the campus form. Existing deduplication, rate limits, and
 honeypot checks remain in place. No database migration is needed.
+
+## Link previews
+
+Each event page gets a share image at build time. It shows the event kind, title, date,
+venue, and cover photo, so a new event needs no extra file. The cover is cropped to a
+near-square from the center. `lib/share/share-image.tsx` holds the layout.
 
 ## Checks
 

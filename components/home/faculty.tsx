@@ -8,8 +8,8 @@ export function HomeFaculty() {
       className="club-field club-field-soft club-field-slant"
       aria-labelledby="faculty-title"
     >
-      <div className="club-container club-section">
-        <div className="club-title-card club-team-heading" data-reveal>
+      <div className="club-container club-section club-faculty">
+        <div className="club-faculty-heading" data-reveal>
           <h2 id="faculty-title">Faculty coordinators.</h2>
           <p>Computer Science and Engineering, NIT Jalandhar.</p>
         </div>
