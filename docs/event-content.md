@@ -172,6 +172,12 @@ submission and only accepts internal registrations. Waitlist and closed states
 do not submit to the campus form. Existing deduplication, rate limits, and
 honeypot checks remain in place. No database migration is needed.
 
+## Link previews
+
+Each event page gets a share image at build time. It shows the event kind, title, date,
+venue, and cover photo, so a new event needs no extra file. The cover is cropped to a
+near-square from the center. `lib/share/share-image.tsx` holds the layout.
+
 ## Checks
 
 The schema validates IDs, section data, slide references, dates, timezones,
