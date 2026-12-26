@@ -87,7 +87,7 @@ export function GalleryGrid({ moments }: { moments: GalleryMoment[] }) {
               alt={moment.caption ?? "Community photo"}
               label="Community photo"
               className="club-gallery-photo"
-              sizes={index < 2 ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 50vw, 33vw"}
+              sizes={index ? "(max-width: 700px) 50vw, 25vw" : "(max-width: 700px) 100vw, 50vw"}
             />
           );
           const open = (current: HTMLElement) => {

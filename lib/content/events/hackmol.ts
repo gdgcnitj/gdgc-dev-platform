@@ -23,7 +23,26 @@ export const hackmol = defineEvent({
     {
       id: "cover",
       src: "/images/events/hackmol7.jpg",
-      alt: "HackMOL 7.0 event photo",
+      alt: "The HackMOL 7.0 group together at the front of a classroom",
+      position: "center 25%",
+      kind: "photo",
+    },
+    {
+      id: "discussion",
+      src: "/images/events/hackmol7/hackmol1.jpg",
+      alt: "Students gather around laptops at a round table",
+      kind: "photo",
+    },
+    {
+      id: "workspace",
+      src: "/images/events/hackmol7/hackmol3.jpg",
+      alt: "Students work together at a round table beside a row of desks",
+      kind: "photo",
+    },
+    {
+      id: "audience",
+      src: "/images/events/hackmol7/hackmol2.jpg",
+      alt: "Students seated in an auditorium",
       kind: "photo",
     },
   ],

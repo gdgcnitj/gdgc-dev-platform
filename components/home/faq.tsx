@@ -1,7 +1,23 @@
 import Image from "next/image";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import { commonQuestions, socialLinks } from "@/lib/content/home";
 import { FaqAccordion } from "@/components/home/faq-accordion";
+
+function AnswerLink({ label, href }: { label: string; href: string }) {
+  const external = href.startsWith("http");
+  const Arrow = external ? ArrowUpRight : ArrowRight;
+  return (
+    <Link
+      className="club-text-link"
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noreferrer" : undefined}
+    >
+      {label} <Arrow className="club-action-arrow" size={16} aria-hidden="true" />
+    </Link>
+  );
+}
 
 export function HomeFaq() {
   return (
@@ -20,7 +36,7 @@ export function HomeFaq() {
             target="_blank"
             rel="noreferrer"
           >
-            Ask the team <ArrowUpRight className="club-action-arrow" size={16} aria-hidden="true" />
+            Ask something else <ArrowUpRight className="club-action-arrow" size={16} aria-hidden="true" />
           </a>
           <Image
             src="/images/illustrations/faq.webp"
@@ -41,7 +57,10 @@ export function HomeFaq() {
                   <Minus className="club-faq-minus" size={18} />
                 </span>
               </summary>
-              <p>{item.answer}</p>
+              <div className="club-faq-answer">
+                <p>{item.answer}</p>
+                {item.link && <AnswerLink {...item.link} />}
+              </div>
             </details>
           ))}
         </FaqAccordion>

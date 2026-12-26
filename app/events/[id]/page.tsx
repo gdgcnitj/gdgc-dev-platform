@@ -10,7 +10,9 @@ import {
   MapPin,
 } from "lucide-react";
 import { EventCarousel } from "@/components/events/event-carousel";
+import { EventSectionNav } from "@/components/events/event-section-nav";
 import { EventSections } from "@/components/events/event-sections";
+import { MoreEvents } from "@/components/events/more-events";
 import { EventRegistration } from "@/components/events/event-registration";
 import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
@@ -209,15 +211,12 @@ export default async function EventPage({ params }: Props) {
         </section>
 
         {sections.length > 1 && (
-          <nav className="event-section-nav" aria-label="On this page">
-            <div className="club-container">
-              {sections.map((section) => (
-                <a href={`#section-${section.id}`} key={section.id}>
-                  {section.navLabel ?? section.title}
-                </a>
-              ))}
-            </div>
-          </nav>
+          <EventSectionNav
+            items={sections.map((section) => ({
+              id: `section-${section.id}`,
+              label: section.navLabel ?? section.title,
+            }))}
+          />
         )}
 
         {(sections.length > 0 ||
@@ -251,6 +250,7 @@ export default async function EventPage({ params }: Props) {
             )}
           </div>
         )}
+        <MoreEvents event={event} />
       </div>
       <HomeFooter />
     </HomeMotion>

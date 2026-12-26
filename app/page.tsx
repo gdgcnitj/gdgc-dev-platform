@@ -20,7 +20,7 @@ export default function Home() {
       <HomeFaculty />
       <HomeGallery />
       <HomeFaq />
-      <HomeFooter />
+      <HomeFooter invitation />
     </HomeMotion>
   );
 }

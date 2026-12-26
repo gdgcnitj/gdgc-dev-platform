@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Search, Users } from "lucide-react";
 import { MediaFrame } from "@/components/home/media-frame";
 import { ProfileLinks } from "@/components/home/profile-links";
+import { SectionHeading } from "@/components/home/section-heading";
 import { alumniByBatch, type Alumnus } from "@/lib/content/alumni";
 import { departments } from "@/lib/content/home";
 
@@ -39,7 +40,7 @@ function AlumniCard({ person }: { person: Alumnus }) {
         initials={person.initials}
         showLabel={false}
         className="club-lead-photo club-alumni-photo"
-        sizes="(max-width: 380px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        sizes="(max-width: 1024px) 50vw, 33vw"
       />
       <div className="club-lead-copy">
         <h3 className={person.pending ? "club-alumni-pending" : undefined}>{person.name}</h3>
@@ -123,10 +124,11 @@ export function AlumniDirectory() {
             aria-labelledby={`class-of-${batch}-title`}
           >
             <div className="club-container club-section">
-              <div className="club-title-card club-events-heading" data-reveal>
-                <h2 id={`class-of-${batch}-title`}>Class of {batch}.</h2>
-                <p>{people.length} {people.length === 1 ? "alumnus" : "alumni"}</p>
-              </div>
+              <SectionHeading id={`class-of-${batch}-title`} title={`Class of ${batch}.`}>
+                <p className="club-field-note">
+                  {people.length} {people.length === 1 ? "person" : "people"}
+                </p>
+              </SectionHeading>
               <div className="club-department-grid club-alumni-grid">
                 {people.map((person) => (
                   <AlumniCard key={person.id} person={person} />

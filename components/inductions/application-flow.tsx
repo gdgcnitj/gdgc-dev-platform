@@ -427,13 +427,13 @@ export function ApplicationFlow({
     return (
       <div className="induction-flow">
         <div className="induction-form-surface induction-form-receipt">
-          <h2>
+          <h1>
             {status === "upcoming"
               ? "Applications open soon"
               : status === "waitlist"
                 ? "Applications are on a waitlist"
                 : "Applications are closed"}
-          </h2>
+          </h1>
           <p>Check the induction event page for the latest updates.</p>
           <Button asChild className="club-button">
             <Link href={`/events/${eventSlug}`}>

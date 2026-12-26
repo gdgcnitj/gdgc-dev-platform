@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { MediaFrame } from "@/components/home/media-frame";
-import { Button } from "@/components/ui/button";
 import { eventCover, eventDate, eventPath } from "@/lib/events/helpers";
 import { eventKindLabels } from "@/lib/events/labels";
 import type { EventSummary } from "@/lib/events/schema";
@@ -32,10 +31,11 @@ export function EventCard({
           alt={cover?.alt ?? event.title}
           label="Event photo"
           className="club-event-photo"
+          imagePosition={cover?.position}
           sizes={
             featured
               ? "(max-width: 700px) 100vw, 45vw"
-              : "(max-width: 700px) 100vw, 33vw"
+              : "(max-width: 700px) 120px, 33vw"
           }
         />
       </div>
@@ -64,21 +64,12 @@ export function EventCard({
           </div>
         )}
         <p className="club-event-description">{event.summary}</p>
-        <div className="club-event-actions">
-          <Button
-            asChild
-            variant={featured ? "default" : "outline"}
-            className="club-button club-event-details-btn"
-          >
-            <Link href={eventPath(event)}>
-              View event
-              <ArrowRight
-                className="club-action-arrow"
-                size={16}
-                aria-hidden="true"
-              />
-            </Link>
-          </Button>
+        {/* The title link covers the whole card. This is only a visual cue. */}
+        <div className="club-event-actions" aria-hidden="true">
+          <span className="club-event-cue">
+            View event
+            <ArrowRight className="club-action-arrow" size={16} />
+          </span>
         </div>
       </div>
     </article>

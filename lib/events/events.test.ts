@@ -8,6 +8,7 @@ import {
   getEventById,
   getFeaturedEvents,
 } from "@/lib/content/events";
+import { commonQuestions } from "@/lib/content/home";
 import { getProblemStatements } from "@/lib/content/problem-statements";
 import {
   canRegister,
@@ -409,4 +410,28 @@ test("schedule items reject an end date without a valid start date", () => {
   assert.equal(parse({ startsOn: "2027-01-10" }), true);
   assert.equal(parse({ endsOn: "2027-01-10" }), false);
   assert.equal(parse({ startsOn: "2027-01-10", endsOn: "2027-01-09" }), false);
+});
+
+test("common questions link to pages and sections that exist", () => {
+  for (const { question, link } of commonQuestions) {
+    if (!link || !link.href.startsWith("/")) continue;
+    const [path, anchor] = link.href.split("#");
+    if (path === "/events") continue;
+    const event = getEvent(path.replace("/events/", ""));
+    assert.ok(event && allEvents.includes(event), question);
+    if (anchor)
+      assert.ok(
+        event.sections.some(
+          (section) => !section.hidden && `section-${section.id}` === anchor,
+        ),
+        question,
+      );
+  }
+});
+
+test("event cards keep the status and photo position they need", () => {
+  const event = getEvent("hackmol")!;
+  const summary = eventSummary(event);
+  assert.equal(summary.status, event.status);
+  assert.equal(eventCover(summary)?.position, eventCover(event)?.position);
 });

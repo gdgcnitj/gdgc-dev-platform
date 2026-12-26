@@ -49,7 +49,8 @@ Completed events omit missing facts; scheduled events show “To be announced”
 
 A slide contains `id`, local `src` under `/images/`, descriptive `alt`, optional
 `caption`, and `kind` (`photo`, `poster`, or `illustration`). Posters and artwork
-use a contained fit; photos use a center crop. Use posters before an event and
+use a contained fit; photos use a center crop. Set `position`, such as
+`"center 25%"`, when the crop cuts off faces. Use posters before an event and
 real photos afterward. Keep a different `coverId` when a card should show the
 poster while the event page opens with photos.
 

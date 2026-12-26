@@ -34,6 +34,7 @@ export const winterfest = defineEvent({
     {
       id: "archive",
       type: "notice",
+      hidden: true, // Show this section once it has real content.
       title: "We're Working on Bringing This Content",
       label: "Archiving in Progress",
       body: "We are currently compiling the session slide decks, workshop resources, competition recaps, and project demos from WinterFest. The complete archive covering our AI, UI/UX, full-stack web, and cybersecurity tracks will be published here shortly.",
