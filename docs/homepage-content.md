@@ -51,8 +51,8 @@ wider lecture-theatre view, and group photo. Web copies are resized to 2000 × 1
 and saved as WebP without EXIF metadata; retain the original files outside the repo.
 
 MiniMol uses its existing project-demonstration photo as the card cover, with
-all three real photos retained in its gallery. MiniMol appears in Recent events;
-Inductions 2026 is the only current spotlight. The old MiniMol and Orientation
+all three real photos retained in its gallery. MiniMol and Inductions
+2026 appear in Recent events; no event is in the spotlight. The old MiniMol and Orientation
 illustration covers have been removed.
 
 ## Faculty coordinators
