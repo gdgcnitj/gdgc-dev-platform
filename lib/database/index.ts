@@ -17,7 +17,7 @@ function databaseSsl() {
   }
   if (hostname === "localhost" || hostname === "127.0.0.1") return undefined;
   const caPath = process.env.DATABASE_CA_PATH ?? "/etc/gdgc/rds-ca.pem";
-  return { rejectUnauthorized: true, ca: fs.readFileSync(caPath, "utf8") };
+  return { rejectUnauthorized: true, ca: fs.readFileSync(/* turbopackIgnore: true */ caPath, "utf8") };
 }
 
 const pool = new Pool({

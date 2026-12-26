@@ -10,6 +10,7 @@ import {
   type RegistrationResult,
 } from "@/lib/content/registration";
 import { db, eventRegistration, registrationAttempt } from "@/lib/database";
+import { formHashSecret } from "@/lib/form-hash-secret";
 
 const attemptLimit = 10;
 const attemptWindowMs = 60 * 60 * 1000;
@@ -38,7 +39,7 @@ function databaseError(
 }
 
 async function clientHash() {
-  const secret = process.env.BETTER_AUTH_SECRET;
+  const secret = formHashSecret();
   if (!secret) return null;
   const headerStore = await headers();
   const address = headerStore.get("x-real-ip") ?? "unknown";

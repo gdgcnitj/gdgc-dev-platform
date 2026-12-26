@@ -5,13 +5,14 @@ import { and, eq, gt, lt, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { appDevSchema, type AppDevResult } from "@/lib/content/app-dev";
 import { appDevResponse, db, registrationAttempt } from "@/lib/database";
+import { formHashSecret } from "@/lib/form-hash-secret";
 
 const formId = "mobile26";
 const attemptLimit = 10;
 const attemptWindowMs = 60 * 60 * 1000;
 
 async function clientHash() {
-  const secret = process.env.BETTER_AUTH_SECRET;
+  const secret = formHashSecret();
   if (!secret) return null;
   const headerStore = await headers();
   const address = headerStore.get("x-real-ip") ?? "unknown";

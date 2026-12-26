@@ -33,7 +33,7 @@ See [the implemented design](../design.md) for the section rules.
 4. Introduce all eight departments and their leads in a static grid.
 5. Show a community photo gallery.
 6. Give visitors community links and common answers.
-7. Keep alumni and member sign-in links in the footer.
+7. Keep the alumni link in the footer.
 
 ## Design details to compare
 

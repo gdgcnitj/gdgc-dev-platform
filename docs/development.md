@@ -4,7 +4,7 @@
 
 | Tool | Purpose |
 | --- | --- |
-| Node.js 22 and npm | Run the app and checks |
+| Node.js 26 and npm | Run the app and checks |
 | Docker with Compose v2 | Run local PostgreSQL |
 | mprocs | Control the process list |
 | Make | Run optional command shortcuts |
@@ -38,13 +38,13 @@ brew install mprocs
    cp .env.example .env
    ```
 
-5. Make an auth secret:
+5. Make a secret for the form attempt limits:
 
    ```sh
    openssl rand -hex 32
    ```
 
-6. Set `BETTER_AUTH_SECRET` in `.env` to the generated value.
+6. Set `FORM_HASH_SECRET` in `.env` to the generated value.
 7. Start the local database:
 
    ```sh
@@ -67,7 +67,7 @@ brew install mprocs
 
 The database uses host port `5433` by default.
 Its named Docker volume keeps data between sessions.
-See [the environment guide](environment.md) for port and sign-in settings.
+See [the environment guide](environment.md) for port and secret settings.
 
 ## Process list
 
@@ -116,7 +116,6 @@ It therefore works in a new checkout without an earlier build.
 | `mprocs` is missing | Install mprocs and check your `PATH` |
 | `DATABASE_URL` is missing | Complete the environment setup |
 | A database table is missing | Run `npm run db:migrate` |
-| Social sign-in fails | Check the provider settings in the environment guide |
 
 To use a custom process list, copy `mprocs.yaml` to `mprocs.local.yaml`.
 Then run `mprocs --config mprocs.local.yaml`.
