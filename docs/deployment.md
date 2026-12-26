@@ -56,9 +56,8 @@ Registration is stored in the private `gdgc-db` PostgreSQL instance
 (`db.t4g.micro`, encrypted, not publicly reachable). Its security group allows
 port 5432 only from the site instance. The password stays in that environment
 file. `DATABASE_URL` points at the database, and `DATABASE_CA_PATH` points at
-the RDS certificate bundle. Member sign-in still needs the OAuth values from
-[environment settings](environment.md). The next production deploy rebuilds
-the app with that file loaded.
+the RDS certificate bundle. See [environment settings](environment.md). The next
+production deploy rebuilds the app with that file loaded.
 
 A root shell on the instance can seed a commit that is on `develop` or `main`:
 
@@ -87,7 +86,7 @@ print either value.
 ## Rebuild the host
 
 On a new Amazon Linux 2023 instance, copy `deploy/` to the machine and run
-`sudo bash bootstrap.sh` from that directory. Then set `BETTER_AUTH_URL` in
-`/etc/gdgc/env` to the public origin, seed a commit, and replace the
+`sudo bash bootstrap.sh` from that directory. Then set `DATABASE_URL` in
+`/etc/gdgc/env`, seed a commit, and replace the
 `production` environment secrets `DEPLOY_HOST`, `DEPLOY_SSH_KEY`, and
 `DEPLOY_KNOWN_HOSTS`.

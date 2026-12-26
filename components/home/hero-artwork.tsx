@@ -1,7 +1,9 @@
+import type { ComponentProps } from "react";
+
 // Flat, decorative geometry. This is not a chapter logo or a student portrait.
-export function HeroArtwork() {
+export function HeroArtwork(props: ComponentProps<"svg">) {
   return (
-    <svg className="club-hero-art" viewBox="0 0 520 460" fill="none" aria-hidden="true">
+    <svg className="club-hero-art" viewBox="0 0 520 460" fill="none" aria-hidden="true" {...props}>
       <defs>
         <clipPath id="club-hero-green-clip">
           <rect x="12" y="248" width="200" height="200" rx="20" />

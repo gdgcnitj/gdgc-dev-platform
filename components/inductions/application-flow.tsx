@@ -42,7 +42,7 @@ import { leadPhones } from "@/lib/content/inductions/contacts";
 import { DepartmentIcon } from "./department-icon";
 import { useInductionFlow } from "./flow-provider";
 import { InductionDeadline, useInductionDeadline } from "./deadline";
-import { inductionTimeLeft } from "@/lib/inductions/deadline";
+import { inductionDeadlinePassed } from "@/lib/inductions/deadline";
 
 const labels = commonQuestionLabels;
 const ordinal = ["First", "Second", "Third", "Fourth"];
@@ -268,10 +268,7 @@ export function ApplicationFlow({
 
   async function submit() {
     if (busy) return;
-    if (
-      closedByServer ||
-      (closesAt && inductionTimeLeft(closesAt, Date.now()).totalSeconds === 0)
-    ) {
+    if (closedByServer || (closesAt && inductionDeadlinePassed(closesAt))) {
       setAlert("Applications are closed. The deadline has passed.");
       return;
     }

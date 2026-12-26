@@ -8,6 +8,7 @@ import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import siteIcon from "@/app/assets/gdgc.png";
+import { siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,12 +39,15 @@ const googleSans = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "GDGC NITJ · Learn. Build. Belong.",
   description:
     "Meet the GDG on Campus community at NIT Jalandhar. Explore our events, domains, student leads, and campus moments.",
   icons: {
     icon: siteIcon.src,
   },
+  openGraph: { type: "website", siteName: "GDGC NITJ", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

@@ -4,6 +4,10 @@
 The file supports the regular and medium weights used on the home page.
 Next.js serves the file locally through `next/font/local`.
 
+`GoogleSans-Latin-Regular.ttf` and `GoogleSans-Latin-Medium.ttf` are fixed weights (400 and 500)
+made from that file with fontTools. The share image renderer cannot read WOFF2 or variable fonts,
+or this font's glyph substitution table, so that table is removed.
+
 Source: [Google Fonts](https://fonts.google.com/specimen/Google+Sans).
 Font project: [Google Sans](https://github.com/googlefonts/googlesans).
 The font license is in [OFL.txt](OFL.txt).
