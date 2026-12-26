@@ -60,10 +60,10 @@ export function ChallengeDocument({
             </ol>
           )}
           {statement.architecture.notes?.map((note) => (
-            <aside className="challenge-note" key={note}>
+            <div className="challenge-note" key={note}>
               <strong>Evaluation note</strong>
               <p>{note}</p>
-            </aside>
+            </div>
           ))}
         </section>
       )}

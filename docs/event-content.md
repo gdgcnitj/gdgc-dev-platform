@@ -12,14 +12,14 @@ an admin editor or a new database schema.
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
 | `id`                        | Permanent identity used by registrations; never rename an existing ID                             |
 | `slug`                      | URL segment at `/events/<slug>`; existing URLs are preserved                                      |
-| `title`, `summary`          | Confirmed event name and short description                                                        |
+| `title`, `summary`          | Confirmed event name and a description of up to 160 characters, also shown in search results     |
 | `kind`                      | `induction`, `hackathon`, `workshop`, `bootcamp`, `meetup`, `orientation`, `festival`, or `other` |
 | `categoryLabel`             | Optional display label, such as “Workshops & contests”                                            |
 | `status`                    | `scheduled`, `live`, `completed`, `postponed`, or `cancelled`                                     |
 | `visibility`                | `draft` (default), `unlisted`, or `published`; drafts have no public page                         |
 | `color`                     | `blue`, `green`, `yellow`, or `red`                                                               |
 | `date`                      | Optional exact timestamps, calendar dates, or historical labels                                   |
-| `location`                  | Optional `mode` (`in-person`, `online`, `hybrid`), `name`, and HTTP(S) `url`                      |
+| `location`                  | Optional `mode` (`in-person`, `online`, `hybrid`), `name`, `url`, and `address` when off campus   |
 | `media`                     | Ordered carousel slides; unlisted and published events require at least one                       |
 | `coverId`                   | Optional slide ID for cards; defaults to the first slide                                          |
 | `registration`              | `none`, `internal`, or `external`; defaults to `none`                                             |
@@ -49,7 +49,8 @@ Completed events omit missing facts; scheduled events show “To be announced”
 
 A slide contains `id`, local `src` under `/images/`, descriptive `alt`, optional
 `caption`, and `kind` (`photo`, `poster`, or `illustration`). Posters and artwork
-use a contained fit; photos use a center crop. Use posters before an event and
+use a contained fit; photos use a center crop. Set `position`, such as
+`"center 25%"`, when the crop cuts off faces. Use posters before an event and
 real photos afterward. Keep a different `coverId` when a card should show the
 poster while the event page opens with photos.
 

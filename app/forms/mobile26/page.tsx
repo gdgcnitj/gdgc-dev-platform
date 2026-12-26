@@ -4,7 +4,7 @@ import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
 
 export const metadata: Metadata = {
-  title: "App Dev · GDGC NITJ",
+  title: "App Dev",
   robots: { index: false, follow: false },
 };
 

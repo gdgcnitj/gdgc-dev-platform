@@ -27,11 +27,27 @@ Pages use server components unless they declare `"use client"`.
 | `lib/content/alumni.ts`                        | Alumni roster and batch grouping                                                                           |
 | `lib/share/`, `opengraph-image.tsx` files      | Link preview images, drawn at build time from page and event content                                       |
 | `lib/site.ts`                                  | Public origin used for absolute links in page metadata                                                     |
+| `lib/seo.ts`, `components/structured-data.tsx` | Page titles, descriptions, canonical addresses, and facts for search engines                               |
+| `app/sitemap.ts`, `app/robots.ts`              | Published pages for search engines, built from the event registry                                          |
+| `app/icon.png`, `favicon.ico`, `apple-icon.png` | Site icons at fixed addresses                                                                              |
 | `lib/form-hash-secret.ts`                      | Secret that keys the hashes in form attempt limits                                                         |
 | `app/home.css`                                 | Home-page and navigation styles                                                                            |
 | `app/fonts/google-sans/`                       | Local home-page font and its license                                                                       |
 | `lib/database/`                                | Database connection, schema, and relations                                                                 |
 | `drizzle/`                                     | Database migrations and metadata                                                                           |
+
+## Search engines
+
+Give each public page its title, description, and path with `pageMetadata`. The
+layout adds "· GDGC NITJ" to the title. Do not set a canonical address in the
+layout, because error pages and forms would inherit it.
+
+Published events enter the sitemap on their own. Drafts, unlisted events, and forms
+stay out, and unlisted events and forms also set `noindex`. An event gets `Event`
+structured data only when it has a place and an exact date. Text that visitors read
+must be in the first response, not only after scripts run.
+
+Cloudflare adds its own lines above `robots.txt` on the live site.
 
 ## Data flow
 

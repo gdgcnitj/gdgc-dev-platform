@@ -6,7 +6,7 @@ export const orientation = defineEvent({
   title: "Orientation 2026",
   kind: "orientation",
   summary:
-    "We welcomed the incoming batch to GDG on Campus NIT Jalandhar, introducing our eight specialized domains and sharing how to build, learn, and grow with the community.",
+    "We welcomed the new batch to GDG on Campus NIT Jalandhar, introduced our eight domains, and shared how to learn and build with the community.",
   status: "completed",
   visibility: "published",
   color: "yellow",
@@ -72,22 +72,22 @@ export const orientation = defineEvent({
       ],
       cards: [
         {
-          title: "Who We Are",
+          title: "Who we are",
           description:
             "A vibrant community of passionate student developers, designers, and algorithmic problem-solvers backed by Google Developers at NIT Jalandhar.",
         },
         {
-          title: "What We Do",
+          title: "What we do",
           description:
             "We organize flagship national hackathons like HackMOL, internal sprint contests like MiniMol, technical workshops, and real-world project incubators.",
         },
         {
-          title: "Eight Specialized Domains",
+          title: "Eight specialized domains",
           description:
             "Web, Mobile, AI/ML, Cloud & DevSecOps, Competitive Programming, UI/UX Design, Women in Tech (WiT), and Creatives & Media.",
         },
         {
-          title: "How to Get Involved",
+          title: "How to get involved",
           description:
             "Structured learning roadmaps, active open-source projects, study circles, and upcoming recruitment drives for freshman talent.",
         },

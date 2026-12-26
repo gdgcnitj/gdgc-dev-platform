@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { HeroArtwork } from "@/components/home/hero-artwork";
 import { MediaFrame } from "@/components/home/media-frame";
 import { Button } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export default function HomeHero() {
           <div className="club-actions">
             <Button asChild className="club-button">
               <Link href="#join">
-                Join the community <ArrowUpRight className="club-action-arrow" aria-hidden="true" />
+                Join the community <ArrowDown className="club-action-arrow club-arrow-down" aria-hidden="true" />
               </Link>
             </Button>
             <Button asChild variant="outline" className="club-button club-button-secondary">

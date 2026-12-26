@@ -8,7 +8,11 @@ import {
   getEventById,
   getFeaturedEvents,
 } from "@/lib/content/events";
+import sitemap from "@/app/sitemap";
+import { commonQuestions } from "@/lib/content/home";
 import { getProblemStatements } from "@/lib/content/problem-statements";
+import { eventStructuredData } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 import {
   canRegister,
   eventCover,
@@ -409,4 +413,54 @@ test("schedule items reject an end date without a valid start date", () => {
   assert.equal(parse({ startsOn: "2027-01-10" }), true);
   assert.equal(parse({ endsOn: "2027-01-10" }), false);
   assert.equal(parse({ startsOn: "2027-01-10", endsOn: "2027-01-09" }), false);
+});
+
+test("common questions link to pages and sections that exist", () => {
+  for (const { question, link } of commonQuestions) {
+    if (!link || !link.href.startsWith("/")) continue;
+    const [path, anchor] = link.href.split("#");
+    if (path === "/events") continue;
+    const event = getEvent(path.replace("/events/", ""));
+    assert.ok(event && allEvents.includes(event), question);
+    if (anchor)
+      assert.ok(
+        event.sections.some(
+          (section) => !section.hidden && `section-${section.id}` === anchor,
+        ),
+        question,
+      );
+  }
+});
+
+test("event cards keep the status and photo position they need", () => {
+  const event = getEvent("hackmol")!;
+  const summary = eventSummary(event);
+  assert.equal(summary.status, event.status);
+  assert.equal(eventCover(summary)?.position, eventCover(event)?.position);
+});
+
+test("the sitemap lists every published event and no unlisted one", () => {
+  const urls = sitemap().map(({ url }) => url);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const event of eventPages)
+    assert.equal(
+      urls.includes(`${siteUrl}/events/${event.slug}`),
+      event.visibility === "published",
+      event.slug,
+    );
+});
+
+test("published summaries fit in a search result", () => {
+  for (const event of allEvents)
+    assert.ok(event.summary.length <= 160, `${event.slug}: ${event.summary.length}`);
+});
+
+test("structured data leaves out events without an exact date", () => {
+  const types = (slug: string) =>
+    eventStructuredData(getEvent(slug)!)["@graph"].map((node) => node["@type"]);
+  assert.deepEqual(types("hackmol"), ["BreadcrumbList", "Event"]);
+  assert.deepEqual(types("minimol"), ["BreadcrumbList", "Event"]);
+  // Inductions and WinterFest only name a month. Bootcamp has no date.
+  for (const slug of ["inductions-2026", "winterfest", "bootcamp"])
+    assert.deepEqual(types(slug), ["BreadcrumbList"], slug);
 });

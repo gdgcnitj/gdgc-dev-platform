@@ -1,8 +1,13 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  usePathname,
+  useRouter,
+  useSearchParams,
+  type ReadonlyURLSearchParams,
+} from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ChallengeDocument } from "./challenge-document";
 import { eventPath } from "@/lib/events/helpers";
@@ -10,15 +15,13 @@ import type { EventProblemData } from "@/lib/content/problem-statements";
 import type { ClubEvent } from "@/lib/events/schema";
 
 type EventIdentity = Pick<ClubEvent, "slug" | "title" | "color">;
+type ViewProps = { event: EventIdentity; problemData: EventProblemData };
 
 function ProblemStatementsContent({
   event,
   problemData,
-}: {
-  event: EventIdentity;
-  problemData: EventProblemData;
-}) {
-  const searchParams = useSearchParams();
+  searchParams,
+}: ViewProps & { searchParams: URLSearchParams | ReadonlyURLSearchParams }) {
   const router = useRouter();
   const pathname = usePathname();
   const article = useRef<HTMLElement>(null);
@@ -83,12 +86,27 @@ function ProblemStatementsContent({
       scroll: false,
     });
   };
-  const selectStatement = (id: string) => {
-    shouldScroll.current = true;
+  const statementParams = (id: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("ps", id);
-    navigate(params);
+    return params;
   };
+  const selectStatement = (id: string) => {
+    shouldScroll.current = true;
+    navigate(statementParams(id));
+  };
+  // Real links, so each challenge can be opened in a new tab or shared.
+  const statementLink = (id: string) => ({
+    href: `${pathname}?${statementParams(id)}`,
+    replace: true,
+    scroll: false,
+    prefetch: false,
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      shouldScroll.current = true;
+      setHashTarget(undefined);
+    },
+  });
   const selectTrack = (trackId: string) => {
     shouldScroll.current = true;
     const params = new URLSearchParams(searchParams.toString());
@@ -139,11 +157,10 @@ function ProblemStatementsContent({
           )}
           <nav className="challenge-index" aria-label="Problem statements">
             {statements.map((statement) => (
-              <button
-                type="button"
+              <Link
+                {...statementLink(statement.id)}
                 key={statement.id}
                 aria-current={selected.id === statement.id ? "page" : undefined}
-                onClick={() => selectStatement(statement.id)}
               >
                 <span className="challenge-index-number">
                   {String(
@@ -153,7 +170,7 @@ function ProblemStatementsContent({
                   ).padStart(2, "0")}
                 </span>
                 <span>{statement.title}</span>
-              </button>
+              </Link>
             ))}
           </nav>
           {statements.length > 1 && (
@@ -202,30 +219,24 @@ function ProblemStatementsContent({
               aria-label="Next or previous challenge"
             >
               {position > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => selectStatement(statements[position - 1].id)}
-                >
+                <Link {...statementLink(statements[position - 1].id)}>
                   <ArrowLeft size={18} aria-hidden="true" />
                   <span>
                     <small>Previous challenge</small>
                     {statements[position - 1].title}
                   </span>
-                </button>
+                </Link>
               ) : (
                 <span />
               )}
               {position < statements.length - 1 && (
-                <button
-                  type="button"
-                  onClick={() => selectStatement(statements[position + 1].id)}
-                >
+                <Link {...statementLink(statements[position + 1].id)}>
                   <span>
                     <small>Next challenge</small>
                     {statements[position + 1].title}
                   </span>
                   <ArrowRight size={18} aria-hidden="true" />
-                </button>
+                </Link>
               )}
             </nav>
           )}
@@ -235,22 +246,19 @@ function ProblemStatementsContent({
   );
 }
 
-export function ProblemStatementsView({
-  event,
-  problemData,
-}: {
-  event: EventIdentity;
-  problemData: EventProblemData;
-}) {
+function ProblemStatementsFromUrl(props: ViewProps) {
+  return <ProblemStatementsContent {...props} searchParams={useSearchParams()} />;
+}
+
+/** The page is static, so it first shows the default challenge and then reads the address. */
+export function ProblemStatementsView(props: ViewProps) {
   return (
     <Suspense
       fallback={
-        <div className="club-container challenge-header">
-          <p>Loading problem statements…</p>
-        </div>
+        <ProblemStatementsContent {...props} searchParams={new URLSearchParams()} />
       }
     >
-      <ProblemStatementsContent event={event} problemData={problemData} />
+      <ProblemStatementsFromUrl {...props} />
     </Suspense>
   );
 }

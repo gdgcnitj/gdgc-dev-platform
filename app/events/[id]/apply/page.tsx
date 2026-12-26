@@ -7,7 +7,7 @@ import { canRegister, registrationStatus } from "@/lib/events/helpers";
 import { ApplicationFlow } from "@/components/inductions/application-flow";
 
 export const metadata: Metadata = {
-  title: "Apply · GDGC NITJ",
+  title: "Apply",
   robots: { index: false, follow: true },
 };
 

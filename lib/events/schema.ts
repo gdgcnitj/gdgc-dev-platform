@@ -234,6 +234,8 @@ export const eventSchema = z
       .object({
         mode: z.enum(["in-person", "online", "hybrid"]),
         name: copy.optional(),
+        // Only for events away from campus. Search engines read it.
+        address: copy.optional(),
         url: webUrl.optional(),
       })
       .optional(),
@@ -243,6 +245,8 @@ export const eventSchema = z
         src: z.string().startsWith("/images/"),
         alt: copy,
         caption: copy.optional(),
+        // CSS object-position, for a photo whose subject sits off center.
+        position: copy.optional(),
         kind: z.enum(["photo", "poster", "illustration"]).default("photo"),
       }),
     ),
@@ -360,6 +364,7 @@ export type EventSummary = Pick<
   | "kind"
   | "categoryLabel"
   | "summary"
+  | "status"
   | "color"
   | "date"
   | "location"
