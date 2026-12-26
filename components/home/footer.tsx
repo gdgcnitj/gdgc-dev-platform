@@ -1,16 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  CalendarDays,
-  Github,
-  Instagram,
-  Linkedin,
-  Youtube,
-} from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Instagram, Linkedin, Youtube } from "lucide-react";
 import logo from "@/app/assets/navbarLogo.svg";
+import { Button } from "@/components/ui/button";
 import { socialLinks } from "@/lib/content/home";
 
 const footerGroups = [
@@ -34,89 +26,39 @@ const footerGroups = [
   },
 ];
 
-const joinRoutes = [
-  {
-    title: "Come to an event",
-    description: "See what we have run so far and what is coming up.",
-    action: "Browse events",
-    href: "/events",
-    icon: CalendarDays,
-    tone: "blue",
-  },
-  {
-    title: "Build with us",
-    description: "Read our code and suggest changes, including to this website.",
-    action: "Open GitHub",
-    href: socialLinks.github,
-    icon: Github,
-    tone: "green",
-  },
-  {
-    title: "Message the team",
-    description: "Ask about domains, inductions, or anything else.",
-    action: "Open Instagram",
-    href: socialLinks.instagram,
-    icon: Instagram,
-    tone: "yellow",
-  },
-];
-
-function JoinInvitation() {
-  return (
-    <section
-      id="join"
-      className="club-footer-invitation"
-      aria-labelledby="join-title"
-      data-reveal
-    >
-      <h2 id="join-title">Join the community.</h2>
-      <ul className="club-join-routes">
-        {joinRoutes.map(({ title, description, action, href, icon: Icon, tone }) => {
-          const external = href.startsWith("http");
-          const Arrow = external ? ArrowUpRight : ArrowRight;
-          return (
-            <li key={title}>
-              <Link
-                href={href}
-                className="club-join-route"
-                data-tone={tone}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-              >
-                <span className="club-join-icon">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <span className="club-join-copy">
-                  <strong>{title}</strong>
-                  <span>{description}</span>
-                </span>
-                <span className="club-join-action">
-                  {action}
-                  <Arrow className="club-action-arrow" size={16} aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
-/** The homepage adds the invitation. Other pages use the short footer. */
-export function HomeFooter({ invitation = false }: { invitation?: boolean }) {
+export function HomeFooter() {
   return (
     <div className="club-footer-shell">
       <footer className="club-footer">
         <div className="club-container">
-          {invitation && <JoinInvitation />}
+          <section
+            id="join"
+            className="club-footer-invitation"
+            aria-labelledby="join-title"
+            data-reveal
+          >
+            <h2 id="join-title">
+              Join the<br />community.
+            </h2>
+            <div className="club-footer-invitation-copy">
+              <p>Talk to the chapter about domains, events, and how to get involved.</p>
+              <Button asChild className="club-button club-footer-button">
+                <a href={socialLinks.instagram} target="_blank" rel="noreferrer">
+                  Contact on Instagram <ArrowUpRight className="club-action-arrow" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+          </section>
           <div className="club-footer-content">
             <div className="club-footer-identity">
               <Link href="/" className="club-brand">
                 <Image src={logo} alt="" width={38} height={30} />
                 <span>GDGC NITJ</span>
               </Link>
-              <p>The student developer community at NIT Jalandhar.</p>
+              <p>
+                GDG on Campus at NIT Jalandhar.<br />
+                A student community for learning and building with technology.
+              </p>
               <div className="club-footer-socials" aria-label="Community channels">
                 <a href={socialLinks.instagram} aria-label="Instagram" target="_blank" rel="noreferrer">
                   <Instagram size={20} aria-hidden="true" />

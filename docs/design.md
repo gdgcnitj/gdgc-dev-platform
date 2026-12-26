@@ -28,7 +28,7 @@ The implementation uses original artwork and this club's content.
 | Faculty coordinators | Show the faculty who coordinate the chapter | Light gray field after the student leads. Heading on the left, two cards on the right: portrait, name, title, and email |
 | Gallery | Show life in the community | Green grid field with a slanted top edge. One large photo beside four smaller photos |
 | Common questions | Answer questions about taking part | Light gray field before the footer with native disclosure controls |
-| Footer | Give visitors a next step and key links | Plain dark panel. The home page adds an invitation with three ways to join. Every page has the club identity, social channels, and grouped links |
+| Footer | Give visitors a next step and key links | Plain dark panel with the invitation, club identity, social channels, and grouped links |
 
 ## Sections and dividers
 
@@ -157,10 +157,10 @@ Use answers that give clear next steps.
 Confirm membership rules before adding them to the answers.
 The footer uses the layout structure from `~/git/layr/landing/components/layout/footer.tsx`.
 Keep the Google type and colors used by this site.
-Show the join invitation on the home page only, above the club identity and links.
-It offers three routes: come to an event, look at the code, or message the team.
+Place the join invitation above the club identity and grouped navigation links.
+Use the existing Instagram channel for contact until a joining route is confirmed.
 Give an answer a link when a page or channel covers the next step.
-Make every control at least `40px` tall.
+Make every control at least `40px` tall on phones.
 Hide decorative drawings when the layout becomes one column and they push content down.
 Use a mobile menu with a clear open and close control.
 Close the menu when a visitor selects a link or presses Escape.
