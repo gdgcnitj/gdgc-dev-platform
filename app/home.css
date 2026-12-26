@@ -363,7 +363,7 @@ html:has(.club-home) { scroll-behavior: smooth; }
 }
 .club-event-group + .club-event-group,
 .club-department-grid + .club-subsection-title { margin-top: 48px; }
-.club-event-group > .club-event-upcoming + .club-event-grid { margin-top: 28px; }
+.club-event-group > .club-event-upcoming + :is(.club-event-upcoming, .club-event-grid) { margin-top: 28px; }
 .club-events-note {
   display: flex;
   flex-wrap: wrap;
@@ -1255,7 +1255,7 @@ html:has(.club-home) { scroll-behavior: smooth; }
   .club-alumni-art { display: none; }
   .club-event-group + .club-event-group,
   .club-department-grid + .club-subsection-title { margin-top: 36px; }
-  .club-event-group > .club-event-upcoming + .club-event-grid { margin-top: 12px; }
+  .club-event-group > .club-event-upcoming + :is(.club-event-upcoming, .club-event-grid) { margin-top: 12px; }
   .club-events-note { margin-top: 20px; padding: 14px 20px 8px; border-radius: 20px; }
   .club-event-grid { grid-template-columns: 1fr; gap: 12px; }
   .club-event-photo { aspect-ratio: 1.4; }

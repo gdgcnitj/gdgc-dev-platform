@@ -17,8 +17,10 @@ function EventGroup({
   lead?: boolean;
 }) {
   if (!events.length) return null;
-  const large = lead ? events.slice(0, 1) : [];
-  const rest = lead ? events.slice(1) : events;
+  // Two events are both large, so the second never sits alone in a row of three.
+  const largeCount = lead ? (events.length === 2 ? 2 : 1) : 0;
+  const large = events.slice(0, largeCount);
+  const rest = events.slice(largeCount);
   return (
     <div className="club-event-group">
       <h3 className="club-subsection-title">{title}</h3>
