@@ -39,24 +39,38 @@ export function visibleSections(event: ClubEvent) {
   return event.sections.filter((section) => !section.hidden);
 }
 
+function localDay(now: number, timeZone?: string) {
+  return new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone,
+  }).format(new Date(now));
+}
+
+/** True while today, in the event's timezone, falls within a schedule item's dates. */
+export function isCurrentItem(
+  event: Pick<ClubEvent, "date" | "status">,
+  item: { startsOn?: string; endsOn?: string },
+  now = Date.now(),
+) {
+  if (!item.startsOn || (event.status !== "scheduled" && event.status !== "live"))
+    return false;
+  const today = localDay(now, event.date?.timezone ?? "Asia/Kolkata");
+  return item.startsOn <= today && today <= (item.endsOn ?? item.startsOn);
+}
+
 export function registrationStatus(event: ClubEvent, now = Date.now()) {
   const registration = event.registration;
   if (registration.mode === "none") return "none";
   const lastDay = event.date?.endsOn ?? event.date?.startsOn;
-  const localDay =
-    lastDay &&
-    new Intl.DateTimeFormat("en-CA", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      timeZone: event.date?.timezone,
-    }).format(new Date(now));
+  const today = lastDay && localDay(now, event.date?.timezone);
   if (
     (event.status !== "scheduled" && event.status !== "live") ||
     registration.state === "closed" ||
     (registration.closesAt && now >= Date.parse(registration.closesAt)) ||
     (event.date?.endsAt && now >= Date.parse(event.date.endsAt)) ||
-    (lastDay && localDay && localDay > lastDay)
+    (lastDay && today && today > lastDay)
   )
     return "closed";
   if (

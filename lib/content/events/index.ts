@@ -5,10 +5,12 @@ import { hackmol } from "./hackmol";
 import { minimol } from "./minimol";
 import { orientation } from "./orientation-2026";
 import { winterfest } from "./winterfest";
+import { winterWithMurphy } from "./winter-with-murphy";
 import type { ClubEvent } from "@/lib/events/schema";
 import { compareEventListing } from "@/lib/events/helpers";
 
 const events: ClubEvent[] = [
+  winterWithMurphy,
   inductions,
   minimol,
   orientation,
@@ -48,12 +50,17 @@ export const allEvents = events
   .filter((event) => event.visibility === "published")
   .sort(compareEventListing);
 
+// Every event with a page, including unlisted ones that only open by link.
+export const eventPages = events.filter(
+  (event) => event.visibility !== "draft",
+);
+
 export function getEvent(slug: string) {
-  return allEvents.find((event) => event.slug === slug);
+  return eventPages.find((event) => event.slug === slug);
 }
 
 export function getEventById(id: string) {
-  return allEvents.find((event) => event.id === id);
+  return eventPages.find((event) => event.id === id);
 }
 
 export function getFeaturedEvents(now = Date.now()) {
