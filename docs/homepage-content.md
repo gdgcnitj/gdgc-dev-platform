@@ -107,21 +107,50 @@ Edit `alumni` in `lib/content/alumni.ts`.
 The alumni page groups people by `batch`, the graduation year, with the newest batch first.
 A new batch gets its own section when you add its first person.
 Store portraits in `public/images/alumni/<batch>/`.
+The page opens with the chapter story from the 2019 DSC NITJ site, then lists
+past chapter leads, co-leads, domain leads, the founding DSC core team and
+committee, the 2020–22 Class of 2023 DSC team, the 2021–22 Class of 2024
+welcome teams, the 2023–24 and 2024–25 domain core teams from the chapter's
+team posts, and other past core members whose role and graduating batch are
+confirmed.
+Current leads stay on the home page until their term ends.
+Add a person only when a public chapter post, club page, or the person's own
+profile confirms the role and graduating batch. Use a LinkedIn profile photo
+when the chapter has not supplied a portrait. Class of 2020 portraits use the
+LinkedIn profile photos. An earlier HackMOL portrait, a photo from the 2019
+DSC team page, or a chapter team slide may be reused.
+Alumni card photos use a 4:3 frame. Crop a team slide to 4:3 around the person's
+face, and leave out the name and role printed on the slide.
 
 | Field        | Content                                                      |
 | ------------ | ------------------------------------------------------------ |
 | `department` | Department `id` from `departments`; sets the icon and color  |
 | `role`       | Role shown on the card; defaults to the department title     |
 | `session`    | Session the role was held, such as `2024–25`                 |
-| `nowAt`      | Current company or program, shown as "@ Microsoft"; optional |
-| `note`       | Short line from the alumni; optional                         |
+| `nowAt`      | Current company or program name, used in search; optional    |
+| `current`    | Current employer: `companyId` from `companies.ts`, plus optional `title` |
+| `previous`   | Previous employers as `{ companyId, title? }` entries        |
+| `employmentSource` | Page used to verify employment, usually the LinkedIn profile |
 | `links`      | Same `linkedin`, `instagram`, and `website` keys as leads    |
 
-Add `nowAt` only when the person confirms it.
+Add employment only when a LinkedIn profile, official placement page, or the
+person's own public profile confirms it. Keep the source URL in `employmentSource`.
+If a current employer cannot be verified, leave `nowAt` and `current` unset.
+Edit employer records in `lib/content/companies.ts`. Store logos in
+`public/images/companies/` and set `logo` on the company. Use the LinkedIn
+company logo when that page has one. If LinkedIn has no company logo, use a
+mark from the official site, app listing, or another public page for that
+employer. Save each logo as WebP, at most 96px on its longest side; the page
+serves these files as they are. Each alumni card shows the current and previous
+company logos. Select the logos to list the company names and roles.
 A card without a role or department shows "Role coming soon".
 Entries with `pending: true` are placeholder cards; search skips them.
 Replace a placeholder with the person's details and remove `pending`.
 The search box matches names, roles, departments, companies, and batch years.
+The company filter lists the ten employers with the most alumni, six on phones,
+and shows people who work there now or worked there before. Search covers every
+other company.
+The year links at the top jump to each class, and follow the current search.
 When current leads graduate, add them to `alumni` with their batch and department.
 
 ## HackMOL
