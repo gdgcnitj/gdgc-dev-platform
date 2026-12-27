@@ -162,6 +162,8 @@ Use the existing Instagram channel for contact until a joining route is confirme
 Give an answer a link when a page or channel covers the next step.
 Make every control at least `40px` tall on phones.
 Hide decorative drawings when the layout becomes one column and they push content down.
+Keep HackMOL in the main navigation, after Events.
+List earlier HackMOL editions in two columns, and show each organizing team three people to a row.
 Use a mobile menu with a clear open and close control.
 Close the menu when a visitor selects a link or presses Escape.
 Use native disclosure controls for the common questions. Open one answer at a time.

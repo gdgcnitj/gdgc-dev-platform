@@ -670,6 +670,104 @@ html:has(.club-home) { scroll-behavior: smooth; }
   font-size: 13px;
   font-weight: 500;
 }
+.club-hackmol-hero-photo,
+.club-hackmol-featured .club-hackmol-photo,
+.club-hackmol-card .club-hackmol-photo,
+.club-hackmol-shot-cover .club-hackmol-photo,
+.club-hackmol-cover {
+  aspect-ratio: 16 / 9;
+}
+.club-hackmol-hero-photo { width: 100%; }
+.club-hackmol-cover,
+.club-hackmol-media-poster .club-hackmol-photo { background: #111; }
+.club-hackmol-cover > img,
+.club-hackmol-media-poster .club-hackmol-photo > img { object-fit: contain; padding: 0; }
+.club-hackmol-hero .club-hero-description { max-width: 520px; }
+.club-hackmol-featured .club-event-copy h3 { font-size: clamp(28px, 3.6vw, 44px); }
+.club-hackmol-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.club-hackmol-links a {
+  color: var(--club-action);
+  font-size: 14px;
+  font-weight: 500;
+}
+.club-hackmol-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.club-hackmol-list { display: flex; flex-direction: column; gap: 16px; }
+.club-hackmol-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.club-hackmol-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: var(--club-paper);
+  border-radius: 24px;
+}
+.club-hackmol-card .club-hackmol-photo { aspect-ratio: 16 / 9; }
+.club-hackmol-card-copy h3 {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.club-hackmol-card-copy > p:not(.club-event-category):not(.club-hackmol-links) {
+  margin-top: 8px;
+  color: var(--club-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.club-hackmol-card-copy .club-text-link { margin-top: 16px; }
+.club-hackmol-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.club-hackmol-shot { margin: 0; }
+.club-hackmol-shot .club-hackmol-photo {
+  aspect-ratio: 1.5;
+  border-radius: 24px;
+}
+.club-hackmol-shot-cover .club-hackmol-photo {
+  aspect-ratio: 16 / 9;
+}
+.club-hackmol-shot figcaption {
+  margin-top: 10px;
+  color: var(--club-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.club-hackmol-team {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 8px;
+}
+.club-hackmol-person h3 { font-size: 20px; }
+.club-hackmol-person a:hover { color: var(--club-action); }
+.club-hackmol-person p { margin-top: 6px; color: var(--club-muted); font-size: 14px; }
+.club-hackmol-empty { color: var(--club-muted); font-size: 16px; }
+.club-hackmol-other {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--club-paper);
+  border: 1px solid var(--club-line);
+  border-radius: 20px;
+}
+.club-hackmol-other span { display: flex; flex-direction: column; gap: 4px; }
+.club-hackmol-other strong { font-size: 18px; font-weight: 500; }
+.club-hackmol-other span span { color: var(--club-muted); font-size: 14px; }
+.club-hackmol-other:hover { background: #e8f0fe; }
 .club-event-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1184,6 +1282,9 @@ html:has(.club-home) { scroll-behavior: smooth; }
   .club-questions-heading > p { max-width: 500px; }
   .club-alumni-hero { grid-template-columns: 1fr; gap: 32px; }
   .club-alumni-art { max-width: 420px; justify-self: center; }
+  .club-hackmol-hero-photo { max-width: 520px; justify-self: center; }
+  .club-hackmol-photos { grid-template-columns: 1fr; }
+  .club-hackmol-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .club-footer-invitation { grid-template-columns: 1fr; gap: 28px; }
   .club-footer-invitation-copy { padding-left: 0; border-left: 0; justify-self: start; max-width: 440px; }
   .club-footer-content { grid-template-columns: 1fr; gap: 36px; }
@@ -1238,6 +1339,7 @@ html:has(.club-home) { scroll-behavior: smooth; }
   .club-field-action,
   .club-field-note { flex-shrink: 0; padding-inline: 16px; }
   .club-alumni-art { display: none; }
+  .club-hackmol-hero-photo { display: none; }
   .club-event-group + .club-event-group,
   .club-department-grid + .club-subsection-title { margin-top: 36px; }
   .club-event-group > .club-event-upcoming + :is(.club-event-upcoming, .club-event-grid) { margin-top: 12px; }
@@ -1605,4 +1707,7 @@ a:focus-visible > .club-arrow-up { transform: translateY(-2px); }
   .club-event-card:not(.club-event-upcoming) .club-event-copy :is(h3, h4) { margin-top: 2px; font-size: 19px; }
   .club-event-card:not(.club-event-upcoming) .club-event-meta { margin-top: 6px; }
   .club-event-card:not(.club-event-upcoming) .club-event-actions { display: none; }
+  .club-hackmol-grid { grid-template-columns: 1fr; }
+  .club-hackmol-shot .club-hackmol-photo { aspect-ratio: 1.4; }
+  .club-hackmol-shot-cover .club-hackmol-photo { aspect-ratio: 16 / 9; }
 }

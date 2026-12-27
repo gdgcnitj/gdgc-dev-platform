@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { allEvents } from "@/lib/content/events";
+import { hackmolEditions, hackmolPath } from "@/lib/content/hackmol";
 import { getProblemStatements } from "@/lib/content/problem-statements";
 import { eventPath } from "@/lib/events/helpers";
 import { siteUrl } from "@/lib/site";
@@ -12,7 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [`${eventPath(event)}/problem-statements`]
       : []),
   ]);
-  return ["", "/events", "/alumni", ...events].map((path) => ({
+  return [
+    "",
+    "/events",
+    "/hackmol",
+    ...hackmolEditions.map(hackmolPath),
+    "/alumni",
+    ...events,
+  ].map((path) => ({
     url: `${siteUrl}${path}`,
   }));
 }
