@@ -43,7 +43,7 @@ function workshop() {
     media: [
       {
         id: "poster",
-        src: "/images/events/bootcamp.jpg",
+        src: "/images/events/bootcamp.webp",
         alt: "Session poster",
       },
     ],

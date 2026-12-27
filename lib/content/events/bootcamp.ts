@@ -13,7 +13,7 @@ export const bootcamp = defineEvent({
   media: [
     {
       id: "cover",
-      src: "/images/events/bootcamp.jpg",
+      src: "/images/events/bootcamp.webp",
       alt: "A video call with participants beside a shared screen",
       kind: "photo",
     },

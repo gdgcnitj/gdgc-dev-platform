@@ -23,14 +23,14 @@ export const minimol = defineEvent({
   media: [
     {
       id: "moment-1",
-      src: "/images/events/minimol2026/image1.jpg",
+      src: "/images/events/minimol2026/image1.webp",
       alt: "Participants developing prototypes in CC 301 computer lab",
       caption: "Teams immersed in the 8-hour development sprint at CC 301.",
       kind: "photo",
     },
     {
       id: "moment-2",
-      src: "/images/events/minimol2026/image2.jpg",
+      src: "/images/events/minimol2026/image2.webp",
       alt: "Teams coding and collaborating with laptops and workstations",
       caption:
         "Collaborative problem-solving and software development in full swing.",
@@ -38,7 +38,7 @@ export const minimol = defineEvent({
     },
     {
       id: "moment-3",
-      src: "/images/events/minimol2026/image3.jpg",
+      src: "/images/events/minimol2026/image3.webp",
       alt: "Mentors and judges evaluating a team demonstration",
       caption:
         "Live project evaluation and pitch demonstration with GDGC mentors.",

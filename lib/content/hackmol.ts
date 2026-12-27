@@ -62,7 +62,7 @@ export function hackmolListingPhoto(edition: HackmolEdition) {
 
 /** Shown beside the main heading on the HackMOL page. */
 export const hackmolHeroPhoto: HackmolPhoto = {
-  src: "/images/hackmol/6/group.jpg",
+  src: "/images/hackmol/6/group.webp",
   alt: "HackMOL 6.0 participants gathered outside a campus building with GDSC NITJ letters",
 };
 
@@ -80,11 +80,11 @@ export const hackmolEditions: HackmolEdition[] = [
       "A 30-hour onsite hackathon at NIT Jalandhar, themed around Hollow Knight.",
     place: "NIT Jalandhar",
     cover: {
-      src: "/images/hackmol/7/cover.jpg",
+      src: "/images/hackmol/7/cover.webp",
       alt: "HackMOL 7.0 Devfolio cover with the dates 28–29 March 2026",
     },
     group: {
-      src: "/images/hackmol/7/group.jpg",
+      src: "/images/hackmol/7/group.webp",
       alt: "The HackMOL 7.0 group together at the front of a classroom",
       position: "center 25%",
     },
@@ -95,14 +95,14 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Adesh Anurag",
         role: "Lead Organizer",
-        image: "/images/hackmol/7/team/adesh.jpg",
+        image: "/images/hackmol/7/team/adesh.webp",
         linkedin: "https://www.linkedin.com/in/adesh-anurag-176a44254/",
         twitter: "https://x.com/adexxhhh",
       },
       {
         name: "Chahat Kesharwani",
         role: "Event Coordinator",
-        image: "/images/hackmol/7/team/chahat.jpg",
+        image: "/images/hackmol/7/team/chahat.webp",
         linkedin: "https://www.linkedin.com/in/chahatkesharwani/",
         twitter: "https://x.com/chahatkesh",
         portfolio: "https://chahatkesh.me",
@@ -110,7 +110,7 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Rishi Ahuja",
         role: "Technical Lead",
-        image: "/images/hackmol/7/team/rishi.jpg",
+        image: "/images/hackmol/7/team/rishi.webp",
         linkedin: "https://www.linkedin.com/in/rishi-ahuja-b1a224310/",
         twitter: "https://x.com/Rishi2220",
         portfolio: "https://rishia.in/",
@@ -118,14 +118,14 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Vivek Dhiman",
         role: "Logistics Lead",
-        image: "/images/hackmol/7/team/vivek.jpg",
+        image: "/images/hackmol/7/team/vivek.webp",
         linkedin: "https://www.linkedin.com/in/vivek-dhiman-159a48254/",
         twitter: "https://x.com/VivekDh8882",
       },
       {
         name: "Jayant Joshi",
         role: "Operations Lead",
-        image: "/images/hackmol/7/team/jayant.jpg",
+        image: "/images/hackmol/7/team/jayant.webp",
         linkedin: "https://www.linkedin.com/in/jayant-joshi-642a79305/",
         twitter: "https://x.com/JayantJoshi_",
         portfolio: "https://jayantjoshi.netlify.app/",
@@ -133,7 +133,7 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Ayush Soni",
         role: "Marketing Lead",
-        image: "/images/hackmol/7/team/ayush.jpg",
+        image: "/images/hackmol/7/team/ayush.webp",
         linkedin: "https://www.linkedin.com/in/ayush-soni04/",
         twitter: "https://x.com/zoomba3421",
         portfolio: "https://ayushdesign.in/",
@@ -152,11 +152,11 @@ export const hackmolEditions: HackmolEdition[] = [
       "An onsite hackathon at NIT Jalandhar, organised with IOTA, the campus media cell.",
     place: "NIT Jalandhar",
     cover: {
-      src: "/images/hackmol/6/cover.jpg",
+      src: "/images/hackmol/6/cover.webp",
       alt: "HackMOL 6.0 Devfolio cover with the dates 10–11 April 2025",
     },
     group: {
-      src: "/images/hackmol/6/group.jpg",
+      src: "/images/hackmol/6/group.webp",
       alt: "HackMOL 6.0 participants gathered outside a campus building with GDSC NITJ letters",
     },
     website: { label: "v6.hackmol.com", url: "https://v6.hackmol.com" },
@@ -165,7 +165,7 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Gaurav Upadhyay",
         role: "Organizer",
-        image: "/images/alumni/2026/gaurav.jpeg",
+        image: "/images/alumni/2026/gaurav.webp",
         linkedin: "https://www.linkedin.com/in/igauravupadhyay/",
         twitter: "https://x.com/itzzgaurav7",
         portfolio: "https://gauravupadhyay.space/",
@@ -173,31 +173,31 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Saurabh Sahu",
         role: "Organizer",
-        image: "/images/alumni/2026/saurabh.jpeg",
+        image: "/images/alumni/2026/saurabh.webp",
         linkedin: "https://www.linkedin.com/in/saurabh-sahu-010223246/",
       },
       {
         name: "Karandeep Singh",
         role: "Organizing team",
-        image: "/images/alumni/2026/karandeep.png",
+        image: "/images/alumni/2026/karandeep.webp",
         linkedin: "https://www.linkedin.com/in/karandeep-singh-710719253/",
       },
       {
         name: "Joyjeet Banerjee",
         role: "Organizing team",
-        image: "/images/alumni/2026/joyjeet.png",
+        image: "/images/alumni/2026/joyjeet.webp",
         linkedin: "https://www.linkedin.com/in/joyjeet-banerjee-075420253/",
       },
       {
         name: "Himanshu Dania",
         role: "Organizing team",
-        image: "/images/alumni/2026/himanshu.png",
+        image: "/images/alumni/2026/himanshu.webp",
         linkedin: "https://www.linkedin.com/in/himanshu-dania-aa4643236/",
       },
       {
         name: "Deepak Kumar",
         role: "Organizing team",
-        image: "/images/alumni/2026/deepak.png",
+        image: "/images/alumni/2026/deepak.webp",
         linkedin: "https://www.linkedin.com/in/deepakkumar-dev/",
         twitter: "https://x.com/what_deepak_",
         portfolio: "https://whatdeepak.vercel.app/",
@@ -210,7 +210,7 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Arnav Anand",
         role: "Organizing team",
-        image: "/images/alumni/2026/arnav.png",
+        image: "/images/alumni/2026/arnav.webp",
         linkedin: "https://www.linkedin.com/in/arnav-anand2/",
         twitter: "https://x.com/thisis_arnav",
         portfolio: "https://capy-on-caffeine.vercel.app/",
@@ -229,11 +229,11 @@ export const hackmolEditions: HackmolEdition[] = [
       "A hybrid edition. Teams submitted ideas online, then the finale ran on campus.",
     place: "NIT Jalandhar",
     cover: {
-      src: "/images/hackmol/5/cover.jpg",
+      src: "/images/hackmol/5/cover.webp",
       alt: "HackMOL 5.0 Devfolio cover",
     },
     group: {
-      src: "/images/hackmol/5/group.jpg",
+      src: "/images/hackmol/5/group.webp",
       alt: "HackMOL 5.0 participants standing on stage in front of a GDSC NITJ sign",
     },
     website: { label: "v5.hackmol.com", url: "https://v5.hackmol.com" },
@@ -258,11 +258,11 @@ export const hackmolEditions: HackmolEdition[] = [
       "The first onsite finale, held as the opening event of Techniti at NIT Jalandhar.",
     place: "NIT Jalandhar",
     cover: {
-      src: "/images/hackmol/4/cover.jpg",
+      src: "/images/hackmol/4/cover.webp",
       alt: "HackMOL 4.0 Devfolio cover with the dates 25–26 February 2023",
     },
     group: {
-      src: "/images/hackmol/4/group.jpg",
+      src: "/images/hackmol/4/group.webp",
       alt: "HackMOL 4.0 participants gathered outside a campus building beside the event banner",
       position: "center 60%",
     },
@@ -282,7 +282,7 @@ export const hackmolEditions: HackmolEdition[] = [
       "A 36-hour virtual hackathon. Teams picked their own tracks and problem statements.",
     place: "Online",
     cover: {
-      src: "/images/hackmol/3/cover.jpg",
+      src: "/images/hackmol/3/cover.webp",
       alt: "HackMOL 3.0 Devfolio cover with code brackets on a dark background",
     },
     website: { label: "v3.hackmol.com", url: "https://v3.hackmol.com" },
@@ -291,26 +291,26 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Anubhav Gupta",
         role: "Lead Organizer",
-        image: "/images/hackmol/3/team/anubhav.jpg",
+        image: "/images/hackmol/3/team/anubhav.webp",
         linkedin: "https://www.linkedin.com/in/anubhav-gupta-6b87711b0/",
         twitter: "https://x.com/GuptaAnubhav12",
       },
       {
         name: "Amritpal Singh",
         role: "Co-Organizer",
-        image: "/images/hackmol/3/team/amritpal.jpg",
+        image: "/images/hackmol/3/team/amritpal.webp",
         linkedin: "https://www.linkedin.com/in/amritpal-singh-a80431191/",
       },
       {
         name: "Naaz",
         role: "Co-Organizer",
-        image: "/images/hackmol/3/team/naaz.jpg",
+        image: "/images/hackmol/3/team/naaz.webp",
         linkedin: "https://www.linkedin.com/in/naazk3/",
       },
       {
         name: "Anmol Virdi",
         role: "Co-Organizer",
-        image: "/images/hackmol/3/team/anmol.jpg",
+        image: "/images/hackmol/3/team/anmol.webp",
         linkedin: "https://www.linkedin.com/in/anmolvirdi/",
         twitter: "https://x.com/paracetanmol",
         portfolio: "https://anmolvirdi.github.io/",
@@ -318,20 +318,20 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Shikhar Srivastava",
         role: "Co-Organizer",
-        image: "/images/hackmol/3/team/shikhar.jpg",
+        image: "/images/hackmol/3/team/shikhar.webp",
         linkedin: "https://www.linkedin.com/in/shikhar236/",
       },
       {
         name: "Akshat Joshi",
         role: "Co-Organizer",
-        image: "/images/hackmol/3/team/akshat.jpg",
+        image: "/images/hackmol/3/team/akshat.webp",
         linkedin: "https://www.linkedin.com/in/akshat-joshi-6502871aa/",
         twitter: "https://x.com/AkshatJ48472617",
       },
       {
         name: "Nandini Jaryal",
         role: "Organizing team",
-        image: "/images/hackmol/3/team/nandini.jpg",
+        image: "/images/hackmol/3/team/nandini.webp",
         linkedin: "https://www.linkedin.com/in/nandinijaryal/",
         twitter: "https://x.com/enjaexoxo",
         portfolio: "https://enjae.netlify.app/",
@@ -354,11 +354,11 @@ export const hackmolEditions: HackmolEdition[] = [
     summary: "A 36-hour virtual hackathon, run online during the pandemic.",
     place: "Online",
     cover: {
-      src: "/images/hackmol/2/cover.jpg",
+      src: "/images/hackmol/2/cover.webp",
       alt: "HackMOL 2.0 Devfolio cover with the dates 29th–31st January 2021",
     },
     group: {
-      src: "/images/hackmol/2/group.jpg",
+      src: "/images/hackmol/2/group.webp",
       alt: "The HackMOL 2.0 organizing team seated together on campus",
     },
     devfolio: { label: "Devfolio", url: "https://hackmol.devfolio.co/" },
@@ -366,35 +366,35 @@ export const hackmolEditions: HackmolEdition[] = [
       {
         name: "Arsh Goyal",
         role: "Lead Organizer",
-        image: "/images/hackmol/2/team/arsh.jpg",
+        image: "/images/hackmol/2/team/arsh.webp",
         linkedin: "https://www.linkedin.com/in/arshgoyal/",
         twitter: "https://x.com/arsh_goyal",
       },
       {
         name: "Harsh Badhai",
         role: "Co-Organizer",
-        image: "/images/hackmol/2/team/harsh.jpg",
+        image: "/images/hackmol/2/team/harsh.webp",
         linkedin: "https://www.linkedin.com/in/harshbadhai",
         twitter: "https://x.com/harshbadhai28",
       },
       {
         name: "Lakshay Singhal",
         role: "Co-Organizer",
-        image: "/images/hackmol/2/team/lakshay.jpg",
+        image: "/images/hackmol/2/team/lakshay.webp",
         linkedin: "https://www.linkedin.com/in/lakshaysinghal08/",
         twitter: "https://x.com/lakshay_08",
       },
       {
         name: "Pawan Kholiya",
         role: "Co-Organizer",
-        image: "/images/hackmol/2/team/pawan.jpg",
+        image: "/images/hackmol/2/team/pawan.webp",
         linkedin: "https://www.linkedin.com/in/pawan-kholiya/",
         twitter: "https://x.com/PKholiy",
       },
       {
         name: "Pradyumn Gupta",
         role: "Co-Organizer",
-        image: "/images/hackmol/2/team/pradyumn.jpg",
+        image: "/images/hackmol/2/team/pradyumn.webp",
         linkedin: "https://www.linkedin.com/in/pradyumngupta/",
         twitter: "https://x.com/mr_pradyumn",
       },

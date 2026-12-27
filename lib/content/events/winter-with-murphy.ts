@@ -142,7 +142,7 @@ export const winterWithMurphy = defineEvent({
         {
           name: "Kartik Sirohi",
           role: "AI domain lead",
-          image: "/images/leads/kartik-sirohi.jpeg",
+          image: "/images/leads/kartik-sirohi.webp",
           url: "https://sirohikartik.github.io/",
         },
         { name: "Nawdeep Bijarnia", role: "Core member" },
