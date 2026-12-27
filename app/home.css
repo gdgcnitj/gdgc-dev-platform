@@ -642,6 +642,8 @@ html:has(.club-home) { scroll-behavior: smooth; }
 .club-alumni-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .club-alumni-photo { aspect-ratio: 1.25; }
 .club-alumni-photo > img { object-position: center top; }
+.club-alumni-slide { aspect-ratio: 1; background: #111; }
+.club-alumni-slide > img { object-fit: contain; object-position: center; }
 .club-alumni-session { color: var(--club-muted); font-weight: 400; }
 .club-alumni-pending { color: #9aa0a6; }
 .club-alumni-empty { color: var(--club-muted); font-size: 16px; text-align: center; }
@@ -652,6 +654,17 @@ html:has(.club-home) { scroll-behavior: smooth; }
   border-radius: 100px;
   background: var(--club-tone-soft);
   font-size: 13px;
+  font-weight: 500;
+}
+.club-alumni-story p {
+  margin: 0;
+  color: var(--club-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.club-alumni-story p + p { margin-top: 14px; }
+.club-alumni-story a {
+  color: var(--club-action);
   font-weight: 500;
 }
 /* Every HackMOL cover and photo uses the 16:9 shape of a Devfolio cover. */

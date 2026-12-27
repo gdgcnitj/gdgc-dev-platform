@@ -107,9 +107,22 @@ Edit `alumni` in `lib/content/alumni.ts`.
 The alumni page groups people by `batch`, the graduation year, with the newest batch first.
 A new batch gets its own section when you add its first person.
 Store portraits in `public/images/alumni/<batch>/`.
+The page opens with the chapter story from the 2019 DSC NITJ site, then lists
+past chapter leads, co-leads, domain leads, the founding DSC core team and
+committee, the 2020–22 Class of 2023 DSC team, the 2021–22 Class of 2024
+welcome teams, the 2023–24 and 2024–25 domain core teams from the chapter's
+team posts, and other past core members whose role and graduating batch are
+confirmed.
+Current leads stay on the home page until their term ends.
+Add a person only when a public chapter post, club page, or the person's own
+profile confirms the role and graduating batch. Leave a portrait unset until
+the chapter supplies one. An earlier HackMOL portrait, a photo from the 2019
+DSC team page, or a full chapter team slide may be reused. Set `imageFit` to
+`contain` when the image is a full slide.
 
 | Field        | Content                                                      |
 | ------------ | ------------------------------------------------------------ |
+| `imageFit`   | Set to `contain` for a full team slide                       |
 | `department` | Department `id` from `departments`; sets the icon and color  |
 | `role`       | Role shown on the card; defaults to the department title     |
 | `session`    | Session the role was held, such as `2024–25`                 |

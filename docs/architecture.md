@@ -8,7 +8,7 @@ Pages use server components unless they declare `"use client"`.
 | `app/page.tsx`                                 | Club home page                                                                                             |
 | `app/layout.tsx`                               | Shared page layout, fonts, navigation, and theme                                                           |
 | `app/template.tsx`                             | Short fade when moving between pages. The header stays still.                                              |
-| `app/alumni/`                                  | Alumni page, grouped by graduating batch                                                                   |
+| `app/alumni/`                                  | Alumni page, with the 2019 founding story and teams grouped by graduating batch                            |
 | `app/hackmol/`                                 | HackMOL archive and a detail page for each edition                                                         |
 | `app/events/`                                  | Searchable archive, shared event page, challenge archive, scoped styles, and registration server action    |
 | `app/events/[id]/apply/`                       | Single induction application, legacy department redirects, and submission server action                    |
@@ -25,7 +25,7 @@ Pages use server components unless they declare `"use client"`.
 | `lib/events/`                                  | Event schema and types, authoring presets, display helpers, registration availability checks, and tests    |
 | `components/events/`                           | Shared carousel, event cards, directory filters, content sections, registration form, and challenge viewer |
 | `lib/content/problem-statements.ts`            | Challenge archive lookup derived from event sections                                                       |
-| `lib/content/alumni.ts`                        | Alumni roster and batch grouping                                                                           |
+| `lib/content/alumni.ts`                        | Alumni roster, founding story, and batch grouping                                                          |
 | `lib/content/hackmol.ts`                       | HackMOL editions, covers, group photos, links, and teams                                                   |
 | `lib/share/`, `opengraph-image.tsx` files      | Link preview images, drawn at build time from page and event content                                       |
 | `lib/site.ts`                                  | Public origin used for absolute links in page metadata                                                     |

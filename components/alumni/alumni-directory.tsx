@@ -6,7 +6,7 @@ import { Search, Users } from "lucide-react";
 import { MediaFrame } from "@/components/home/media-frame";
 import { ProfileLinks } from "@/components/home/profile-links";
 import { SectionHeading } from "@/components/home/section-heading";
-import { alumniByBatch, type Alumnus } from "@/lib/content/alumni";
+import { alumniByBatch, alumniStory, type Alumnus } from "@/lib/content/alumni";
 import { departments } from "@/lib/content/home";
 
 const fields = ["blue", "green", "yellow"] as const;
@@ -18,7 +18,7 @@ function departmentOf(person: Alumnus) {
 
 function matches(person: Alumnus, query: string) {
   const department = departmentOf(person);
-  return [person.name, person.role, department?.title, person.nowAt, String(person.batch)]
+  return [person.name, person.role, person.session, department?.title, person.nowAt, String(person.batch)]
     .some((value) => value?.toLowerCase().includes(query));
 }
 
@@ -39,7 +39,7 @@ function AlumniCard({ person }: { person: Alumnus }) {
         label="Portrait coming soon"
         initials={person.initials}
         showLabel={false}
-        className="club-lead-photo club-alumni-photo"
+        className={`club-lead-photo club-alumni-photo${person.imageFit === "contain" ? " club-alumni-slide" : ""}`}
         sizes="(max-width: 1024px) 50vw, 33vw"
       />
       <div className="club-lead-copy">
@@ -78,7 +78,7 @@ export function AlumniDirectory() {
               The people who <span>built this.</span>
             </h1>
             <p className="club-hero-description">
-              Past leads of the chapter: what they led here, and where they are now.
+              Past teams of the chapter: what they built here, from the first DSC batch onward.
             </p>
             <div className="club-alumni-tools">
               <label className="club-alumni-search">
@@ -111,12 +111,29 @@ export function AlumniDirectory() {
           />
         </div>
       </section>
+      {!search && (
+        <section className="club-field club-field-soft club-field-slant" aria-labelledby="alumni-story-title">
+          <div className="club-container club-section">
+            <SectionHeading id="alumni-story-title" title={alumniStory.title} />
+            <div className="club-title-card club-alumni-story">
+              {alumniStory.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p>
+                <a href={alumniStory.source.href} rel="noreferrer" target="_blank">
+                  {alumniStory.source.label}
+                </a>
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
       {results.length ? (
         results.map(({ batch, people }, index) => (
           <section
             key={batch}
             id={`class-of-${batch}`}
-            className={`club-field club-field-${fields[index % fields.length]}${index ? " club-field-slant" : ""}`}
+            className={`club-field club-field-${fields[index % fields.length]}${index || !search ? " club-field-slant" : ""}`}
             aria-labelledby={`class-of-${batch}-title`}
           >
             <div className="club-container club-section">
