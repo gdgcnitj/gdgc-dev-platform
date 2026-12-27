@@ -9,6 +9,6 @@ export default function Image() {
     label: "HackMOL",
     title: "Seven editions.",
     accent: "One hackathon.",
-    photo: "/images/hackmol/7/cover.jpg",
+    photo: "/images/hackmol/7/cover.webp",
   });
 }

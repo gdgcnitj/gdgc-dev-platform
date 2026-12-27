@@ -74,7 +74,7 @@ export const facultyCoordinators: FacultyCoordinator[] = [
     id: "gopendra-vikram-singh",
     name: "Dr. Gopendra Vikram Singh",
     initials: "GS",
-    image: "/images/faculty/gopendra-vikram-singh.jpg",
+    image: "/images/faculty/gopendra-vikram-singh.webp",
     title: "Assistant Professor",
     email: "gopendra@nitj.ac.in",
     profile:
@@ -85,7 +85,7 @@ export const facultyCoordinators: FacultyCoordinator[] = [
     id: "prashant-shukla",
     name: "Dr. Prashant Shukla",
     initials: "PS",
-    image: "/images/faculty/prashant-shukla.jpg",
+    image: "/images/faculty/prashant-shukla.webp",
     title: "Assistant Professor",
     email: "shuklap@nitj.ac.in",
     profile:
@@ -99,7 +99,7 @@ export const chapterLeads: ChapterLead[] = [
     id: "anshuman",
     name: "Anshuman Bhardwaj",
     initials: "AB",
-    image: "/images/leads/anshuman.jpeg",
+    image: "/images/leads/anshuman.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/anshuman-bhardwaj-89476b23b/",
       instagram: "https://www.instagram.com/ansh_who_man/",
@@ -111,7 +111,7 @@ export const chapterLeads: ChapterLead[] = [
     id: "ayush",
     name: "Ayush Poddar",
     initials: "AP",
-    image: "/images/leads/ayush.jpg",
+    image: "/images/leads/ayush.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/ayush-poddar-159041310/",
       instagram: "https://www.instagram.com/ayush__5026/",
@@ -122,7 +122,7 @@ export const chapterLeads: ChapterLead[] = [
     id: "prachi",
     name: "Prachi Goyal",
     initials: "PG",
-    image: "/images/leads/prachi-goyal.jpeg",
+    image: "/images/leads/prachi-goyal.webp",
     imagePosition: "center 25%",
     links: {
       linkedin: "https://www.linkedin.com/in/prachi-goyal-226313325/",
@@ -140,7 +140,7 @@ const departmentProfiles: Record<
   web: {
     lead: "Anup",
     initials: "A",
-    image: "/images/leads/anup.jpg",
+    image: "/images/leads/anup.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/-anuptiwari",
       instagram: "https://www.instagram.com/anup_tiwari17",
@@ -151,7 +151,7 @@ const departmentProfiles: Record<
   ai: {
     lead: "Kartik Sirohi",
     initials: "KS",
-    image: "/images/leads/kartik-sirohi.jpeg",
+    image: "/images/leads/kartik-sirohi.webp",
     imagePosition: "center 22%",
     links: {
       linkedin: "https://www.linkedin.com/in/kartik-sirohi-b81625325/",
@@ -163,7 +163,7 @@ const departmentProfiles: Record<
   ui: {
     lead: "Kaushik",
     initials: "K",
-    image: "/images/leads/kaushik.jpg",
+    image: "/images/leads/kaushik.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/kaushik-kumar-527584399/",
       instagram: "https://www.instagram.com/_kaushik_1701_/",
@@ -174,7 +174,7 @@ const departmentProfiles: Record<
   cp: {
     lead: "Kavish",
     initials: "K",
-    image: "/images/leads/kavish.jpg",
+    image: "/images/leads/kavish.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/kavish0024/",
       instagram: "https://www.instagram.com/kavish_0024/",
@@ -184,7 +184,7 @@ const departmentProfiles: Record<
   mobile: {
     lead: "Rishi",
     initials: "R",
-    image: "/images/leads/rishi.jpg",
+    image: "/images/leads/rishi.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/rishi2220/",
       instagram: "https://www.instagram.com/rishia2220/",
@@ -195,7 +195,7 @@ const departmentProfiles: Record<
   wit: {
     lead: "Rydham",
     initials: "R",
-    image: "/images/leads/rydham.jpg",
+    image: "/images/leads/rydham.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/rydham-rydham-932094376/",
       instagram: "https://www.instagram.com/rydham._.77/",
@@ -205,7 +205,7 @@ const departmentProfiles: Record<
   devsecops: {
     lead: "Sushobhit",
     initials: "S",
-    image: "/images/leads/sushobhit.jpg",
+    image: "/images/leads/sushobhit.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/sushobhit-goyal-xdxd/",
       instagram: "https://www.instagram.com/sushobhitxd/",
@@ -215,7 +215,7 @@ const departmentProfiles: Record<
   creatives: {
     lead: "Vanshish",
     initials: "V",
-    image: "/images/leads/vanshish.jpg",
+    image: "/images/leads/vanshish.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/vanshishchaturvedi/",
       instagram: "https://www.instagram.com/vanshish_chaturvedi/",
@@ -232,11 +232,11 @@ export const departments: Department[] = departmentCatalog.map(
 );
 
 export const galleryMoments: GalleryMoment[] = [
-  { id: "life1", alt: "A presenter speaks to students seated at wooden desks in a lecture hall", image: "/images/life/life1.jpg" },
-  { id: "life2", alt: "A presentation at the front of a lecture theatre, seen from the back", image: "/images/life/life2.jpg" },
-  { id: "life3", alt: "Students gather around laptops at a round table", image: "/images/life/life3.jpg" },
-  { id: "life4", alt: "Students listen from long desks in a lecture hall", image: "/images/life/life4.jpg" },
-  { id: "life5", alt: "Students talk in a circle beside desks with laptops", image: "/images/life/life5.jpg" },
+  { id: "life1", alt: "A presenter speaks to students seated at wooden desks in a lecture hall", image: "/images/life/life1.webp" },
+  { id: "life2", alt: "A presentation at the front of a lecture theatre, seen from the back", image: "/images/life/life2.webp" },
+  { id: "life3", alt: "Students gather around laptops at a round table", image: "/images/life/life3.webp" },
+  { id: "life4", alt: "Students listen from long desks in a lecture hall", image: "/images/life/life4.webp" },
+  { id: "life5", alt: "Students talk in a circle beside desks with laptops", image: "/images/life/life5.webp" },
 ];
 
 // These answers give next steps. Confirm membership and event policies before adding them.
