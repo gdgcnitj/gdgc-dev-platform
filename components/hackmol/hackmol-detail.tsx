@@ -16,7 +16,6 @@ import {
   hackmolPath,
   type HackmolEdition,
   type HackmolPerson,
-  type HackmolPhoto,
 } from "@/lib/content/hackmol";
 
 function XIcon({
@@ -44,31 +43,6 @@ function initials(name: string) {
   return [words[0], words.length > 1 ? words.at(-1) : undefined]
     .map((word) => word?.[0]?.toUpperCase() ?? "")
     .join("");
-}
-
-function EditionPhoto({
-  photo,
-  label,
-}: {
-  photo?: HackmolPhoto;
-  label: string;
-}) {
-  return (
-    <figure
-      className={`club-hackmol-shot${photo?.kind === "poster" ? " club-hackmol-media-poster" : ""}${label === "Cover" ? " club-hackmol-shot-cover" : ""}`}
-    >
-      <MediaFrame
-        src={photo?.src}
-        alt={photo?.alt ?? label}
-        label={`${label} coming soon`}
-        className="club-hackmol-photo"
-        imagePosition={photo?.position}
-        sizes="(max-width: 900px) 100vw, 560px"
-        priority
-      />
-      <figcaption>{label}</figcaption>
-    </figure>
-  );
 }
 
 function TeamLinks({ person }: { person: HackmolPerson }) {
@@ -123,6 +97,8 @@ function TeamMember({ person }: { person: HackmolPerson }) {
 
 export function HackmolDetail({ edition }: { edition: HackmolEdition }) {
   const others = hackmolEditions.filter((item) => item.id !== edition.id);
+  const photos = [edition.cover, edition.group].filter((photo) => photo !== undefined);
+  const hasLinks = Boolean(edition.website || edition.devfolio || edition.eventHref);
   const facts = [
     { icon: CalendarDays, label: "Date", value: edition.date ?? String(edition.year) },
     { icon: MapPin, label: "Place", value: edition.place },
@@ -139,10 +115,6 @@ export function HackmolDetail({ edition }: { edition: HackmolEdition }) {
           </Link>
           <div className="event-header-grid">
             <div>
-              <p className="club-eyebrow">
-                <span className="club-tone-dot" />
-                {edition.title}
-              </p>
               <h1 id="hackmol-edition-title">{edition.title}</h1>
               <p className="club-hero-description">{edition.summary}</p>
             </div>
@@ -158,62 +130,76 @@ export function HackmolDetail({ edition }: { edition: HackmolEdition }) {
                   </div>
                 ))}
               </dl>
-              <div className="club-actions">
-                {edition.website && (
-                  <Button asChild className="club-button">
-                    <a href={edition.website.url} target="_blank" rel="noreferrer">
-                      Visit {edition.website.label}
-                      <ArrowUpRight size={17} aria-hidden="true" />
-                    </a>
-                  </Button>
-                )}
-                {edition.devfolio && (
-                  <Button
-                    asChild
-                    variant={edition.website ? "outline" : "default"}
-                    className={`club-button${edition.website ? " club-button-secondary" : ""}`}
-                  >
-                    <a href={edition.devfolio.url} target="_blank" rel="noreferrer">
-                      Open Devfolio
-                      <ArrowUpRight size={17} aria-hidden="true" />
-                    </a>
-                  </Button>
-                )}
-                {edition.eventHref && (
-                  <Button asChild variant="outline" className="club-button club-button-secondary">
-                    <Link href={edition.eventHref}>
-                      See the event recap
-                      <ArrowRight size={17} aria-hidden="true" />
-                    </Link>
-                  </Button>
-                )}
-              </div>
+              {hasLinks && (
+                <div className="club-actions">
+                  {edition.website && (
+                    <Button asChild className="club-button">
+                      <a href={edition.website.url} target="_blank" rel="noreferrer">
+                        Visit {edition.website.label}
+                        <ArrowUpRight size={17} aria-hidden="true" />
+                      </a>
+                    </Button>
+                  )}
+                  {edition.devfolio && (
+                    <Button
+                      asChild
+                      variant={edition.website ? "outline" : "default"}
+                      className={`club-button${edition.website ? " club-button-secondary" : ""}`}
+                    >
+                      <a href={edition.devfolio.url} target="_blank" rel="noreferrer">
+                        Open Devfolio
+                        <ArrowUpRight size={17} aria-hidden="true" />
+                      </a>
+                    </Button>
+                  )}
+                  {edition.eventHref && (
+                    <Button asChild variant="outline" className="club-button club-button-secondary">
+                      <Link href={edition.eventHref}>
+                        See the event recap
+                        <ArrowRight size={17} aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
-          <div className="club-hackmol-photos">
-            <EditionPhoto photo={edition.cover} label="Cover" />
-            <EditionPhoto photo={edition.group} label="Group photo" />
-          </div>
+          {photos.length > 0 && (
+            <div className="club-hackmol-photos">
+              {photos.map((photo) => (
+                <MediaFrame
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  label="HackMOL"
+                  className="club-hackmol-photo"
+                  imagePosition={photo.position}
+                  sizes={
+                    photos.length > 1
+                      ? "(max-width: 900px) 100vw, 560px"
+                      : "(max-width: 900px) 100vw, 720px"
+                  }
+                  priority
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
-      <section className="club-field club-field-soft" aria-labelledby="hackmol-team-title">
-        <div className="club-container club-section">
-          <div className="club-section-head" data-reveal>
-            <h2 id="hackmol-team-title">The team behind it.</h2>
-          </div>
-          {edition.team.length ? (
+      {edition.team.length > 0 && (
+        <section className="club-field club-field-soft" aria-labelledby="hackmol-team-title">
+          <div className="club-container club-section">
+            <div className="club-section-head" data-reveal>
+              <h2 id="hackmol-team-title">The team behind it.</h2>
+            </div>
             <div className="club-department-grid club-hackmol-team">
               {edition.team.map((person) => (
                 <TeamMember person={person} key={person.name} />
               ))}
             </div>
-          ) : (
-            <p className="club-title-card club-hackmol-empty">
-              The organizing team for this edition is not in the public archive.
-            </p>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
       <section className="club-container club-section" aria-labelledby="hackmol-other-title">
         <div className="club-section-head" data-reveal>
           <h2 id="hackmol-other-title">Other editions.</h2>

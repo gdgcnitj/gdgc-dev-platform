@@ -8,7 +8,6 @@ export type HackmolLink = {
 export type HackmolPhoto = {
   src: string;
   alt: string;
-  kind?: "photo" | "poster";
   position?: string;
 };
 
@@ -52,9 +51,20 @@ export function getHackmolEdition(slug: string) {
   return hackmolEditions.find((edition) => edition.slug === slug);
 }
 
+/** The edition number, such as "7.0". */
+export function hackmolNumber(edition: Pick<HackmolEdition, "title">) {
+  return edition.title.replace("HackMOL ", "");
+}
+
 export function hackmolListingPhoto(edition: HackmolEdition) {
   return edition.cover ?? edition.group;
 }
+
+/** Shown beside the main heading on the HackMOL page. */
+export const hackmolHeroPhoto: HackmolPhoto = {
+  src: "/images/hackmol/6/group.jpg",
+  alt: "HackMOL 6.0 participants gathered outside a campus building with GDSC NITJ letters",
+};
 
 // Dates, themes, photos, links, and teams come from the chapter GitHub archive,
 // the edition sites, Devfolio, and named organizer posts. Unknown facts stay absent.
@@ -72,12 +82,10 @@ export const hackmolEditions: HackmolEdition[] = [
     cover: {
       src: "/images/hackmol/7/cover.jpg",
       alt: "HackMOL 7.0 Devfolio cover with the dates 28–29 March 2026",
-      kind: "poster",
     },
     group: {
       src: "/images/hackmol/7/group.jpg",
       alt: "The HackMOL 7.0 group together at the front of a classroom",
-      kind: "photo",
       position: "center 25%",
     },
     website: { label: "hackmol.com", url: "https://hackmol.com" },
@@ -146,12 +154,10 @@ export const hackmolEditions: HackmolEdition[] = [
     cover: {
       src: "/images/hackmol/6/cover.jpg",
       alt: "HackMOL 6.0 Devfolio cover with the dates 10–11 April 2025",
-      kind: "poster",
     },
     group: {
       src: "/images/hackmol/6/group.jpg",
       alt: "HackMOL 6.0 participants gathered outside a campus building with GDSC NITJ letters",
-      kind: "photo",
     },
     website: { label: "v6.hackmol.com", url: "https://v6.hackmol.com" },
     devfolio: { label: "Devfolio", url: "https://hackmol-6.devfolio.co/" },
@@ -225,12 +231,10 @@ export const hackmolEditions: HackmolEdition[] = [
     cover: {
       src: "/images/hackmol/5/cover.jpg",
       alt: "HackMOL 5.0 Devfolio cover",
-      kind: "poster",
     },
     group: {
       src: "/images/hackmol/5/group.jpg",
       alt: "HackMOL 5.0 participants standing on stage in front of a GDSC NITJ sign",
-      kind: "photo",
     },
     website: { label: "v5.hackmol.com", url: "https://v5.hackmol.com" },
     devfolio: { label: "Devfolio", url: "https://hackmol-5.devfolio.co/" },
@@ -256,12 +260,10 @@ export const hackmolEditions: HackmolEdition[] = [
     cover: {
       src: "/images/hackmol/4/cover.jpg",
       alt: "HackMOL 4.0 Devfolio cover with the dates 25–26 February 2023",
-      kind: "poster",
     },
     group: {
       src: "/images/hackmol/4/group.jpg",
       alt: "HackMOL 4.0 participants gathered outside a campus building beside the event banner",
-      kind: "photo",
       position: "center 60%",
     },
     website: { label: "v4.hackmol.com", url: "https://v4.hackmol.com" },
@@ -282,7 +284,6 @@ export const hackmolEditions: HackmolEdition[] = [
     cover: {
       src: "/images/hackmol/3/cover.jpg",
       alt: "HackMOL 3.0 Devfolio cover with code brackets on a dark background",
-      kind: "poster",
     },
     website: { label: "v3.hackmol.com", url: "https://v3.hackmol.com" },
     devfolio: { label: "Devfolio", url: "https://hackmol3.devfolio.co/" },
@@ -355,12 +356,10 @@ export const hackmolEditions: HackmolEdition[] = [
     cover: {
       src: "/images/hackmol/2/cover.jpg",
       alt: "HackMOL 2.0 Devfolio cover with the dates 29th–31st January 2021",
-      kind: "poster",
     },
     group: {
       src: "/images/hackmol/2/group.jpg",
       alt: "The HackMOL 2.0 organizing team seated together on campus",
-      kind: "photo",
     },
     devfolio: { label: "Devfolio", url: "https://hackmol.devfolio.co/" },
     team: [

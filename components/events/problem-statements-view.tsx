@@ -133,7 +133,6 @@ function ProblemStatementsContent({
           <ArrowLeft size={16} aria-hidden="true" />
           Back to {event.title}
         </Link>
-        <p className="challenge-eyebrow">{event.title} / Build challenges</p>
         <h1>Problem statements</h1>
         <p className="challenge-intro">{problemData.description}</p>
       </header>

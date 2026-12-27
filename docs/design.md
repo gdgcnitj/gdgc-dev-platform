@@ -69,6 +69,8 @@ The hero reaches `88px` on a wide screen.
 Section headings on a color field reach `68px`. Other section headings reach `52px`.
 Use `13px` or more for all text.
 Use sentence case for headings, labels, and buttons.
+Do not put a small label above a page heading. Let the heading start the page.
+Show an event's type beside its date and venue.
 Use normal tracking for body text and controls.
 Use tighter tracking for large headings.
 The supplied board gives reference sizes. It is not the mobile type scale.
@@ -164,6 +166,7 @@ Make every control at least `40px` tall on phones.
 Hide decorative drawings when the layout becomes one column and they push content down.
 Keep HackMOL in the main navigation, after Events.
 List earlier HackMOL editions in two columns, and show each organizing team three people to a row.
+Leave out a missing HackMOL photo or team instead of showing an empty frame.
 Use a mobile menu with a clear open and close control.
 Close the menu when a visitor selects a link or presses Escape.
 Use native disclosure controls for the common questions. Open one answer at a time.

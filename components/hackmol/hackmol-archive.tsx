@@ -4,37 +4,33 @@ import { MediaFrame } from "@/components/home/media-frame";
 import { SectionHeading } from "@/components/home/section-heading";
 import {
   hackmolEditions,
+  hackmolHeroPhoto,
   hackmolListingPhoto,
+  hackmolNumber,
   hackmolPath,
   type HackmolEdition,
 } from "@/lib/content/hackmol";
 
 function EditionPhoto({
   edition,
-  featured = false,
+  priority = false,
 }: {
   edition: HackmolEdition;
-  featured?: boolean;
+  priority?: boolean;
 }) {
   const photo = hackmolListingPhoto(edition);
   return (
-    <div
-      className={`club-hackmol-media${photo?.kind === "poster" ? " club-hackmol-media-poster" : ""}`}
-    >
-      <MediaFrame
-        src={photo?.src}
-        alt={photo?.alt ?? edition.title}
-        label="Cover coming soon"
-        className="club-event-photo club-hackmol-photo"
-        imagePosition={photo?.position}
-        sizes={
-          featured
-            ? "(max-width: 700px) 100vw, 45vw"
-            : "(max-width: 700px) 100vw, 45vw"
-        }
-        priority={featured}
-      />
-    </div>
+    <MediaFrame
+      src={photo?.src}
+      alt={photo?.alt ?? edition.title}
+      label="Cover"
+      initials={hackmolNumber(edition)}
+      showLabel={false}
+      className="club-event-photo club-hackmol-photo"
+      imagePosition={photo?.position}
+      sizes="(max-width: 700px) 100vw, 45vw"
+      priority={priority}
+    />
   );
 }
 
@@ -61,45 +57,33 @@ function EditionFacts({ edition }: { edition: HackmolEdition }) {
   );
 }
 
-function EditionLinks({ edition }: { edition: HackmolEdition }) {
-  const links = [edition.website, edition.devfolio].filter(
-    (link): link is NonNullable<typeof link> => Boolean(link),
-  );
-  if (!links.length) return null;
+/** A visual cue only. The title link covers the whole card. */
+function EditionCue() {
   return (
-    <p className="club-hackmol-links">
-      {links.map((link) => (
-        <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
-          {link.label}
-        </a>
-      ))}
-    </p>
+    <div className="club-event-actions" aria-hidden="true">
+      <span className="club-event-cue">
+        View edition
+        <ArrowRight className="club-action-arrow" size={16} />
+      </span>
+    </div>
   );
 }
 
 function FeaturedEdition({ edition }: { edition: HackmolEdition }) {
   return (
     <article
-      className="club-event-card club-event-upcoming club-hackmol-featured"
+      className="club-event-card club-event-upcoming"
       data-tone={edition.color}
       data-reveal="card"
     >
-      <EditionPhoto edition={edition} featured />
+      <EditionPhoto edition={edition} priority />
       <div className="club-event-copy">
-        <p className="club-event-category">
-          <span className="club-tone-dot" />
-          {edition.year}
-        </p>
-        <h3>{edition.title}</h3>
+        <h4>
+          <Link href={hackmolPath(edition)}>{edition.title}</Link>
+        </h4>
         <EditionFacts edition={edition} />
         <p className="club-event-description">{edition.summary}</p>
-        <EditionLinks edition={edition} />
-        <div className="club-event-actions">
-          <Link className="club-text-link" href={hackmolPath(edition)}>
-            Open this edition
-            <ArrowRight className="club-action-arrow" size={16} aria-hidden="true" />
-          </Link>
-        </div>
+        <EditionCue />
       </div>
     </article>
   );
@@ -114,18 +98,12 @@ function EditionCard({ edition }: { edition: HackmolEdition }) {
     >
       <EditionPhoto edition={edition} />
       <div className="club-hackmol-card-copy">
-        <p className="club-event-category">
-          <span className="club-tone-dot" />
-          {edition.year}
-        </p>
-        <h3>{edition.title}</h3>
+        <h4>
+          <Link href={hackmolPath(edition)}>{edition.title}</Link>
+        </h4>
         <EditionFacts edition={edition} />
         <p>{edition.summary}</p>
-        <EditionLinks edition={edition} />
-        <Link className="club-text-link" href={hackmolPath(edition)}>
-          View edition
-          <ArrowRight className="club-action-arrow" size={16} aria-hidden="true" />
-        </Link>
+        <EditionCue />
       </div>
     </article>
   );
@@ -133,17 +111,12 @@ function EditionCard({ edition }: { edition: HackmolEdition }) {
 
 export function HackmolArchive() {
   const [latest, ...earlier] = hackmolEditions;
-  const hero = hackmolListingPhoto(latest);
 
   return (
     <>
       <section className="club-hero-field" aria-labelledby="hackmol-title">
         <div className="club-container club-alumni-hero club-hackmol-hero">
           <div className="club-alumni-copy">
-            <p className="club-eyebrow">
-              <span className="club-brand-dot" />
-              GDGC NITJ HackMOL
-            </p>
             <h1 id="hackmol-title">
               Seven editions. <span>One hackathon.</span>
             </h1>
@@ -156,18 +129,17 @@ export function HackmolArchive() {
               <nav className="club-alumni-batches" aria-label="Editions">
                 {hackmolEditions.map((edition) => (
                   <Link key={edition.id} href={hackmolPath(edition)}>
-                    {edition.title.replace("HackMOL ", "")}
+                    {hackmolNumber(edition)}
                   </Link>
                 ))}
               </nav>
             </div>
           </div>
           <MediaFrame
-            src={hero?.src}
-            alt={hero?.alt ?? latest.title}
-            label="Cover coming soon"
-            className="club-hero-photo club-hackmol-hero-photo club-hackmol-cover"
-            imagePosition={hero?.position}
+            src={hackmolHeroPhoto.src}
+            alt={hackmolHeroPhoto.alt}
+            label="HackMOL"
+            className="club-hackmol-photo club-hackmol-hero-photo"
             sizes="(max-width: 900px) 80vw, 480px"
             priority
           />
@@ -178,9 +150,7 @@ export function HackmolArchive() {
         aria-labelledby="hackmol-editions-title"
       >
         <div className="club-container club-section">
-          <SectionHeading id="hackmol-editions-title" title="Every edition.">
-            <p className="club-field-note">{hackmolEditions.length} editions</p>
-          </SectionHeading>
+          <SectionHeading id="hackmol-editions-title" title="Every edition." />
           <div className="club-event-group">
             <h3 className="club-subsection-title">Latest edition</h3>
             <FeaturedEdition edition={latest} />
