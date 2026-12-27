@@ -1376,6 +1376,7 @@ export const alumni: Alumnus[] = [
     name: "Sukarayam J.",
     initials: "SJ",
     batch: 2025,
+    image: "/images/alumni/2025/sukarayam.webp",
     department: "web",
     role: "Web lead",
     session: "2023–24",
@@ -2028,6 +2029,7 @@ export const alumni: Alumnus[] = [
     name: "Shashank Agarwal",
     initials: "SA",
     batch: 2023,
+    image: "/images/alumni/2023/shashank.webp",
     role: "DSC core team",
     session: "2020–22",
     links: {
@@ -2043,6 +2045,7 @@ export const alumni: Alumnus[] = [
     name: "Udit Garg",
     initials: "UG",
     batch: 2023,
+    image: "/images/alumni/2023/udit.webp",
     role: "DSC core team",
     session: "2020–22",
     links: {
@@ -2058,6 +2061,7 @@ export const alumni: Alumnus[] = [
     name: "Rajat Sharma",
     initials: "RS",
     batch: 2023,
+    image: "/images/alumni/2023/rajat.webp",
     role: "DSC core team",
     session: "2020–21",
     links: {
@@ -2073,6 +2077,7 @@ export const alumni: Alumnus[] = [
     name: "Yukt Kataria",
     initials: "YK",
     batch: 2023,
+    image: "/images/alumni/2023/yukt-kataria.webp",
     role: "DSC core team",
     session: "2020–22",
     links: {
@@ -2089,6 +2094,7 @@ export const alumni: Alumnus[] = [
     name: "Megha Gupta",
     initials: "MG",
     batch: 2023,
+    image: "/images/alumni/2023/megha-gupta.webp",
     role: "DSC core team",
     session: "2020–21",
     links: {
@@ -2105,6 +2111,7 @@ export const alumni: Alumnus[] = [
     name: "Sarthak Saxena",
     initials: "SS",
     batch: 2023,
+    image: "/images/alumni/2023/sarthak-saxena.webp",
     role: "DSC core team",
     session: "2020–22",
     links: {
@@ -2121,6 +2128,7 @@ export const alumni: Alumnus[] = [
     name: "Manu Chittora",
     initials: "MC",
     batch: 2023,
+    image: "/images/alumni/2023/manu.webp",
     role: "DSC team",
     session: "2020–21",
     links: {
@@ -2136,6 +2144,7 @@ export const alumni: Alumnus[] = [
     name: "Samiksha Puri",
     initials: "SP",
     batch: 2023,
+    image: "/images/alumni/2023/samiksha.webp",
     role: "DSC team",
     session: "2020–21",
     links: {
@@ -2151,6 +2160,7 @@ export const alumni: Alumnus[] = [
     name: "Aayush Varshney",
     initials: "AV",
     batch: 2023,
+    image: "/images/alumni/2023/aayush-varshney.webp",
     role: "DSC team",
     session: "2020–21",
     links: {
@@ -2166,6 +2176,7 @@ export const alumni: Alumnus[] = [
     name: "Lakshya Pandora",
     initials: "LP",
     batch: 2023,
+    image: "/images/alumni/2023/lakshya-pandora.webp",
     role: "DSC team",
     session: "2020–21",
     links: {
@@ -2181,6 +2192,7 @@ export const alumni: Alumnus[] = [
     name: "Madhur Gupta",
     initials: "MG",
     batch: 2023,
+    image: "/images/alumni/2023/madhur-gupta.webp",
     role: "DSC team",
     session: "2020–21",
     links: {
@@ -2207,6 +2219,7 @@ export const alumni: Alumnus[] = [
     name: "Adamya Mishra",
     initials: "AM",
     batch: 2021,
+    image: "/images/alumni/2021/adamya.webp",
     role: "Chapter lead",
     session: "2020–21",
     links: {
@@ -2490,6 +2503,7 @@ export const alumni: Alumnus[] = [
     name: "Ayush N",
     initials: "AN",
     batch: 2026,
+    image: "/images/alumni/2026/ayush-n.webp",
     department: "mobile",
     role: "Flutter core team",
     session: "2023–24",
@@ -2503,6 +2517,7 @@ export const alumni: Alumnus[] = [
     name: "Aarushi Agarwal",
     initials: "AA",
     batch: 2025,
+    image: "/images/alumni/2025/aarushi.webp",
     role: "Core team",
     session: "2021–24",
     links: {
@@ -2517,6 +2532,7 @@ export const alumni: Alumnus[] = [
     name: "Yuvraj Singh",
     initials: "YS",
     batch: 2025,
+    image: "/images/alumni/2025/yuvraj.webp",
     role: "Core team",
     session: "2022–24",
     links: {
@@ -2548,6 +2564,7 @@ export const alumni: Alumnus[] = [
     name: "Aditya Manchanda",
     initials: "AM",
     batch: 2022,
+    image: "/images/alumni/2022/aditya-manchanda.webp",
     role: "DSC core team",
     session: "2019–20",
     links: {
@@ -2593,6 +2610,7 @@ export const alumni: Alumnus[] = [
     name: "Jiya Mittal",
     initials: "JM",
     batch: 2025,
+    image: "/images/alumni/2025/jiya.webp",
     role: "Core team",
     session: "2022–24",
     links: {
@@ -2608,6 +2626,7 @@ export const alumni: Alumnus[] = [
     name: "Sanyam Ratreja",
     initials: "SR",
     batch: 2025,
+    image: "/images/alumni/2025/sanyam.webp",
     role: "Core team",
     session: "2022–24",
     links: {
@@ -2623,6 +2642,7 @@ export const alumni: Alumnus[] = [
     name: "Siddhi Jain",
     initials: "SJ",
     batch: 2022,
+    image: "/images/alumni/2022/siddhi.webp",
     role: "DSC core team",
     session: "2019–21",
     links: {

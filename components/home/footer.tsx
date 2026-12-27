@@ -12,7 +12,6 @@ const footerGroups = [
       { label: "Events", href: "/events" },
       { label: "HackMOL", href: "/hackmol" },
       { label: "Domains & leads", href: "/#departments" },
-      { label: "Faculty coordinators", href: "/#faculty" },
       { label: "Gallery", href: "/#gallery" },
       { label: "Common questions", href: "/#questions" },
     ],

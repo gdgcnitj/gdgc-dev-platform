@@ -115,11 +115,12 @@ team posts, and other past core members whose role and graduating batch are
 confirmed.
 Current leads stay on the home page until their term ends.
 Add a person only when a public chapter post, club page, or the person's own
-profile confirms the role and graduating batch. Leave a portrait unset until
-the chapter supplies one. An earlier HackMOL portrait, a photo from the 2019
-DSC team page, or a full chapter team slide may be reused. Set `imageFit` to
-`contain` when the image is a full slide. Alumni card photos use a 4:3 frame
-and fill that frame without stretching.
+profile confirms the role and graduating batch. Use a LinkedIn profile photo
+when the chapter has not supplied a portrait. Class of 2020 portraits use the
+LinkedIn profile photos. An earlier HackMOL portrait, a photo from the 2019
+DSC team page, or a full chapter team slide may be reused.
+Set `imageFit` to `contain` when the image is a full slide. Alumni card photos
+use a 4:3 frame and fill that frame without stretching.
 
 | Field        | Content                                                      |
 | ------------ | ------------------------------------------------------------ |
@@ -137,9 +138,11 @@ Add employment only when a LinkedIn profile, official placement page, or the
 person's own public profile confirms it. Keep the source URL in `employmentSource`.
 If a current employer cannot be verified, leave `nowAt` and `current` unset.
 Edit employer records in `lib/content/companies.ts`. Store logos in
-`public/images/companies/` and set `logo` on the company. Each alumni card
-shows the current and previous company logos. Hover or focus a logo to see
-the company name and role.
+`public/images/companies/` and set `logo` on the company. Use the LinkedIn
+company logo when that page has one. If LinkedIn has no company logo, use a
+mark from the official site, app listing, or another public page for that
+employer. Each alumni card shows the current and previous company logos.
+Hover or focus a logo to see the company name and role.
 A card without a role or department shows "Role coming soon".
 Entries with `pending: true` are placeholder cards; search skips them.
 Replace a placeholder with the person's details and remove `pending`.
