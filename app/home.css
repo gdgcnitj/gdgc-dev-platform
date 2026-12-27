@@ -642,17 +642,135 @@ html:has(.club-home) { scroll-behavior: smooth; }
 .club-alumni-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .club-alumni-photo { aspect-ratio: 1.25; }
 .club-alumni-photo > img { object-position: center top; }
+.club-alumni-card .club-alumni-photo { aspect-ratio: 4 / 3; }
 .club-alumni-session { color: var(--club-muted); font-weight: 400; }
 .club-alumni-pending { color: #9aa0a6; }
 .club-alumni-empty { color: var(--club-muted); font-size: 16px; text-align: center; }
-.club-alumni-now {
-  display: inline-block;
+.club-alumni-work {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
   margin-top: 10px;
-  padding: 3px 10px;
-  border-radius: 100px;
-  background: var(--club-tone-soft);
-  font-size: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--club-muted);
+  cursor: pointer;
+}
+.club-alumni-work-end { display: flex; align-items: center; gap: 6px; }
+.club-alumni-work-end > svg { transition: transform 160ms ease; }
+.club-alumni-work[aria-expanded="true"] .club-alumni-work-end > svg { transform: rotate(180deg); }
+.club-alumni-work-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--club-line);
+  border-radius: 50%;
+  background: #f1f3f4;
+  font-size: 12px;
+  font-weight: 600;
+}
+.club-alumni-work-icon[data-current] {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--club-action);
+  background: #e8f0fe;
+}
+.club-alumni-work-icon img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.club-alumni-work-icon[data-current] img { width: 28px; height: 28px; }
+/* The tip is placed against the whole row, so it always stays inside the card. */
+@media (hover: hover) {
+  .club-alumni-work[aria-expanded="false"] .club-alumni-work-icon:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    z-index: 4;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #202124;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    pointer-events: none;
+  }
+}
+.club-alumni-jobs {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.club-alumni-jobs li { overflow-wrap: anywhere; }
+.club-alumni-jobs strong { display: block; font-weight: 500; }
+.club-alumni-jobs span { color: var(--club-muted); font-size: 13px; }
+.club-alumni-story p {
+  margin: 0;
+  color: var(--club-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.club-alumni-story p + p { margin-top: 14px; }
+.club-alumni-story a {
+  color: var(--club-action);
   font-weight: 500;
+}
+.club-alumni-companies { width: 100%; }
+.club-alumni-company-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.club-alumni-company-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 12px 4px 8px;
+  border: 1px solid var(--club-line);
+  border-radius: 100px;
+  background: var(--club-paper);
+  color: var(--club-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+.club-alumni-company-list button[aria-pressed="true"] {
+  border-color: var(--club-action);
+  background: #e8f0fe;
+  color: var(--club-action);
+}
+.club-alumni-company-list img {
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #f1f3f4;
+}
+.club-alumni-company-count { color: var(--club-muted); font-weight: 400; }
+.club-alumni-company-hint { margin-top: 10px; color: var(--club-muted); font-size: 14px; }
+.club-alumni-company-status {
+  margin: 8px 0 0;
+  color: var(--club-muted);
+  font-size: 13px;
 }
 /* Every HackMOL cover and photo uses the 16:9 shape of a Devfolio cover. */
 .club-media.club-hackmol-photo { width: 100%; aspect-ratio: 16 / 9; }
@@ -1293,6 +1411,9 @@ html:has(.club-home) { scroll-behavior: smooth; }
   .club-field-action,
   .club-field-note { flex-shrink: 0; padding-inline: 16px; }
   .club-alumni-art { display: none; }
+  .club-alumni-batches a { padding-inline: 14px; }
+  /* "All companies" and the six largest; search covers the rest. */
+  .club-alumni-company-list button:nth-child(n + 8) { display: none; }
   .club-hackmol-hero-photo { display: none; }
   .club-event-group + .club-event-group,
   .club-department-grid + .club-subsection-title { margin-top: 36px; }

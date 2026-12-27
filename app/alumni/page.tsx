@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Alumni",
   description:
-    "Meet the past leads of GDG on Campus NIT Jalandhar: the domains they led as students, and where they are now.",
+    "Meet the past teams of GDG on Campus NIT Jalandhar, from the first DSC batch in 2019 to recent chapter leads.",
   path: "/alumni",
 });
 
