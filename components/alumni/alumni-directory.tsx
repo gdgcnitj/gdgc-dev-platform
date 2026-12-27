@@ -7,6 +7,7 @@ import { MediaFrame } from "@/components/home/media-frame";
 import { ProfileLinks } from "@/components/home/profile-links";
 import { SectionHeading } from "@/components/home/section-heading";
 import { alumniByBatch, alumniStory, type Alumnus } from "@/lib/content/alumni";
+import { companies, companyById, type Company } from "@/lib/content/companies";
 import { departments } from "@/lib/content/home";
 
 const fields = ["blue", "green", "yellow"] as const;
@@ -16,16 +17,86 @@ function departmentOf(person: Alumnus) {
   return departments.find((item) => item.id === person.department);
 }
 
+function companyIds(person: Alumnus) {
+  return [person.current?.companyId, ...(person.previous ?? []).map((item) => item.companyId)].filter(
+    (id): id is string => Boolean(id),
+  );
+}
+
 function matches(person: Alumnus, query: string) {
   const department = departmentOf(person);
-  return [person.name, person.role, person.session, department?.title, person.nowAt, String(person.batch)]
+  const companyNames = companyIds(person).map((id) => companyById(id)?.name);
+  return [person.name, person.role, person.session, department?.title, person.nowAt, person.current?.title, String(person.batch), ...companyNames]
     .some((value) => value?.toLowerCase().includes(query));
 }
 
-function AlumniCard({ person }: { person: Alumnus }) {
+function CompanyMark({
+  company,
+  size = 28,
+  fill = false,
+}: {
+  company: Company;
+  size?: number;
+  fill?: boolean;
+}) {
+  if (company.logo) {
+    return fill ? (
+      <Image src={company.logo} alt="" fill sizes={`${size}px`} />
+    ) : (
+      <Image src={company.logo} alt="" width={size} height={size} />
+    );
+  }
+  return <span aria-hidden="true">{company.name.slice(0, 1)}</span>;
+}
+
+function employmentTip(kind: "current" | "previous", company: Company, title?: string) {
+  const place = kind === "current" ? `Now at ${company.name}` : `Previously at ${company.name}`;
+  return title ? `${place} · ${title}` : place;
+}
+
+function CompanyBadge({
+  company,
+  title,
+  kind,
+}: {
+  company: Company;
+  title?: string;
+  kind: "current" | "previous";
+}) {
+  const tip = employmentTip(kind, company, title);
+  return (
+    <span
+      className="club-alumni-work-icon"
+      data-kind={kind}
+      data-tip={tip}
+      title={tip}
+      tabIndex={0}
+      aria-label={tip}
+    >
+      <span className="club-alumni-work-logo">
+        <CompanyMark company={company} size={40} fill />
+      </span>
+    </span>
+  );
+}
+
+function AlumniCard({ person, companyId }: { person: Alumnus; companyId?: string }) {
   const department = departmentOf(person);
   const Icon = department?.icon ?? Users;
   const role = person.role ?? department?.title;
+  const current = person.current ? companyById(person.current.companyId) : undefined;
+  const previous = (person.previous ?? []).flatMap((item) => {
+    const company = companyById(item.companyId);
+    return company ? [{ company, title: item.title }] : [];
+  });
+  const selected = companyId ? companyById(companyId) : undefined;
+  const atSelected = selected
+    ? person.current?.companyId === selected.id
+      ? "Currently here"
+      : person.previous?.some((item) => item.companyId === selected.id)
+        ? "Previously here"
+        : undefined
+    : undefined;
 
   return (
     <article
@@ -51,21 +122,51 @@ function AlumniCard({ person }: { person: Alumnus }) {
             {person.session && <span className="club-alumni-session">, {person.session}</span>}
           </span>
         </p>
-        {person.nowAt && <p className="club-alumni-now">@ {person.nowAt}</p>}
-        {person.note && <p className="club-department-description">{person.note}</p>}
+        {(current || previous.length > 0) && (
+          <div className="club-alumni-work" aria-label={`${person.name} companies`}>
+            {current && <CompanyBadge company={current} title={person.current?.title} kind="current" />}
+            {previous.map((item) => (
+              <CompanyBadge
+                key={`${person.id}-${item.company.id}`}
+                company={item.company}
+                title={item.title}
+                kind="previous"
+              />
+            ))}
+          </div>
+        )}
+        {atSelected && <p className="club-alumni-company-status">{atSelected}</p>}
         <ProfileLinks name={person.name} links={person.links} />
       </div>
     </article>
   );
 }
 
+const companyChoices = companies
+  .map((company) => ({
+    company,
+    count: groups.reduce(
+      (total, group) => total + group.people.filter((person) => companyIds(person).includes(company.id)).length,
+      0,
+    ),
+  }))
+  .filter((item) => item.count)
+  .sort((a, b) => b.count - a.count || a.company.name.localeCompare(b.company.name));
+
 export function AlumniDirectory() {
   const [query, setQuery] = useState("");
+  const [companyId, setCompanyId] = useState("all");
   const search = query.trim().toLowerCase();
+  const filtering = Boolean(search) || companyId !== "all";
   const results = groups
     .map((group) => ({
       ...group,
-      people: search ? group.people.filter((person) => !person.pending && matches(person, search)) : group.people,
+      people: group.people.filter((person) => {
+        if (person.pending) return false;
+        if (search && !matches(person, search)) return false;
+        if (companyId !== "all" && !companyIds(person).includes(companyId)) return false;
+        return true;
+      }),
     }))
     .filter((group) => group.people.length);
 
@@ -91,13 +192,29 @@ export function AlumniDirectory() {
                   aria-label="Search alumni"
                 />
               </label>
-              {groups.length > 1 && (
-                <nav className="club-alumni-batches" aria-label="Batches">
-                  {groups.map(({ batch }) => (
-                    <a key={batch} href={`#class-of-${batch}`}>Class of {batch}</a>
+              <div className="club-alumni-companies">
+                <div className="club-alumni-company-list" role="group" aria-label="Filter by company">
+                  <button
+                    type="button"
+                    aria-pressed={companyId === "all"}
+                    onClick={() => setCompanyId("all")}
+                  >
+                    All companies
+                  </button>
+                  {companyChoices.map(({ company, count }) => (
+                    <button
+                      key={company.id}
+                      type="button"
+                      aria-pressed={companyId === company.id}
+                      onClick={() => setCompanyId(company.id)}
+                    >
+                      <CompanyMark company={company} />
+                      <span>{company.name}</span>
+                      <span className="club-alumni-company-count">{count}</span>
+                    </button>
                   ))}
-                </nav>
-              )}
+                </div>
+              </div>
             </div>
           </div>
           <Image
@@ -111,7 +228,7 @@ export function AlumniDirectory() {
           />
         </div>
       </section>
-      {!search && (
+      {!filtering && (
         <section className="club-field club-field-soft club-field-slant" aria-labelledby="alumni-story-title">
           <div className="club-container club-section">
             <SectionHeading id="alumni-story-title" title={alumniStory.title} />
@@ -133,7 +250,7 @@ export function AlumniDirectory() {
           <section
             key={batch}
             id={`class-of-${batch}`}
-            className={`club-field club-field-${fields[index % fields.length]}${index || !search ? " club-field-slant" : ""}`}
+            className={`club-field club-field-${fields[index % fields.length]}${index || !filtering ? " club-field-slant" : ""}`}
             aria-labelledby={`class-of-${batch}-title`}
           >
             <div className="club-container club-section">
@@ -144,7 +261,7 @@ export function AlumniDirectory() {
               </SectionHeading>
               <div className="club-department-grid club-alumni-grid">
                 {people.map((person) => (
-                  <AlumniCard key={person.id} person={person} />
+                  <AlumniCard key={person.id} person={person} companyId={companyId === "all" ? undefined : companyId} />
                 ))}
               </div>
             </div>
@@ -154,7 +271,10 @@ export function AlumniDirectory() {
         <section className="club-field club-field-soft">
           <div className="club-container club-section">
             <p className="club-title-card club-alumni-empty" role="status">
-              No alumni match &ldquo;{query.trim()}&rdquo;.
+              No alumni match
+              {query.trim() ? ` “${query.trim()}”` : ""}
+              {companyId !== "all" ? ` at ${companyById(companyId)?.name ?? "that company"}` : ""}
+              .
             </p>
           </div>
         </section>

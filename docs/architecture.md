@@ -25,7 +25,8 @@ Pages use server components unless they declare `"use client"`.
 | `lib/events/`                                  | Event schema and types, authoring presets, display helpers, registration availability checks, and tests    |
 | `components/events/`                           | Shared carousel, event cards, directory filters, content sections, registration form, and challenge viewer |
 | `lib/content/problem-statements.ts`            | Challenge archive lookup derived from event sections                                                       |
-| `lib/content/alumni.ts`                        | Alumni roster, founding story, and batch grouping                                                          |
+| `lib/content/alumni.ts`                        | Alumni roster, founding story, employment links, and batch grouping                                        |
+| `lib/content/companies.ts`                     | Employer names, websites, LinkedIn pages, and logos used by the alumni directory                           |
 | `lib/content/hackmol.ts`                       | HackMOL editions, covers, group photos, links, and teams                                                   |
 | `lib/share/`, `opengraph-image.tsx` files      | Link preview images, drawn at build time from page and event content                                       |
 | `lib/site.ts`                                  | Public origin used for absolute links in page metadata                                                     |

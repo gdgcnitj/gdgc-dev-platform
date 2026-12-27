@@ -118,23 +118,34 @@ Add a person only when a public chapter post, club page, or the person's own
 profile confirms the role and graduating batch. Leave a portrait unset until
 the chapter supplies one. An earlier HackMOL portrait, a photo from the 2019
 DSC team page, or a full chapter team slide may be reused. Set `imageFit` to
-`contain` when the image is a full slide.
+`contain` when the image is a full slide. Alumni card photos use a 4:3 frame
+and fill that frame without stretching.
 
 | Field        | Content                                                      |
 | ------------ | ------------------------------------------------------------ |
-| `imageFit`   | Set to `contain` for a full team slide                       |
+| `imageFit`   | Set to `contain` for a full team slide; the card still fills 4:3 |
 | `department` | Department `id` from `departments`; sets the icon and color  |
 | `role`       | Role shown on the card; defaults to the department title     |
 | `session`    | Session the role was held, such as `2024–25`                 |
-| `nowAt`      | Current company or program, shown as "@ Microsoft"; optional |
-| `note`       | Short line from the alumni; optional                         |
+| `nowAt`      | Current company or program name, used in search; optional    |
+| `current`    | Current employer: `companyId` from `companies.ts`, plus optional `title` |
+| `previous`   | Previous employers as `{ companyId, title? }` entries        |
+| `employmentSource` | Page used to verify employment, usually the LinkedIn profile |
 | `links`      | Same `linkedin`, `instagram`, and `website` keys as leads    |
 
-Add `nowAt` only when the person confirms it.
+Add employment only when a LinkedIn profile, official placement page, or the
+person's own public profile confirms it. Keep the source URL in `employmentSource`.
+If a current employer cannot be verified, leave `nowAt` and `current` unset.
+Edit employer records in `lib/content/companies.ts`. Store logos in
+`public/images/companies/` and set `logo` on the company. Each alumni card
+shows the current and previous company logos. Hover or focus a logo to see
+the company name and role.
 A card without a role or department shows "Role coming soon".
 Entries with `pending: true` are placeholder cards; search skips them.
 Replace a placeholder with the person's details and remove `pending`.
 The search box matches names, roles, departments, companies, and batch years.
+The company filter lists employers and shows people who work there now or worked
+there before.
 When current leads graduate, add them to `alumni` with their batch and department.
 
 ## HackMOL

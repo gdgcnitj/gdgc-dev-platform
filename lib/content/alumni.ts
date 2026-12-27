@@ -1,5 +1,10 @@
 import { type Department, type ProfileLinks } from "@/lib/content/home";
 
+export type AlumniEmployment = {
+  companyId: string;
+  title?: string;
+};
+
 export type Alumnus = {
   id: string;
   name: string;
@@ -7,7 +12,7 @@ export type Alumnus = {
   /** Graduation year. The page groups alumni by this value. */
   batch: number;
   image?: string;
-  /** Use `contain` for a full team slide so the card does not crop it. */
+  /** Marks a full team slide. The card still fills the 4:3 frame. */
   imageFit?: "contain";
   /** Department `id` from `lib/content/home.ts`, for the icon and title. */
   department?: Department["id"];
@@ -15,9 +20,14 @@ export type Alumnus = {
   role?: string;
   /** Session the role was held, such as "2024–25". */
   session?: string;
-  /** Current company or program, shown as "@ Microsoft". */
+  /** Current company or program name, used in search. */
   nowAt?: string;
-  note?: string;
+  /** Current employer, linked to `lib/content/companies.ts`. */
+  current?: AlumniEmployment;
+  /** Previous employers, linked to `lib/content/companies.ts`. Titles show on logo hover. */
+  previous?: AlumniEmployment[];
+  /** LinkedIn or other page used to verify employment. */
+  employmentSource?: string;
   links?: ProfileLinks;
   /** Placeholder card. Search skips it. */
   pending?: boolean;
@@ -52,6 +62,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/adesh-anurag/",
       instagram: "https://www.instagram.com/adexxhh",
     },
+    previous: [{ companyId: "matters-ai", title: "ML Intern" }, { companyId: "indian-institute-of-technology-guwahati", title: "Research Intern" }],
+    employmentSource: "https://www.linkedin.com/in/adesh-anurag/",
   },
   {
     id: "davinder",
@@ -66,6 +78,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/davinder-singh-913541302",
       instagram: "https://www.instagram.com/__davinder__sandhu",
     },
+    nowAt: "ANNAM.AI",
+    current: { companyId: "annam-ai", title: "YP-2" },
+    previous: [{ companyId: "ihub-awadh-iit-ropar", title: "Entrepreneur in Residence" }, { companyId: "level-supermind", title: "Back End & AI Developer" }, { companyId: "leadlly", title: "Technical Lead Developer" }],
+    employmentSource: "https://www.linkedin.com/in/davinder-singh-913541302",
   },
   {
     id: "irfan",
@@ -79,6 +95,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/irfan-mohammed-a2439920b/",
       instagram: "https://www.instagram.com/irfan_olshe/",
     },
+    previous: [{ companyId: "revolut", title: "iOS Developer" }, { companyId: "apple-developer-academy-indonesia", title: "iOS Developer" }, { companyId: "dib", title: "IOS Development Intern" }, { companyId: "icode-edu", title: "Computer Science Tutor" }, { companyId: "upskill-campus", title: "Python Intern" }, { companyId: "curtin-university-dubai", title: "Software Intern" }],
+    employmentSource: "https://www.linkedin.com/in/irfan-mohammed-a2439920b/",
   },
   {
     id: "jagjit",
@@ -92,6 +110,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/jagjit0306/",
       instagram: "https://www.instagram.com/jagjit0306/",
     },
+    previous: [{ companyId: "tarento-group", title: "Embedded Software Intern" }],
+    employmentSource: "https://www.linkedin.com/in/jagjit0306/",
   },
   {
     id: "jayant",
@@ -106,6 +126,7 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/jayant-joshi001/",
       instagram: "https://www.instagram.com/joshi._2/",
     },
+    employmentSource: "https://www.linkedin.com/in/jayant-joshi001/",
   },
   {
     id: "priyanshu",
@@ -120,6 +141,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/priyanshub18",
       instagram: "https://www.instagram.com/priyanshu.bhardwaj18",
     },
+    previous: [{ companyId: "decawork-yc-s26", title: "Software Engineer Intern" }, { companyId: "american-express", title: "Product Intern" }, { companyId: "interact-ai", title: "Software Engineer" }, { companyId: "examate-in", title: "Software Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/priyanshub18",
   },
   {
     id: "vaibhav",
@@ -133,6 +156,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/vaibhavkanda/",
       instagram: "https://www.instagram.com/vaibhav.kanda",
     },
+    previous: [{ companyId: "accenture", title: "AEH" }, { companyId: "blackbox-ai", title: "Content Strategist" }, { companyId: "alphalogicz", title: "React Developer" }, { companyId: "care-health-insurance-agent", title: "Health Insurance Agent" }],
+    employmentSource: "https://www.linkedin.com/in/vaibhavkanda/",
   },
   {
     id: "vivek",
@@ -147,6 +172,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/vivek-dhiman-159a48254",
       instagram: "https://www.instagram.com/vwv.8882",
     },
+    previous: [{ companyId: "accenture", title: "Ex Advanced Engineering Hire" }, { companyId: "netsmartz", title: "AI Intern" }],
+    employmentSource: "https://www.linkedin.com/in/vivek-dhiman-159a48254",
   },
   {
     id: "vymoika",
@@ -160,6 +187,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/vyomika-tech/",
       instagram: "https://www.instagram.com/cloudiinn/",
     },
+    previous: [{ companyId: "shooting-stars-foundation" }, { companyId: "national-payments-corporation-of-india-npci", title: "Trainee" }],
+    employmentSource: "https://www.linkedin.com/in/vyomika-tech/",
   },
   {
     id: "chahat-kesharwani",
@@ -174,6 +203,8 @@ export const alumni: Alumnus[] = [
       instagram: "https://www.instagram.com/chahat.kesharwanii",
       website: "https://www.chahatkesh.me/about/experience/gdgc-nitj-core-team-member",
     },
+    previous: [{ companyId: "layr" }, { companyId: "zenbase-technologies", title: "Founding Engineer" }, { companyId: "annam-ai" }, { companyId: "level-supermind", title: "Full Stack Developer" }],
+    employmentSource: "https://www.linkedin.com/in/chahatkesharwani",
   },
   {
     id: "aaryan-rajput",
@@ -188,6 +219,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/aaryan-rajput-988504236",
     },
+    previous: [{ companyId: "accenture", title: "AEH Intern" }, { companyId: "dealyouneed", title: "Full Stack Intern" }, { companyId: "moxiehawk", title: "Software Engineer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/aaryan-rajput-988504236",
   },
   {
     id: "vatsal-khanna",
@@ -202,6 +235,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/vatsalkhanna",
     },
+    nowAt: "ANNAM.AI",
+    current: { companyId: "annam-ai", title: "Young Professional II" },
+    previous: [{ companyId: "level-supermind", title: "AI Engineering Intern" }],
+    employmentSource: "https://www.linkedin.com/in/vatsalkhanna",
   },
   {
     id: "rishi-raj-anand",
@@ -216,6 +253,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/rishi-raj-anand",
     },
+    previous: [{ companyId: "amazon", title: "Mentee - Amazon ML Summer School 2026" }, { companyId: "indian-institute-of-computing-and-technology-iict", title: "AI & ML Summer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/rishi-raj-anand",
   },
   {
     id: "ishaan-raj-bhagat",
@@ -230,6 +269,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/ishaan-raj-bhagat-075871277",
     },
+    previous: [{ companyId: "bharat-space-education-research-centre", title: "Summer Intern" }, { companyId: "centre-for-development-of-advanced-computing-c-dac", title: "Cyber Security Trainee" }],
+    employmentSource: "https://www.linkedin.com/in/ishaan-raj-bhagat-075871277",
   },
   {
     id: "ratinderdeep-singh",
@@ -245,6 +286,7 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/ratinderdeepsingh",
       website: "https://www.ratinder.me/",
     },
+    employmentSource: "https://www.linkedin.com/in/ratinderdeepsingh",
   },
   {
     id: "karman-singh",
@@ -259,6 +301,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/t-karman-singh",
     },
+    previous: [{ companyId: "isro" }],
+    employmentSource: "https://www.linkedin.com/in/t-karman-singh",
   },
   {
     id: "manya-kapoor",
@@ -274,6 +318,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/manyaakapoor",
       website: "https://www.manyakapoor.tech/",
     },
+    previous: [{ companyId: "accenture", title: "Custom Software Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/manyaakapoor",
   },
   {
     id: "aditya-dse",
@@ -299,6 +345,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/aashna-sharma-b46a082b2",
     },
+    previous: [{ companyId: "annam-ai", title: "Summer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/aashna-sharma-b46a082b2",
   },
   {
     id: "kushagra-agrawal",
@@ -314,6 +362,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/kushagraagrawal017",
       website: "https://kushagradev.netlify.app/",
     },
+    previous: [{ companyId: "amazon", title: "SDE intern" }, { companyId: "global-holani-tradelink", title: "Full-stack Developer" }, { companyId: "vitraga-solutions", title: "React JS Developer" }, { companyId: "digiglobe-solutions", title: "Frontend Developer" }],
+    employmentSource: "https://www.linkedin.com/in/kushagraagrawal017",
   },
   {
     id: "gurshaan-singh-dult",
@@ -328,6 +378,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/gurshaan17",
     },
+    previous: [{ companyId: "dmflo", title: "Full Stack Engineer" }, { companyId: "uptut", title: "Back End Developer" }],
+    employmentSource: "https://www.linkedin.com/in/gurshaan17",
   },
   {
     id: "om",
@@ -353,6 +405,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/saumya-252812274",
     },
+    employmentSource: "https://www.linkedin.com/in/saumya-252812274",
   },
   {
     id: "shashank-singh",
@@ -368,6 +421,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/crshloopbackoff",
       website: "https://sayshank.vercel.app/",
     },
+    previous: [{ companyId: "cloud-native-computing-foundation-cncf", title: "Open Source Software Developer" }],
+    employmentSource: "https://www.linkedin.com/in/crshloopbackoff",
   },
   {
     id: "aayan",
@@ -394,6 +449,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/aditya-chauhan-nitj",
       website: "https://www.adityac.codes/",
     },
+    previous: [{ companyId: "accenture", title: "Advanced Application Engineer Intern, GenAI" }],
+    employmentSource: "https://www.linkedin.com/in/aditya-chauhan-nitj",
   },
   {
     id: "ritik-bansal",
@@ -408,6 +465,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/ritik-bansal-86952628b",
     },
+    previous: [{ companyId: "visa", title: "software enginer" }],
+    employmentSource: "https://www.linkedin.com/in/ritik-bansal-86952628b",
   },
   {
     id: "aryan-shrivastav",
@@ -422,6 +481,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/aryanshrivastav2005",
     },
+    employmentSource: "https://www.linkedin.com/in/aryanshrivastav2005",
   },
   {
     id: "divyanshu-varshney",
@@ -436,6 +496,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/divyanshu-varshney-91835128a",
     },
+    previous: [{ companyId: "letscms-private-limited", title: "Web Development Intern" }],
+    employmentSource: "https://www.linkedin.com/in/divyanshu-varshney-91835128a",
   },
   {
     id: "rajanpreet-singh-samrao",
@@ -449,6 +511,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/rajanpreet-singh-samrao-a4631129a",
     },
+    employmentSource: "https://www.linkedin.com/in/rajanpreet-singh-samrao-a4631129a",
   },
   {
     id: "tahira-mehta",
@@ -463,6 +526,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/tahira-mehta-160689275",
     },
+    previous: [{ companyId: "association-of-women-in-business", title: "Web Development Intern" }],
+    employmentSource: "https://www.linkedin.com/in/tahira-mehta-160689275",
   },
   {
     id: "ashnoor-vadhera",
@@ -477,6 +542,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/ashnoor-vadhera-95783528a",
     },
+    employmentSource: "https://www.linkedin.com/in/ashnoor-vadhera-95783528a",
   },
   {
     id: "archita-aggarwal",
@@ -491,6 +557,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/archita-agg",
     },
+    nowAt: "iroots",
+    current: { companyId: "iroots", title: "Full-stack Developer" },
+    previous: [{ companyId: "divuzl", title: "Full-stack Developer" }],
+    employmentSource: "https://www.linkedin.com/in/archita-agg",
   },
   {
     id: "nidhi",
@@ -516,6 +586,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/lakshita-gupta-a4b38428a",
     },
+    employmentSource: "https://www.linkedin.com/in/lakshita-gupta-a4b38428a",
   },
   {
     id: "mishty-gupta",
@@ -530,6 +601,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/mishty-gupta-5a697928a",
     },
+    previous: [{ companyId: "national-payments-corporation-of-india-npci", title: "Trainee" }, { companyId: "persistent-systems", title: "GenAI Intern" }],
+    employmentSource: "https://www.linkedin.com/in/mishty-gupta-5a697928a",
   },
   {
     id: "herman-kaur",
@@ -544,6 +617,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/hermankaur",
     },
+    employmentSource: "https://www.linkedin.com/in/hermankaur",
   },
   {
     id: "karandeep",
@@ -557,6 +631,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/karandeep-singh-710719253/",
       instagram: "https://www.instagram.com/xx_k7d_xx/",
     },
+    nowAt: "NISG",
+    current: { companyId: "nisg", title: "AI Engineer" },
+    previous: [{ companyId: "university-of-galway", title: "Research Internship" }],
+    employmentSource: "https://www.linkedin.com/in/karandeep-singh-710719253/",
   },
   {
     id: "arnav",
@@ -567,11 +645,11 @@ export const alumni: Alumnus[] = [
     department: "ui",
     role: "UI/UX lead",
     session: "2024–25",
-    note: "The pookiest UI/UX lead ever.",
     links: {
       linkedin: "https://www.linkedin.com/in/arnav-anand2/",
       instagram: "https://www.instagram.com/aight.arnav/",
     },
+    employmentSource: "https://www.linkedin.com/in/arnav-anand2/",
   },
   {
     id: "arushi",
@@ -581,11 +659,12 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2026/arushi.webp",
     department: "wit",
     session: "2024–25",
-    note: "The beginning of the WiT community.",
     links: {
       linkedin: "https://www.linkedin.com/in/arushi-gupta1344/",
       instagram: "https://www.instagram.com/arushi.guptaa/",
     },
+    previous: [{ companyId: "blogstorm-ai", title: "Software Engineer" }, { companyId: "sioratech", title: "SDE Intern" }],
+    employmentSource: "https://www.linkedin.com/in/arushi-gupta1344/",
   },
   {
     id: "deepak",
@@ -595,11 +674,14 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2026/deepak.webp",
     department: "devsecops",
     session: "2024–25",
-    note: "DevSecOps or Optum, he's the guy.",
     links: {
       linkedin: "https://www.linkedin.com/in/deepakkumar-dev/",
       instagram: "https://www.instagram.com/what.deepak_/",
     },
+    nowAt: "Optum",
+    current: { companyId: "optum", title: "TDP Associate" },
+    previous: [{ companyId: "bluno", title: "DevOps Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/deepakkumar-dev/",
   },
   {
     id: "gaurav",
@@ -609,12 +691,15 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2026/gaurav.webp",
     department: "web",
     session: "2024–25",
-    note: "Always building and shipping for the web.",
     links: {
       linkedin: "https://www.linkedin.com/in/igauravupadhyay/",
       instagram: "https://www.instagram.com/itzzzgaurav7/",
       website: "https://gauravupadhyay.space/",
     },
+    nowAt: "HSBC",
+    current: { companyId: "hsbc", title: "Software Engineer" },
+    previous: [{ companyId: "blockexcel", title: "SDE Intern" }],
+    employmentSource: "https://www.linkedin.com/in/igauravupadhyay/",
   },
   {
     id: "himanshu",
@@ -624,11 +709,14 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2026/himanshu.webp",
     department: "ai",
     session: "2024–25",
-    note: "Take his MS interview tips.",
     links: {
       linkedin: "https://www.linkedin.com/in/himanshu-bedi-66365521a/",
       instagram: "https://www.instagram.com/himanshudania13/",
     },
+    nowAt: "Microsoft",
+    current: { companyId: "microsoft", title: "Software Engineer" },
+    previous: [{ companyId: "oracle" }, { companyId: "ensuredit", title: "SDE Intern" }, { companyId: "amazon", title: "Mentee -Amazon ML Summer School" }],
+    employmentSource: "https://www.linkedin.com/in/himanshu-bedi-66365521a/",
   },
   {
     id: "joyjeet",
@@ -638,11 +726,14 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2026/joyjeet.webp",
     department: "mobile",
     session: "2024–25",
-    note: "Talk to him about futures first.",
     links: {
       linkedin: "https://www.linkedin.com/in/joyjeet-banerjee-075420253/",
       instagram: "https://www.instagram.com/_joyjeetb2319/",
     },
+    nowAt: "Optum",
+    current: { companyId: "optum", title: "Technology Development Program Associate" },
+    previous: [{ companyId: "futures-first", title: "Financial Quant Trader" }, { companyId: "centre-for-artificial-intelligence-and-robotics-cair-iit-mandi", title: "Research Intern" }],
+    employmentSource: "https://www.linkedin.com/in/joyjeet-banerjee-075420253/",
   },
   {
     id: "saurabh",
@@ -653,11 +744,13 @@ export const alumni: Alumnus[] = [
     department: "cp",
     role: "CP lead",
     session: "2024–25",
-    note: "The go-to person for CP and algorithms.",
     links: {
       linkedin: "https://www.linkedin.com/in/saurabh-sahu-010223246/",
       instagram: "https://www.instagram.com/saurabh_sahu_4/",
     },
+    nowAt: "Samsung Electronics",
+    current: { companyId: "samsung-electronics", title: "SDE Intern" },
+    employmentSource: "https://www.linkedin.com/in/saurabh-sahu-010223246/",
   },
   {
     id: "jitesh",
@@ -671,6 +764,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/jitesh-bansal-65484a25b/",
     },
+    nowAt: "FNZ",
+    current: { companyId: "fnz", title: "SDE-I" },
+    previous: [{ companyId: "bytesimplified", title: "Development Intern" }, { companyId: "techplement", title: "Python Developer" }],
+    employmentSource: "https://www.linkedin.com/in/jitesh-bansal-65484a25b/",
   },
   {
     id: "achyut",
@@ -685,6 +782,9 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/guptaachyut",
     },
+    nowAt: "Google",
+    current: { companyId: "google", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/guptaachyut",
   },
   {
     id: "sunandhit",
@@ -699,6 +799,9 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/sunandhit-gupta-412933217",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/sunandhit-gupta-412933217",
   },
   {
     id: "ayush-naik",
@@ -721,6 +824,13 @@ export const alumni: Alumnus[] = [
     department: "mobile",
     role: "App development core team",
     session: "2023–24",
+    nowAt: "Rivi",
+    current: { companyId: "rivi", title: "iOS Developer" },
+    previous: [{ companyId: "pocket-fm", title: "iOS Developer" }, { companyId: "showgo", title: "iOS Developer" }],
+    employmentSource: "https://www.linkedin.com/in/shubham-nanda-a39474255",
+    links: {
+      linkedin: "https://www.linkedin.com/in/shubham-nanda-a39474255",
+    },
   },
   {
     id: "tarush",
@@ -732,6 +842,10 @@ export const alumni: Alumnus[] = [
     department: "mobile",
     role: "App development core team",
     session: "2023–24",
+    employmentSource: "https://www.linkedin.com/in/tarush23-gupta",
+    links: {
+      linkedin: "https://www.linkedin.com/in/tarush23-gupta",
+    },
   },
   {
     id: "chahat-goyal",
@@ -746,6 +860,9 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/chahatgoyal13",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Development Engineer" },
+    employmentSource: "https://www.linkedin.com/in/chahatgoyal13",
   },
   {
     id: "sarishti",
@@ -757,6 +874,12 @@ export const alumni: Alumnus[] = [
     department: "cp",
     role: "Competitive programming core team",
     session: "2023–24",
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Development Engineer" },
+    employmentSource: "https://www.linkedin.com/in/sarishti-garg-6561b4288",
+    links: {
+      linkedin: "https://www.linkedin.com/in/sarishti-garg-6561b4288",
+    },
   },
   {
     id: "manpreet",
@@ -768,6 +891,12 @@ export const alumni: Alumnus[] = [
     department: "cp",
     role: "Competitive programming core team",
     session: "2023–24",
+    nowAt: "Oracle",
+    current: { companyId: "oracle", title: "Associate Software Developer" },
+    employmentSource: "https://www.linkedin.com/in/manpreet-singh-298910262",
+    links: {
+      linkedin: "https://www.linkedin.com/in/manpreet-singh-298910262",
+    },
   },
   {
     id: "dhruv-kumar",
@@ -779,6 +908,13 @@ export const alumni: Alumnus[] = [
     department: "cp",
     role: "Competitive programming core team",
     session: "2023–24",
+    nowAt: "Increff",
+    current: { companyId: "increff", title: "SDE" },
+    previous: [{ companyId: "accenture", title: "AEH Intern" }],
+    employmentSource: "https://www.linkedin.com/in/dhruv-kumar-nitj",
+    links: {
+      linkedin: "https://www.linkedin.com/in/dhruv-kumar-nitj",
+    },
   },
   {
     id: "pinak",
@@ -790,6 +926,13 @@ export const alumni: Alumnus[] = [
     department: "cp",
     role: "Competitive programming core team",
     session: "2023–24",
+    nowAt: "Salesforce",
+    current: { companyId: "salesforce", title: "Software Engineer AMTS" },
+    previous: [{ companyId: "oracle", title: "SDE Intern" }, { companyId: "indian-institute-of-technology-mandi", title: "Research Intern" }],
+    employmentSource: "https://www.linkedin.com/in/pinak-gupta-3a18b6273",
+    links: {
+      linkedin: "https://www.linkedin.com/in/pinak-gupta-3a18b6273",
+    },
   },
   {
     id: "alok",
@@ -812,6 +955,13 @@ export const alumni: Alumnus[] = [
     department: "web",
     role: "Web development core team",
     session: "2023–24",
+    nowAt: "Tesco",
+    current: { companyId: "tesco", title: "Software Engineer" },
+    previous: [{ companyId: "oracle", title: "Software Engineering Intern" }],
+    employmentSource: "https://www.linkedin.com/in/mohit-goyal-734b3a209",
+    links: {
+      linkedin: "https://www.linkedin.com/in/mohit-goyal-734b3a209",
+    },
   },
   {
     id: "vivek-yadav",
@@ -823,6 +973,13 @@ export const alumni: Alumnus[] = [
     department: "web",
     role: "Web development core team",
     session: "2023–24",
+    nowAt: "Optum",
+    current: { companyId: "optum", title: "TDP Associate" },
+    previous: [{ companyId: "blackrock", title: "SDE Intern" }],
+    employmentSource: "https://www.linkedin.com/in/vivek-yadav-a175a1259",
+    links: {
+      linkedin: "https://www.linkedin.com/in/vivek-yadav-a175a1259",
+    },
   },
   {
     id: "shubhi",
@@ -834,6 +991,12 @@ export const alumni: Alumnus[] = [
     department: "web",
     role: "Web development core team",
     session: "2023–24",
+    nowAt: "EY",
+    current: { companyId: "ey", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/shubhi-gulati-b5977b286",
+    links: {
+      linkedin: "https://www.linkedin.com/in/shubhi-gulati-b5977b286",
+    },
   },
   {
     id: "chetan",
@@ -845,6 +1008,13 @@ export const alumni: Alumnus[] = [
     department: "web",
     role: "Web3 core team",
     session: "2023–24",
+    nowAt: "Ordo",
+    current: { companyId: "ordo", title: "Founder & CTO" },
+    previous: [{ companyId: "xaults" }, { companyId: "flickfit", title: "Software Engineer" }, { companyId: "blockza-one-web3-identity-one-solution", title: "Founding Engineer" }, { companyId: "icp-hub-north-america", title: "Developer Advocate" }, { companyId: "shardeum", title: "Intern" }],
+    employmentSource: "https://www.linkedin.com/in/ichetanmittal",
+    links: {
+      linkedin: "https://www.linkedin.com/in/ichetanmittal",
+    },
   },
   {
     id: "vineet",
@@ -856,6 +1026,13 @@ export const alumni: Alumnus[] = [
     department: "web",
     role: "Web3 core team",
     session: "2023–24",
+    nowAt: "ENTNT",
+    current: { companyId: "entnt", title: "Junior Software Engineer" },
+    previous: [{ companyId: "mapit-ai", title: "Full Stack Engineer" }, { companyId: "isro" }],
+    employmentSource: "https://www.linkedin.com/in/vineetbambah",
+    links: {
+      linkedin: "https://www.linkedin.com/in/vineetbambah",
+    },
   },
   {
     id: "aamil",
@@ -867,6 +1044,13 @@ export const alumni: Alumnus[] = [
     department: "devsecops",
     role: "DevOps core team",
     session: "2023–24",
+    nowAt: "Jade Global",
+    current: { companyId: "jade-global", title: "Senior Associate Consultant" },
+    previous: [{ companyId: "giichi-it-solution", title: "DevOps Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/iaamilkhan",
+    links: {
+      linkedin: "https://www.linkedin.com/in/iaamilkhan",
+    },
   },
   {
     id: "chinmay",
@@ -878,6 +1062,13 @@ export const alumni: Alumnus[] = [
     department: "devsecops",
     role: "DevOps core team",
     session: "2023–24",
+    nowAt: "Indian Institute of Technology Madras",
+    current: { companyId: "indian-institute-of-technology-madras", title: "Research Associate" },
+    previous: [{ companyId: "indian-institute-of-science-iisc" }, { companyId: "corps-of-signals-indian-army", title: "Project Intern" }],
+    employmentSource: "https://www.linkedin.com/in/chinmay-deo-81880b24b",
+    links: {
+      linkedin: "https://www.linkedin.com/in/chinmay-deo-81880b24b",
+    },
   },
   {
     id: "aman-kumar",
@@ -900,6 +1091,12 @@ export const alumni: Alumnus[] = [
     department: "devsecops",
     role: "DevOps core team",
     session: "2023–24",
+    nowAt: "Nayara Energy",
+    current: { companyId: "nayara-energy", title: "Assistant Manager" },
+    employmentSource: "https://www.linkedin.com/in/krishna-negi",
+    links: {
+      linkedin: "https://www.linkedin.com/in/krishna-negi",
+    },
   },
   {
     id: "devansh",
@@ -922,6 +1119,12 @@ export const alumni: Alumnus[] = [
     department: "ui",
     role: "UI/UX core team",
     session: "2023–24",
+    nowAt: "Optum",
+    current: { companyId: "optum", title: "Associate" },
+    employmentSource: "https://www.linkedin.com/in/kanavgoyal898",
+    links: {
+      linkedin: "https://www.linkedin.com/in/kanavgoyal898",
+    },
   },
   {
     id: "himangi",
@@ -933,6 +1136,12 @@ export const alumni: Alumnus[] = [
     department: "ui",
     role: "UI/UX core team",
     session: "2023–24",
+    nowAt: "Microsoft",
+    current: { companyId: "microsoft", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/himangi-malik",
+    links: {
+      linkedin: "https://www.linkedin.com/in/himangi-malik",
+    },
   },
   {
     id: "samreet",
@@ -955,6 +1164,11 @@ export const alumni: Alumnus[] = [
     department: "ai",
     role: "AI/ML core team",
     session: "2023–24",
+    previous: [{ companyId: "fnz", title: "Analyst Developer Intern" }, { companyId: "strix-digital", title: "AI/ML Intern" }],
+    employmentSource: "https://www.linkedin.com/in/anuj-kumar-soni-19129a26b",
+    links: {
+      linkedin: "https://www.linkedin.com/in/anuj-kumar-soni-19129a26b",
+    },
   },
   {
     id: "rhythm",
@@ -969,6 +1183,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/rhythmgaba05",
     },
+    nowAt: "EXL",
+    current: { companyId: "exl", title: "Senior Analyst" },
+    previous: [{ companyId: "national-informatics-centre-meity", title: "Technical Intern" }],
+    employmentSource: "https://www.linkedin.com/in/rhythmgaba05",
   },
   {
     id: "laxay",
@@ -990,6 +1208,13 @@ export const alumni: Alumnus[] = [
     imageFit: "contain",
     role: "Game dev and cyber-security",
     session: "2023–24",
+    nowAt: "Kyndryl",
+    current: { companyId: "kyndryl", title: "Software Security Engineer" },
+    previous: [{ companyId: "astron-financial-advisors", title: "Full-stack Developer" }, { companyId: "city-university-malaysia", title: "Cybersecurity Researcher" }],
+    employmentSource: "https://www.linkedin.com/in/mr-govind-dubey",
+    links: {
+      linkedin: "https://www.linkedin.com/in/mr-govind-dubey",
+    },
   },
   {
     id: "vignesh",
@@ -1003,6 +1228,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/vighnesh-aggarwal-703155267",
     },
+    previous: [{ companyId: "waitplay", title: "Game Developer" }],
+    employmentSource: "https://www.linkedin.com/in/vighnesh-aggarwal-703155267",
   },
   {
     id: "abhishek",
@@ -1016,6 +1243,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/abhishek-bharti09/",
     },
+    nowAt: "UnitedHealth Group",
+    current: { companyId: "unitedhealth-group", title: "Software Engineer" },
+    previous: [{ companyId: "practice-buzz", title: "Android Developer Intern" }, { companyId: "innerbhakti", title: "Flutter Development Intern" }, { companyId: "gaps-enterprise", title: "Android Developer Intern" }, { companyId: "farmsbook", title: "Android Developer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/abhishek-bharti09/",
   },
   {
     id: "aditya-garg",
@@ -1029,6 +1260,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/adityagarg12/",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Development Engineer" },
+    previous: [{ companyId: "adbrew", title: "SDE Intern" }, { companyId: "citi", title: "Software Engineer Intern" }, { companyId: "zedd-labz", title: "Backend Engineer Intern" }, { companyId: "oppo", title: "Software Tester" }, { companyId: "testlio", title: "Freelance QA Tester" }],
+    employmentSource: "https://www.linkedin.com/in/adityagarg12/",
   },
   {
     id: "prashant",
@@ -1043,6 +1278,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/prashant2403/",
     },
+    nowAt: "Bharat Petroleum",
+    current: { companyId: "bharat-petroleum", title: "Executive Assistant" },
+    previous: [{ companyId: "raptorx-ai", title: "Frontend Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/prashant2403/",
   },
   {
     id: "agrim",
@@ -1057,6 +1296,9 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/agrim-saxena-913ab03a6/",
     },
+    nowAt: "BrowserStack",
+    current: { companyId: "browserstack", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/agrim-saxena-913ab03a6/",
   },
   {
     id: "nishchay",
@@ -1071,6 +1313,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/nishchay-veer/",
     },
+    nowAt: "Cvent",
+    current: { companyId: "cvent", title: "Platform Engineer" },
+    previous: [{ companyId: "scoutflo", title: "SDE Intern" }, { companyId: "cloud-native-computing-foundation-cncf", title: "LFX'23 Summer Mentee @Thanos" }, { companyId: "raptorx-ai", title: "Frontend Developer" }],
+    employmentSource: "https://www.linkedin.com/in/nishchay-veer/",
   },
   {
     id: "ashutosh",
@@ -1085,6 +1331,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/thealonemusk/",
     },
+    nowAt: "Paytm",
+    current: { companyId: "paytm", title: "Software Engineer" },
+    previous: [{ companyId: "denr-financial-services", title: "Software Developer Intern" }, { companyId: "byteoski-developers", title: "Software Developer Intern" }, { companyId: "house-technologies", title: "Frontend Developer Intern" }, { companyId: "microsoft", title: "Microsoft Cybersecurity Engage Mentee 22" }],
+    employmentSource: "https://www.linkedin.com/in/thealonemusk/",
   },
   {
     id: "jitendra",
@@ -1099,6 +1349,9 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/jitendra-lohani-2462a2238/",
     },
+    nowAt: "Microsoft",
+    current: { companyId: "microsoft", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/jitendra-lohani-2462a2238/",
   },
   {
     id: "parteek",
@@ -1113,6 +1366,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/parteekgoyal/",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Engineer" },
+    previous: [{ companyId: "topmate-io" }, { companyId: "microsoft", title: "Software Engineer" }, { companyId: "hirebound", title: "Software Developer Engineer" }, { companyId: "spotsaas", title: "Full Stack Developer" }],
+    employmentSource: "https://www.linkedin.com/in/parteekgoyal/",
   },
   {
     id: "sukarayam",
@@ -1125,6 +1382,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/sukarayam/",
     },
+    nowAt: "89 Solutions",
+    current: { companyId: "89-solutions", title: "Artificial Intelligence Engineer" },
+    previous: [{ companyId: "hcltech", title: "Technical Lead (Software Engineer - 1)" }, { companyId: "cvent", title: "Software Engineer Intern" }, { companyId: "microsoft", title: "Mentee at Microsoft Engage" }, { companyId: "victorbuzz", title: "Game Programmer" }],
+    employmentSource: "https://www.linkedin.com/in/sukarayam/",
   },
   {
     id: "shreya",
@@ -1139,6 +1400,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/shreyakumari262/",
     },
+    nowAt: "Naukri.com",
+    current: { companyId: "naukri-com", title: "Senior Software Engineer" },
+    previous: [{ companyId: "info-edge" }, { companyId: "amazon", title: "Quality Assurance Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/shreyakumari262/",
   },
   {
     id: "naman",
@@ -1153,6 +1418,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/naman-singla/",
     },
+    nowAt: "Avalara",
+    current: { companyId: "avalara", title: "Software Engineer" },
+    previous: [{ companyId: "bharat-petroleum", title: "SDE Intern" }, { companyId: "microsoft" }],
+    employmentSource: "https://www.linkedin.com/in/naman-singla/",
   },
   {
     id: "namamish",
@@ -1168,6 +1437,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/namamish-awasthi-3b6a836b/",
       instagram: "https://www.instagram.com/namamishawasthi/",
     },
+    nowAt: "Indus Valley Partners",
+    current: { companyId: "indus-valley-partners", title: "Associate Software Engineer" },
+    previous: [{ companyId: "amazon", title: "Software Development Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/namamish-awasthi-3b6a836b/",
   },
   {
     id: "ravinder",
@@ -1183,6 +1456,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/ravinder-chadha/",
       instagram: "https://www.instagram.com/ravinder_chadha_/",
     },
+    nowAt: "RapidFort",
+    current: { companyId: "rapidfort", title: "Software Engineer Technical Lead" },
+    previous: [{ companyId: "writo-education-private-limited-m-writo", title: "SDE Intern" }],
+    employmentSource: "https://www.linkedin.com/in/ravinder-chadha/",
   },
   {
     id: "juhie",
@@ -1199,6 +1476,10 @@ export const alumni: Alumnus[] = [
       instagram: "https://www.instagram.com/juhie.c/",
       website: "https://juhiescvandpf.framer.website/",
     },
+    nowAt: "EY",
+    current: { companyId: "ey", title: "Senior ML Engineer, AI & Cyber CoE" },
+    previous: [{ companyId: "seezo-io", title: "Applied ML Engineer, Security" }, { companyId: "flipkart" }, { companyId: "headout", title: "Software Engineer Intern" }, { companyId: "bithyve", title: "Software Engineer Intern" }, { companyId: "summer-of-bitcoin", title: "Summer of Bitcoin'22 Fellowship" }, { companyId: "microsoft", title: "Apprentice" }],
+    employmentSource: "https://www.linkedin.com/in/juhiechandra-02/",
   },
   {
     id: "yash-gupta",
@@ -1214,6 +1495,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/yash-gupta-56432a20a/",
       instagram: "https://www.instagram.com/yash_gupta2405/",
     },
+    nowAt: "Avoca",
+    current: { companyId: "avoca", title: "Software Engineer" },
+    previous: [{ companyId: "oracle", title: "SWE" }, { companyId: "mercor", title: "Software Engineer" }, { companyId: "bizongo", title: "Data Scientist Intern" }],
+    employmentSource: "https://www.linkedin.com/in/yash-gupta-56432a20a/",
   },
   {
     id: "niku",
@@ -1229,6 +1514,8 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/niku-singh",
       instagram: "https://www.instagram.com/_niku__singh_/",
     },
+    previous: [{ companyId: "workroom-automation", title: "Software Engineer" }, { companyId: "produx-ai", title: "Software Engineer" }, { companyId: "trumio-inc", title: "Software Engineer Internship" }, { companyId: "hyperledger-foundation", title: "LFX'23 Mentor @Hyperledger Foundation" }, { companyId: "gitlab" }],
+    employmentSource: "https://www.linkedin.com/in/niku-singh",
   },
   {
     id: "arjun-bhatia",
@@ -1241,8 +1528,13 @@ export const alumni: Alumnus[] = [
     role: "Web core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/arjun-bhatia-9b9169216",
       instagram: "https://www.instagram.com/i.arjun25/",
     },
+    nowAt: "Info Edge",
+    current: { companyId: "info-edge", title: "Senior Software Engineer AI/ML" },
+    previous: [{ companyId: "hcltech", title: "Machine Learning Engineer (Tech Lead)" }, { companyId: "bharat-petroleum", title: "Project Intern" }],
+    employmentSource: "https://www.linkedin.com/in/arjun-bhatia-9b9169216",
   },
   {
     id: "hartik-salaria",
@@ -1255,8 +1547,11 @@ export const alumni: Alumnus[] = [
     role: "Web core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/hartik-salaria-20a2b51b8",
       instagram: "https://www.instagram.com/hartiksalaria/",
     },
+    previous: [{ companyId: "visa", title: "SW Engineer" }, { companyId: "fastenal-india" }],
+    employmentSource: "https://www.linkedin.com/in/hartik-salaria-20a2b51b8",
   },
   {
     id: "aditya-gupta",
@@ -1283,8 +1578,13 @@ export const alumni: Alumnus[] = [
     role: "Web core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/manan-virmani-64287a1b2",
       instagram: "https://www.instagram.com/mananvirmani611/",
     },
+    nowAt: "PhonePe",
+    current: { companyId: "phonepe", title: "Software Engineer" },
+    previous: [{ companyId: "insurancedekho" }, { companyId: "aquaria-solutions", title: "Web Developer Intern" }, { companyId: "monomousumi-services", title: "Web Developer" }],
+    employmentSource: "https://www.linkedin.com/in/manan-virmani-64287a1b2",
   },
   {
     id: "gunwant-wankhede",
@@ -1297,8 +1597,13 @@ export const alumni: Alumnus[] = [
     role: "Web core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/gunwant-wankhede",
       instagram: "https://www.instagram.com/gunwant_11/",
     },
+    nowAt: "Kuku FM",
+    current: { companyId: "kuku-fm", title: "AI Engineer" },
+    previous: [{ companyId: "unstudio-ai", title: "Software Engineer" }, { companyId: "fundwave", title: "Full-stack Developer" }, { companyId: "h3mart", title: "Software Developer" }],
+    employmentSource: "https://www.linkedin.com/in/gunwant-wankhede",
   },
   {
     id: "lavish-goyal",
@@ -1311,8 +1616,13 @@ export const alumni: Alumnus[] = [
     role: "Web core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/goellavish10",
       instagram: "https://www.instagram.com/lavi_g10/",
     },
+    nowAt: "Letterdrop",
+    current: { companyId: "letterdrop", title: "Full Stack Engineer" },
+    previous: [{ companyId: "xeno", title: "Software Development Engineer Intern" }, { companyId: "atc-couriers-taxi-trucks", title: "Software Engineer" }, { companyId: "stactica", title: "Software Engineering Consultant" }, { companyId: "codeai-labs", title: "Back End Developer" }, { companyId: "unomok", title: "React Developer" }, { companyId: "yottabite", title: "Full Stack Developer" }],
+    employmentSource: "https://www.linkedin.com/in/goellavish10",
   },
   {
     id: "amritdeep-singh",
@@ -1339,8 +1649,12 @@ export const alumni: Alumnus[] = [
     role: "CP core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/gauravgoyal13",
       instagram: "https://www.instagram.com/gauravgoyal_13/",
     },
+    nowAt: "JungleWorks",
+    current: { companyId: "jungleworks", title: "Associate Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/gauravgoyal13",
   },
   {
     id: "baneet-singh",
@@ -1353,8 +1667,13 @@ export const alumni: Alumnus[] = [
     role: "CP core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/baneetsingh02",
       instagram: "https://www.instagram.com/baneet.1/",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Engineer" },
+    previous: [{ companyId: "kickdrum", title: "SDE intern" }],
+    employmentSource: "https://www.linkedin.com/in/baneetsingh02",
   },
   {
     id: "kaushal-agrawal",
@@ -1366,6 +1685,13 @@ export const alumni: Alumnus[] = [
     department: "cp",
     role: "CP core team",
     session: "2021–22",
+    nowAt: "Flipkart",
+    current: { companyId: "flipkart", title: "Software Development Engineer II" },
+    previous: [{ companyId: "amazon", title: "Software Development Engineer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/kaushal-agrawal11",
+    links: {
+      linkedin: "https://www.linkedin.com/in/kaushal-agrawal11",
+    },
   },
   {
     id: "saarthak-markandey",
@@ -1378,8 +1704,13 @@ export const alumni: Alumnus[] = [
     role: "CP core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/saarthak-markandey-330044204",
       instagram: "https://www.instagram.com/saarthak_m/",
     },
+    nowAt: "RapidFort",
+    current: { companyId: "rapidfort", title: "Software Development Engineer" },
+    previous: [{ companyId: "drdo-ministry-of-defence-govt-of-india", title: "Summer Trainee" }],
+    employmentSource: "https://www.linkedin.com/in/saarthak-markandey-330044204",
   },
   {
     id: "manavjeet-singh",
@@ -1392,8 +1723,13 @@ export const alumni: Alumnus[] = [
     role: "CP core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/manavjeet-singh-b6344b208",
       instagram: "https://www.instagram.com/manav_jeet_02/",
     },
+    nowAt: "Uber",
+    current: { companyId: "uber", title: "Software Engineer" },
+    previous: [{ companyId: "oracle", title: "Assocaiate Software Developer" }],
+    employmentSource: "https://www.linkedin.com/in/manavjeet-singh-b6344b208",
   },
   {
     id: "sumit-kumar-yadav",
@@ -1420,8 +1756,11 @@ export const alumni: Alumnus[] = [
     role: "UI/UX core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/yashachaarya",
       instagram: "https://www.instagram.com/yashachaarya/",
     },
+    previous: [{ companyId: "grove-tax", title: "Design Engineer" }, { companyId: "infinite-locus", title: "User Experience Designer" }, { companyId: "vortex-films", title: "Freelance Product Designer" }, { companyId: "startladder", title: "UI Designer" }],
+    employmentSource: "https://www.linkedin.com/in/yashachaarya",
   },
   {
     id: "gautam-singla",
@@ -1434,8 +1773,13 @@ export const alumni: Alumnus[] = [
     role: "UI/UX core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/ggsingla",
       instagram: "https://www.instagram.com/gautam_s27/",
     },
+    nowAt: "Crego",
+    current: { companyId: "crego", title: "Software Development Engineer II" },
+    previous: [{ companyId: "adaapt-ai" }, { companyId: "future-first-immigration", title: "UX Developer" }, { companyId: "skillypandaz", title: "Frontend Developer and Designer" }, { companyId: "writo-education-private-limited-m-writo", title: "UI/UX Designer & Web Developer" }, { companyId: "arni-creative", title: "Junior Web Designer" }],
+    employmentSource: "https://www.linkedin.com/in/ggsingla",
   },
   {
     id: "kajal-kumari",
@@ -1448,8 +1792,13 @@ export const alumni: Alumnus[] = [
     role: "Android core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/kajal-kumari13",
       instagram: "https://www.instagram.com/kajalkumari13._/",
     },
+    nowAt: "ServiceNow",
+    current: { companyId: "servicenow", title: "Software Engineer 2" },
+    previous: [{ companyId: "hyperledger-foundation", title: "Contributor and Member (LFX Mentorship)" }],
+    employmentSource: "https://www.linkedin.com/in/kajal-kumari13",
   },
   {
     id: "madhur-jain",
@@ -1462,8 +1811,13 @@ export const alumni: Alumnus[] = [
     role: "Android core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/madhur-jain-726224204",
       instagram: "https://www.instagram.com/madhurjain_07/",
     },
+    nowAt: "Delhivery",
+    current: { companyId: "delhivery", title: "Operations Manager" },
+    previous: [{ companyId: "nextcaller", title: "Android developer intern" }, { companyId: "trish-i-r-d-private-limited-trish-i", title: "Android developer intern" }, { companyId: "career-vyas", title: "Android Developer" }],
+    employmentSource: "https://www.linkedin.com/in/madhur-jain-726224204",
   },
   {
     id: "prasant-poonia",
@@ -1476,8 +1830,13 @@ export const alumni: Alumnus[] = [
     role: "Android core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/prasant-p-a61b28201",
       instagram: "https://www.instagram.com/prasantpoonia/",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Development Engineer II" },
+    previous: [{ companyId: "tennr", title: "Implementation Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/prasant-p-a61b28201",
   },
   {
     id: "narotam-singh-virdi",
@@ -1504,8 +1863,13 @@ export const alumni: Alumnus[] = [
     role: "Android core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/arpitjha",
       instagram: "https://www.instagram.com/arpit.jha_/",
     },
+    nowAt: "Bharat Petroleum",
+    current: { companyId: "bharat-petroleum", title: "Project Engineer" },
+    previous: [{ companyId: "synergy-softwares-ltd", title: "Software Developer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/arpitjha",
   },
   {
     id: "akshai-baruah",
@@ -1518,8 +1882,13 @@ export const alumni: Alumnus[] = [
     role: "Android core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/akshai-baruah",
       instagram: "https://www.instagram.com/akshai_._._/",
     },
+    nowAt: "Zeta",
+    current: { companyId: "zeta", title: "SDE-2" },
+    previous: [{ companyId: "theliveshow", title: "Fullstack Developer" }, { companyId: "infinity-learn", title: "Mathematics Tutor" }],
+    employmentSource: "https://www.linkedin.com/in/akshai-baruah",
   },
   {
     id: "rahul-guglani",
@@ -1532,8 +1901,12 @@ export const alumni: Alumnus[] = [
     role: "AI/ML core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/rahul-guglani",
       instagram: "https://www.instagram.com/rahul__guglani/",
     },
+    nowAt: "Optum",
+    current: { companyId: "optum", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/rahul-guglani",
   },
   {
     id: "anubhav",
@@ -1546,6 +1919,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/anubhav-gupta-6b87711b0/",
     },
+    nowAt: "MagicPhotos",
+    current: { companyId: "magicphotos", title: "Software Engineer" },
+    previous: [{ companyId: "tootler-ai" }, { companyId: "writesonic", title: "SDE 2" }, { companyId: "jeevay-punjab", title: "Web Developer at Jeevay Punjab" }],
+    employmentSource: "https://www.linkedin.com/in/anubhav-gupta-6b87711b0/",
   },
   {
     id: "anmol",
@@ -1559,6 +1936,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/anmolvirdi",
       website: "https://anmolvirdi.github.io/",
     },
+    nowAt: "Chainguard",
+    current: { companyId: "chainguard", title: "Software Engineer" },
+    previous: [{ companyId: "rapidfort", title: "Sunnyvale, California, United States" }, { companyId: "oracle", title: "Software Engineer" }, { companyId: "isro" }, { companyId: "project-flux", title: "Software Developer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/anmolvirdi",
   },
   {
     id: "amritpal",
@@ -1571,6 +1952,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/amritpal-singh-a80431191",
     },
+    nowAt: "Stardex",
+    current: { companyId: "stardex", title: "Product Engineer" },
+    previous: [{ companyId: "writesonic" }, { companyId: "byju-s", title: "Member of Technical Staff (MTS)" }, { companyId: "rancike-learning-opc-private-limited", title: "Web Developer" }, { companyId: "arni-creative", title: "Frontend Developer" }],
+    employmentSource: "https://www.linkedin.com/in/amritpal-singh-a80431191",
   },
   {
     id: "naaz",
@@ -1581,8 +1966,13 @@ export const alumni: Alumnus[] = [
     role: "DSC core team",
     session: "2021–22",
     links: {
+      linkedin: "https://www.linkedin.com/in/naazk1",
       website: "https://github.com/naazkakria",
     },
+    nowAt: "Cornerstone OnDemand",
+    current: { companyId: "cornerstone-ondemand", title: "Senior FDE" },
+    previous: [{ companyId: "oracle" }, { companyId: "microsoft", title: "Microsoft Student ambassador" }],
+    employmentSource: "https://www.linkedin.com/in/naazk1",
   },
   {
     id: "akshat",
@@ -1595,6 +1985,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/akshat-joshi-6502871aa",
     },
+    nowAt: "FuseAI",
+    current: { companyId: "fuseai", title: "Founding AI Product Engineer" },
+    previous: [{ companyId: "artisan", title: "Full Stack Developer" }, { companyId: "writesonic", title: "Software Engineer" }, { companyId: "olx-group", title: "Technology Intern" }, { companyId: "accenture", title: "Advanced App Engineering Analyst" }, { companyId: "jeevay-punjab", title: "Web Developer" }],
+    employmentSource: "https://www.linkedin.com/in/akshat-joshi-6502871aa",
   },
   {
     id: "shikhar",
@@ -1607,6 +2001,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/shikhar236",
     },
+    nowAt: "Procol",
+    current: { companyId: "procol", title: "Senior Software Engineer" },
+    previous: [{ companyId: "trell", title: "SDE-Intern" }, { companyId: "kolo", title: "Android Developer" }, { companyId: "snapy", title: "Android Developer" }],
+    employmentSource: "https://www.linkedin.com/in/shikhar236",
   },
   {
     id: "nandini",
@@ -1620,6 +2018,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/nandinijaryal/",
       website: "https://enjae.netlify.app/",
     },
+    nowAt: "Samsung Electronics",
+    current: { companyId: "samsung-electronics", title: "Software Engineer" },
+    previous: [{ companyId: "freeco-education-private-limited", title: "Project Manager" }],
+    employmentSource: "https://www.linkedin.com/in/nandinijaryal/",
   },
   {
     id: "shashank",
@@ -1631,6 +2033,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/shashank-agarwal-024",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Development Engineer" },
+    previous: [{ companyId: "standard-chartered-bank", title: "Development Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/shashank-agarwal-024",
   },
   {
     id: "udit",
@@ -1642,6 +2048,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/udit5656",
     },
+    nowAt: "ShareChat",
+    current: { companyId: "sharechat", title: "SDE 2" },
+    previous: [{ companyId: "samsung-r-d-institute-india", title: "SDE" }],
+    employmentSource: "https://www.linkedin.com/in/udit5656",
   },
   {
     id: "rajat",
@@ -1653,6 +2063,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/rajatsharma19",
     },
+    nowAt: "Google",
+    current: { companyId: "google", title: "Software Engineer" },
+    previous: [{ companyId: "microsoft", title: "Software Engineer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/rajatsharma19",
   },
   {
     id: "yukt-kataria",
@@ -1665,6 +2079,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/yukt-kataria/",
       website: "https://github.com/katariayukt",
     },
+    nowAt: "Goldman Sachs",
+    current: { companyId: "goldman-sachs", title: "Software Engineer" },
+    previous: [{ companyId: "increff" }, { companyId: "microsoft", title: "Microsoft Learn Student Ambassador (Beta)" }, { companyId: "madscientist", title: "Full Stack Developer Intern" }, { companyId: "indywise", title: "Software Development Intern" }, { companyId: "unschool", title: "Social Media Marketing Intern" }],
+    employmentSource: "https://www.linkedin.com/in/yukt-kataria/",
   },
   {
     id: "megha-gupta",
@@ -1677,6 +2095,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/megha-gupta-7013431a8",
       website: "https://github.com/meghagupta19",
     },
+    nowAt: "ZS",
+    current: { companyId: "zs", title: "Decision Analytics Associate Consultant" },
+    previous: [{ companyId: "flipkart", title: "Assistant Manager" }],
+    employmentSource: "https://www.linkedin.com/in/megha-gupta-7013431a8",
   },
   {
     id: "sarthak-saxena",
@@ -1689,6 +2111,10 @@ export const alumni: Alumnus[] = [
       linkedin: "https://www.linkedin.com/in/sarthak-saxena-b3a0001b8",
       website: "https://github.com/sarthak1905",
     },
+    nowAt: "Accenture",
+    current: { companyId: "accenture", title: "Strategy Analyst" },
+    previous: [{ companyId: "reckitt", title: "Marketing Intern - Durex" }, { companyId: "increff", title: "Software Development Engineer Intern" }, { companyId: "nestl", title: "Business Analyst Intern" }, { companyId: "skaas-technology-solutions-pvt-ltd", title: "Software Development Engineer Intern" }, { companyId: "cern" }],
+    employmentSource: "https://www.linkedin.com/in/sarthak-saxena-b3a0001b8",
   },
   {
     id: "manu",
@@ -1700,6 +2126,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/manuchittora",
     },
+    nowAt: "Samsung R&D Institute India",
+    current: { companyId: "samsung-r-d-institute-india", title: "Software Engineer" },
+    previous: [{ companyId: "cvent" }, { companyId: "business-tech-labs", title: "Software Engineer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/manuchittora",
   },
   {
     id: "samiksha",
@@ -1711,6 +2141,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/samiksha-puri-b04849184",
     },
+    nowAt: "Sprinklr",
+    current: { companyId: "sprinklr", title: "Senior Implementation Consultant" },
+    previous: [{ companyId: "natwest-group", title: "Software Engineer Intern" }, { companyId: "phonepe", title: "PhonePe Tech Scholar" }, { companyId: "camp-k12", title: "Coding Instructor" }],
+    employmentSource: "https://www.linkedin.com/in/samiksha-puri-b04849184",
   },
   {
     id: "aayush-varshney",
@@ -1722,6 +2156,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/aayushvarshney",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "SDE 2" },
+    previous: [{ companyId: "standard-chartered-bank", title: "Software Engineer" }, { companyId: "fresh-prints", title: "Engineering Intern" }, { companyId: "microsoft" }],
+    employmentSource: "https://www.linkedin.com/in/aayushvarshney",
   },
   {
     id: "lakshya-pandora",
@@ -1733,6 +2171,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/lakshyapandora22",
     },
+    nowAt: "Nielsen",
+    current: { companyId: "nielsen", title: "MTS-2" },
+    previous: [{ companyId: "centre-for-development-of-telematics-c-dot", title: "Application Developer" }, { companyId: "byju-s", title: "Software Engineer Internship" }, { companyId: "isro" }],
+    employmentSource: "https://www.linkedin.com/in/lakshyapandora22",
   },
   {
     id: "madhur-gupta",
@@ -1744,6 +2186,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/madhur-gupta-3500a01a0",
     },
+    employmentSource: "https://www.linkedin.com/in/madhur-gupta-3500a01a0",
   },
   {
     id: "arsh",
@@ -1756,6 +2199,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/arshgoyal/",
     },
+    previous: [{ companyId: "thoughtspot" }, { companyId: "samsung-electronics", title: "Software Engineer" }, { companyId: "startree" }, { companyId: "upgrad" }, { companyId: "codechef", title: "Product Manager Intern" }, { companyId: "codemod", title: "Building @Codemod" }],
+    employmentSource: "https://www.linkedin.com/in/arshgoyal/",
   },
   {
     id: "adamya",
@@ -1767,6 +2212,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/adamya-mishra/",
     },
+    nowAt: "Delivery Hero",
+    current: { companyId: "delivery-hero", title: "Senior AI Engineer" },
+    previous: [{ companyId: "microsoft", title: "Software Engineer" }, { companyId: "samsung-electronics" }],
+    employmentSource: "https://www.linkedin.com/in/adamya-mishra/",
   },
   {
     id: "kushal",
@@ -1779,6 +2228,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/kushalvijay/",
     },
+    nowAt: "Microsoft",
+    current: { companyId: "microsoft", title: "Software Engineer 2" },
+    previous: [{ companyId: "openai" }, { companyId: "educative", title: "Backend Development Educator" }],
+    employmentSource: "https://www.linkedin.com/in/kushalvijay/",
   },
   {
     id: "aditi",
@@ -1791,6 +2244,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/aditi-arora-530140171",
     },
+    nowAt: "Google",
+    current: { companyId: "google", title: "Senior User Experience Designer" },
+    previous: [{ companyId: "razorpay", title: "Product designer ll" }, { companyId: "makemytrip" }, { companyId: "leap-acquired-by-whatfix", title: "Product Designer" }],
+    employmentSource: "https://www.linkedin.com/in/aditi-arora-530140171",
   },
   {
     id: "umang",
@@ -1803,6 +2260,9 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/umang-sharma-661423174",
     },
+    nowAt: "Microsoft",
+    current: { companyId: "microsoft", title: "Senior Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/umang-sharma-661423174",
   },
   {
     id: "utsav",
@@ -1815,6 +2275,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/utsav-jain-a8835b16b",
     },
+    previous: [{ companyId: "keyframe", title: "Co-Founder & CEO" }, { companyId: "entrepreneurs-first", title: "Founder in Residence" }, { companyId: "electron", title: "CTO" }, { companyId: "morphle-labs-inc-yc-w20", title: "Software Engineer" }, { companyId: "hyperledger", title: "Software Engineer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/utsav-jain-a8835b16b",
   },
   {
     id: "dishika",
@@ -1827,6 +2289,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/dishika-t-63b821177/",
     },
+    nowAt: "Google",
+    current: { companyId: "google", title: "Software Engineer" },
+    previous: [{ companyId: "microsoft" }, { companyId: "avalara", title: "Engineering Intern" }, { companyId: "adobe", title: "Product Intern" }],
+    employmentSource: "https://www.linkedin.com/in/dishika-t-63b821177/",
   },
   {
     id: "rasam",
@@ -1839,6 +2305,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/rasamanand22",
     },
+    nowAt: "Amazon Web Services",
+    current: { companyId: "amazon-web-services", title: "SDE 2" },
+    previous: [{ companyId: "amazon" }, { companyId: "kharagpur-data-analytics-group", title: "Data Analyst Intern" }],
+    employmentSource: "https://www.linkedin.com/in/rasamanand22",
   },
   {
     id: "akshit-kumar",
@@ -1851,6 +2321,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/akshit-kumar-kumar",
     },
+    nowAt: "Microsoft",
+    current: { companyId: "microsoft", title: "Software Engineer 2" },
+    previous: [{ companyId: "amazon", title: "SDE" }, { companyId: "amazon-music", title: "SDE" }, { companyId: "energy-exemplar", title: "Associate Software Engineer" }, { companyId: "chegg-inc", title: "Computer science expert" }],
+    employmentSource: "https://www.linkedin.com/in/akshit-kumar-kumar",
   },
   {
     id: "akshay-mehta",
@@ -1863,6 +2337,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/akshay-mehta-741b4a169",
     },
+    nowAt: "Tata 1mg",
+    current: { companyId: "tata-1mg", title: "Senior Product Designer" },
+    previous: [{ companyId: "district-by-zomato", title: "Product Designer" }, { companyId: "aarti-industries-ltd", title: "Process Engineer - Technology Development" }, { companyId: "indian-institute-of-technology-bombay", title: "Summer Intern" }, { companyId: "verka" }],
+    employmentSource: "https://www.linkedin.com/in/akshay-mehta-741b4a169",
   },
   {
     id: "shadab",
@@ -1875,6 +2353,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/shadab-khan-a8a997b3",
     },
+    nowAt: "Toast",
+    current: { companyId: "toast", title: "Senior Software Engineer" },
+    previous: [{ companyId: "zs", title: "Software Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/shadab-khan-a8a997b3",
   },
   {
     id: "humaid",
@@ -1887,6 +2369,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/humaid-kidwai",
     },
+    nowAt: "LotWorks",
+    current: { companyId: "lotworks", title: "Software Architect" },
+    previous: [{ companyId: "tdk", title: "Senior Software Engineer" }, { companyId: "university-of-calgary" }, { companyId: "samsung-electronics" }, { companyId: "jungleworks", title: "Software Development Intern" }, { companyId: "csir-national-physical-laboratory", title: "Research Intern" }, { companyId: "eko-india-financial-services-private-limited", title: "Software Development Intern" }],
+    employmentSource: "https://www.linkedin.com/in/humaid-kidwai",
   },
   {
     id: "japsica",
@@ -1896,6 +2382,13 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2020/japsica.webp",
     role: "DSC core team",
     session: "2019–20",
+    nowAt: "Resonate CX",
+    current: { companyId: "resonate-cx", title: "Junior Software Engineer" },
+    previous: [{ companyId: "woolworths-group", title: "Student Team Member" }, { companyId: "deloitte", title: "Consultant" }, { companyId: "mercedes-benz-research-and-development-india", title: "Intern" }, { companyId: "toppr", title: "Content Writer" }, { companyId: "netmax-technologies-pvt-ltd", title: "Trainee" }],
+    employmentSource: "https://www.linkedin.com/in/japsica",
+    links: {
+      linkedin: "https://www.linkedin.com/in/japsica",
+    },
   },
   {
     id: "pratham",
@@ -1908,6 +2401,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/pratham-kohli-884156154/",
     },
+    nowAt: "Salesforce",
+    current: { companyId: "salesforce", title: "Senior Member of Technical Staff" },
+    previous: [{ companyId: "amazon", title: "Software Development Engineer 2 (SDE- II)" }, { companyId: "servicenow" }, { companyId: "isro" }],
+    employmentSource: "https://www.linkedin.com/in/pratham-kohli-884156154/",
   },
   {
     id: "angad",
@@ -1918,8 +2415,12 @@ export const alumni: Alumnus[] = [
     role: "DSC core team",
     session: "2019–20",
     links: {
-      linkedin: "https://www.linkedin.com/in/angad-pal-singh-290086140",
+      linkedin: "https://www.linkedin.com/in/angad-pal-singh-bhatia-290086140",
     },
+    nowAt: "Insight Global",
+    current: { companyId: "insight-global", title: "Project Lead" },
+    previous: [{ companyId: "cadence-design-systems", title: "Senior Full Stack Cloud Engineer" }, { companyId: "walmart-global-tech", title: "Senior Full Stack Engineer" }, { companyId: "samsung-electronics" }, { companyId: "deloitte", title: "Analyst - Java Developer" }],
+    employmentSource: "https://www.linkedin.com/in/angad-pal-singh-bhatia-290086140",
   },
   {
     id: "mohd-anas",
@@ -1930,8 +2431,12 @@ export const alumni: Alumnus[] = [
     role: "DSC committee",
     session: "2019–20",
     links: {
-      linkedin: "https://www.linkedin.com/in/anas-ba92a3150",
+      linkedin: "https://www.linkedin.com/in/mohammad-anas-ba92a3150",
     },
+    nowAt: "Optum",
+    current: { companyId: "optum", title: "Software Engineer" },
+    previous: [{ companyId: "samsung-r-d-institute-india", title: "Software Engineer" }],
+    employmentSource: "https://www.linkedin.com/in/mohammad-anas-ba92a3150",
   },
   {
     id: "yash-fulwani",
@@ -1941,6 +2446,13 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2020/yash-fulwani.webp",
     role: "DSC committee",
     session: "2019–20",
+    nowAt: "Best Buy",
+    current: { companyId: "best-buy", title: "Machine Learning Scientist" },
+    previous: [{ companyId: "babcock-power", title: "NLP Engineer" }, { companyId: "intel-corporation", title: "AI Software Engineering Intern" }, { companyId: "informatica", title: "Machine Learning Research Intern" }, { companyId: "deloitte", title: "Analyst" }],
+    employmentSource: "https://www.linkedin.com/in/yash-fulwani",
+    links: {
+      linkedin: "https://www.linkedin.com/in/yash-fulwani",
+    },
   },
   {
     id: "ashish-yadav",
@@ -1950,6 +2462,11 @@ export const alumni: Alumnus[] = [
     image: "/images/alumni/2020/ashish-yadav.webp",
     role: "DSC committee",
     session: "2019–20",
+    previous: [{ companyId: "zfunds", title: "Product Manager" }, { companyId: "assetplus", title: "Product Manager" }, { companyId: "manbal-ai", title: "Co-Founder & Product Head" }, { companyId: "unitedhealth-group", title: "Software Engineer" }, { companyId: "ntpc-limited", title: "Summer Trainee" }],
+    employmentSource: "https://www.linkedin.com/in/ashishyaadav",
+    links: {
+      linkedin: "https://www.linkedin.com/in/ashishyaadav",
+    },
   },
   {
     id: "ripul",
@@ -1962,6 +2479,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/ripul-agrawal",
     },
+    nowAt: "Omnicell",
+    current: { companyId: "omnicell", title: "SDE 3" },
+    previous: [{ companyId: "comviva" }, { companyId: "analytics-steps", title: "Data Science Blogger" }, { companyId: "freelancer-com", title: "Freelancer" }, { companyId: "instavans", title: "Full Stack Developer Intern" }, { companyId: "tata-power-ddl", title: "Intern" }],
+    employmentSource: "https://www.linkedin.com/in/ripul-agrawal",
   },
 
   {
@@ -1975,6 +2496,7 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/ayush-n-b0ab44256",
     },
+    employmentSource: "https://www.linkedin.com/in/ayush-n-b0ab44256",
   },
   {
     id: "aarushi",
@@ -1986,6 +2508,9 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/aarushi-agarwal-0a7b10227",
     },
+    nowAt: "Google",
+    current: { companyId: "google", title: "Software Engineer" },
+    employmentSource: "https://www.linkedin.com/in/aarushi-agarwal-0a7b10227",
   },
   {
     id: "yuvraj",
@@ -1997,6 +2522,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/yuvraj-singh-5198441aa",
     },
+    nowAt: "GlobalLogic",
+    current: { companyId: "globallogic", title: "Associate Software Engineer" },
+    previous: [{ companyId: "kartavya-technology", title: "Mobile Developer" }, { companyId: "hiirize", title: "Mobile Developer" }],
+    employmentSource: "https://www.linkedin.com/in/yuvraj-singh-5198441aa",
   },
   {
     id: "pradyumn",
@@ -2009,6 +2538,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/pradyumngupta",
     },
+    nowAt: "Optum",
+    current: { companyId: "optum", title: "Data Engineering Lead" },
+    previous: [{ companyId: "officers-training-academy", title: "Officer Cadet" }],
+    employmentSource: "https://www.linkedin.com/in/pradyumngupta",
   },
   {
     id: "aditya-manchanda",
@@ -2020,6 +2553,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/aditya1500",
     },
+    nowAt: "Nimble",
+    current: { companyId: "nimble", title: "Software Engineer II" },
+    previous: [{ companyId: "navia-energy-inc", title: "Software Engineer" }, { companyId: "university-of-southern-california" }, { companyId: "osi-systems", title: "Desktop Support Intern" }, { companyId: "animus-technologies", title: "Software Engineering Intern" }, { companyId: "amazon", title: "Software Development Engineer Intern" }, { companyId: "standard-chartered-bank", title: "Development Analyst" }],
+    employmentSource: "https://www.linkedin.com/in/aditya1500",
   },
   {
     id: "lakshay",
@@ -2032,6 +2569,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/lakshaysinghal08/",
     },
+    nowAt: "Swiggy",
+    current: { companyId: "swiggy", title: "SDE-2" },
+    previous: [{ companyId: "optum" }, { companyId: "sign3", title: "Community Manager" }, { companyId: "isro" }, { companyId: "hack-the-mountain-s", title: "Web Engineer" }, { companyId: "foodistaan", title: "Software Developer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/lakshaysinghal08/",
   },
   {
     id: "harsh",
@@ -2044,6 +2585,8 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/harshbadhai",
     },
+    previous: [{ companyId: "harshbadhai-com" }, { companyId: "find-signal-studio", title: "Founding Member | Product & Design" }, { companyId: "buidl-labs", title: "UX Engineer" }, { companyId: "zeda-io", title: "Product Design Intern" }, { companyId: "coolage-app", title: "Product Designer" }, { companyId: "taxi-bazaar", title: "UI/UX Designer" }],
+    employmentSource: "https://www.linkedin.com/in/harshbadhai",
   },
   {
     id: "jiya",
@@ -2055,6 +2598,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/jiya-mittal-5b412a216",
     },
+    nowAt: "Bluno",
+    current: { companyId: "bluno", title: "Product" },
+    previous: [{ companyId: "nasdaq", title: "Software Developer Intern" }],
+    employmentSource: "https://www.linkedin.com/in/jiya-mittal-5b412a216",
   },
   {
     id: "sanyam",
@@ -2066,6 +2613,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/sanyam-ratreja",
     },
+    nowAt: "Info Edge",
+    current: { companyId: "info-edge", title: "Software Engineer" },
+    previous: [{ companyId: "vysion-technology", title: "Software Developer Internship" }],
+    employmentSource: "https://www.linkedin.com/in/sanyam-ratreja",
   },
   {
     id: "siddhi",
@@ -2077,6 +2628,10 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: "https://www.linkedin.com/in/siddhi-jain-",
     },
+    nowAt: "Amazon",
+    current: { companyId: "amazon", title: "Software Development Engineer 2" },
+    previous: [{ companyId: "airbus", title: "Sde Intern" }, { companyId: "leadingindia-ai", title: "Deep learning intern" }, { companyId: "isro" }],
+    employmentSource: "https://www.linkedin.com/in/siddhi-jain-",
   },
 ];
 
