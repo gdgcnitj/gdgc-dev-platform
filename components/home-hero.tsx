@@ -10,18 +10,14 @@ export default function HomeHero() {
     <section className="club-hero-field" aria-labelledby="hero-title">
       <div className="club-hero club-container">
         <div className="club-hero-copy">
-          <p className="club-eyebrow">
-            <span className="club-brand-dot" />
-            Google Developer Groups on Campus · NIT Jalandhar
-          </p>
           <h1 id="hero-title">
             Learn. Build.
             <br />
             <span>Belong.</span>
           </h1>
           <p className="club-hero-description">
-            The student developer community at NIT Jalandhar. Learn from peers, build
-            real projects, and find the people you&apos;ll build with next.
+            The Google Developer Groups on Campus community at NIT Jalandhar. Learn from
+            peers, build real projects, and find the people you&apos;ll build with next.
           </p>
           <div className="club-actions">
             <Button asChild className="club-button">

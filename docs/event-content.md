@@ -14,7 +14,7 @@ an admin editor or a new database schema.
 | `slug`                      | URL segment at `/events/<slug>`; existing URLs are preserved                                      |
 | `title`, `summary`          | Confirmed event name and a description of up to 160 characters, also shown in search results     |
 | `kind`                      | `induction`, `hackathon`, `workshop`, `bootcamp`, `meetup`, `orientation`, `festival`, or `other` |
-| `categoryLabel`             | Optional display label, such as “Workshops & contests”                                            |
+| `categoryLabel`             | Optional event type shown with the date and venue, such as “Workshops & contests”                 |
 | `status`                    | `scheduled`, `live`, `completed`, `postponed`, or `cancelled`                                     |
 | `visibility`                | `draft` (default), `unlisted`, or `published`; drafts have no public page                         |
 | `color`                     | `blue`, `green`, `yellow`, or `red`                                                               |

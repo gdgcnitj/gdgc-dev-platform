@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, Tag } from "lucide-react";
 import { MediaFrame } from "@/components/home/media-frame";
 import { eventCover, eventDate, eventPath } from "@/lib/events/helpers";
 import { eventKindLabels } from "@/lib/events/labels";
@@ -40,29 +40,27 @@ export function EventCard({
         />
       </div>
       <div className="club-event-copy">
-        <p className="club-event-category">
-          <span className="club-tone-dot" />
-          {event.categoryLabel ?? eventKindLabels[event.kind]}
-        </p>
         <Heading>
           <Link href={eventPath(event)}>{event.title}</Link>
         </Heading>
-        {(date || event.location?.name) && (
-          <div className="club-event-meta">
-            {date && (
-              <span>
-                <CalendarDays size={16} aria-hidden="true" />
-                {date}
-              </span>
-            )}
-            {event.location?.name && (
-              <span>
-                <MapPin size={16} aria-hidden="true" />
-                {event.location.name}
-              </span>
-            )}
-          </div>
-        )}
+        <div className="club-event-meta">
+          {date && (
+            <span>
+              <CalendarDays size={16} aria-hidden="true" />
+              {date}
+            </span>
+          )}
+          {event.location?.name && (
+            <span>
+              <MapPin size={16} aria-hidden="true" />
+              {event.location.name}
+            </span>
+          )}
+          <span className="club-event-type">
+            <Tag size={16} aria-hidden="true" />
+            {event.categoryLabel ?? eventKindLabels[event.kind]}
+          </span>
+        </div>
         <p className="club-event-description">{event.summary}</p>
         {/* The title link covers the whole card. This is only a visual cue. */}
         <div className="club-event-actions" aria-hidden="true">

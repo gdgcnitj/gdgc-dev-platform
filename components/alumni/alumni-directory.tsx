@@ -74,10 +74,6 @@ export function AlumniDirectory() {
       <section className="club-hero-field" aria-labelledby="alumni-title">
         <div className="club-container club-alumni-hero">
           <div className="club-alumni-copy">
-            <p className="club-eyebrow">
-              <span className="club-brand-dot" />
-              GDGC NITJ alumni
-            </p>
             <h1 id="alumni-title">
               The people who <span>built this.</span>
             </h1>

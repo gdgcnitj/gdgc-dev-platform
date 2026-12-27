@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 
 const links = [
   { href: "/events", label: "Events" },
+  { href: "/hackmol", label: "HackMOL" },
   { href: "/#departments", label: "Domains" },
   { href: "/#faculty", label: "Faculty" },
   { href: "/#gallery", label: "Gallery" },
@@ -79,7 +80,11 @@ export default function Navbar() {
     if (href.startsWith("/#")) {
       return pathname === "/" && activeSection === href.slice(2) ? "location" as const : undefined;
     }
-    return pathname === href || (href === "/events" && pathname.startsWith("/events/")) ? "page" as const : undefined;
+    return pathname === href ||
+      (href === "/events" && pathname.startsWith("/events/")) ||
+      (href === "/hackmol" && pathname.startsWith("/hackmol/"))
+      ? ("page" as const)
+      : undefined;
   };
 
   return (
