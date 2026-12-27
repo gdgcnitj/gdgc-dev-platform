@@ -118,13 +118,12 @@ Add a person only when a public chapter post, club page, or the person's own
 profile confirms the role and graduating batch. Use a LinkedIn profile photo
 when the chapter has not supplied a portrait. Class of 2020 portraits use the
 LinkedIn profile photos. An earlier HackMOL portrait, a photo from the 2019
-DSC team page, or a full chapter team slide may be reused.
-Set `imageFit` to `contain` when the image is a full slide. Alumni card photos
-use a 4:3 frame and fill that frame without stretching.
+DSC team page, or a chapter team slide may be reused.
+Alumni card photos use a 4:3 frame. Crop a team slide to 4:3 around the person's
+face, and leave out the name and role printed on the slide.
 
 | Field        | Content                                                      |
 | ------------ | ------------------------------------------------------------ |
-| `imageFit`   | Set to `contain` for a full team slide; the card still fills 4:3 |
 | `department` | Department `id` from `departments`; sets the icon and color  |
 | `role`       | Role shown on the card; defaults to the department title     |
 | `session`    | Session the role was held, such as `2024–25`                 |
@@ -141,14 +140,17 @@ Edit employer records in `lib/content/companies.ts`. Store logos in
 `public/images/companies/` and set `logo` on the company. Use the LinkedIn
 company logo when that page has one. If LinkedIn has no company logo, use a
 mark from the official site, app listing, or another public page for that
-employer. Each alumni card shows the current and previous company logos.
-Hover or focus a logo to see the company name and role.
+employer. Save each logo as WebP, at most 96px on its longest side; the page
+serves these files as they are. Each alumni card shows the current and previous
+company logos. Select the logos to list the company names and roles.
 A card without a role or department shows "Role coming soon".
 Entries with `pending: true` are placeholder cards; search skips them.
 Replace a placeholder with the person's details and remove `pending`.
 The search box matches names, roles, departments, companies, and batch years.
-The company filter lists employers and shows people who work there now or worked
-there before.
+The company filter lists the ten employers with the most alumni, six on phones,
+and shows people who work there now or worked there before. Search covers every
+other company.
+The year links at the top jump to each class, and follow the current search.
 When current leads graduate, add them to `alumni` with their batch and department.
 
 ## HackMOL

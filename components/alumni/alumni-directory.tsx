@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Search, Users } from "lucide-react";
+import { ChevronDown, Search, Users } from "lucide-react";
 import { MediaFrame } from "@/components/home/media-frame";
 import { ProfileLinks } from "@/components/home/profile-links";
 import { SectionHeading } from "@/components/home/section-heading";
@@ -11,6 +11,7 @@ import { companies, companyById, type Company } from "@/lib/content/companies";
 import { departments } from "@/lib/content/home";
 
 const fields = ["blue", "green", "yellow"] as const;
+const topCompanyCount = 10;
 const groups = alumniByBatch();
 
 function departmentOf(person: Alumnus) {
@@ -30,53 +31,71 @@ function matches(person: Alumnus, query: string) {
     .some((value) => value?.toLowerCase().includes(query));
 }
 
-function CompanyMark({
-  company,
-  size = 28,
-  fill = false,
-}: {
-  company: Company;
-  size?: number;
-  fill?: boolean;
-}) {
-  if (company.logo) {
-    return fill ? (
-      <Image src={company.logo} alt="" fill sizes={`${size}px`} />
-    ) : (
-      <Image src={company.logo} alt="" width={size} height={size} />
-    );
-  }
-  return <span aria-hidden="true">{company.name.slice(0, 1)}</span>;
+/** Logos are stored at 96px, so they skip the image optimizer. */
+function CompanyMark({ company }: { company: Company }) {
+  return company.logo ? (
+    <Image src={company.logo} alt="" width={28} height={28} unoptimized />
+  ) : (
+    <span aria-hidden="true">{company.name.slice(0, 1)}</span>
+  );
 }
 
-function employmentTip(kind: "current" | "previous", company: Company, title?: string) {
-  const place = kind === "current" ? `Now at ${company.name}` : `Previously at ${company.name}`;
-  return title ? `${place} · ${title}` : place;
+type Job = { company: Company; title?: string; current: boolean };
+
+function jobsOf(person: Alumnus): Job[] {
+  const entries = [
+    ...(person.current ? [{ ...person.current, current: true }] : []),
+    ...(person.previous ?? []).map((item) => ({ ...item, current: false })),
+  ];
+  return entries.flatMap(({ companyId, title, current }) => {
+    const company = companyById(companyId);
+    return company ? [{ company, title, current }] : [];
+  });
 }
 
-function CompanyBadge({
-  company,
-  title,
-  kind,
-}: {
-  company: Company;
-  title?: string;
-  kind: "current" | "previous";
-}) {
-  const tip = employmentTip(kind, company, title);
-  return (
+/** One button per card. It opens the list, so names never depend on hover. */
+function AlumniWork({ person, jobs }: { person: Alumnus; jobs: Job[] }) {
+  const [open, setOpen] = useState(false);
+  const listId = `${person.id}-work`;
+  const logos = jobs.map(({ company, title, current }) => (
     <span
+      key={company.id}
       className="club-alumni-work-icon"
-      data-kind={kind}
-      data-tip={tip}
-      title={tip}
-      tabIndex={0}
-      aria-label={tip}
+      data-current={current || undefined}
+      data-tip={`${current ? "Now" : "Previously"} at ${company.name}${title ? ` · ${title}` : ""}`}
     >
-      <span className="club-alumni-work-logo">
-        <CompanyMark company={company} size={40} fill />
-      </span>
+      <CompanyMark company={company} />
     </span>
+  ));
+
+  return (
+    <>
+      <button
+        type="button"
+        className="club-alumni-work"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-label={`Where ${person.name} has worked`}
+        onClick={() => setOpen(!open)}
+      >
+        {logos.slice(0, -1)}
+        {/* The arrow stays beside the last logo when the row wraps. */}
+        <span className="club-alumni-work-end">
+          {logos.at(-1)}
+          <ChevronDown size={18} aria-hidden="true" />
+        </span>
+      </button>
+      {open && (
+        <ul id={listId} className="club-alumni-jobs">
+          {jobs.map(({ company, title, current }) => (
+            <li key={company.id}>
+              <strong>{company.name}</strong>
+              <span>{[title, current ? "Now" : "Previously"].filter(Boolean).join(" · ")}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }
 
@@ -84,11 +103,7 @@ function AlumniCard({ person, companyId }: { person: Alumnus; companyId?: string
   const department = departmentOf(person);
   const Icon = department?.icon ?? Users;
   const role = person.role ?? department?.title;
-  const current = person.current ? companyById(person.current.companyId) : undefined;
-  const previous = (person.previous ?? []).flatMap((item) => {
-    const company = companyById(item.companyId);
-    return company ? [{ company, title: item.title }] : [];
-  });
+  const jobs = jobsOf(person);
   const selected = companyId ? companyById(companyId) : undefined;
   const atSelected = selected
     ? person.current?.companyId === selected.id
@@ -110,7 +125,7 @@ function AlumniCard({ person, companyId }: { person: Alumnus; companyId?: string
         label="Portrait coming soon"
         initials={person.initials}
         showLabel={false}
-        className={`club-lead-photo club-alumni-photo${person.imageFit === "contain" ? " club-alumni-slide" : ""}`}
+        className="club-lead-photo club-alumni-photo"
         sizes="(max-width: 1024px) 50vw, 33vw"
       />
       <div className="club-lead-copy">
@@ -122,19 +137,7 @@ function AlumniCard({ person, companyId }: { person: Alumnus; companyId?: string
             {person.session && <span className="club-alumni-session">, {person.session}</span>}
           </span>
         </p>
-        {(current || previous.length > 0) && (
-          <div className="club-alumni-work" aria-label={`${person.name} companies`}>
-            {current && <CompanyBadge company={current} title={person.current?.title} kind="current" />}
-            {previous.map((item) => (
-              <CompanyBadge
-                key={`${person.id}-${item.company.id}`}
-                company={item.company}
-                title={item.title}
-                kind="previous"
-              />
-            ))}
-          </div>
-        )}
+        {jobs.length > 0 && <AlumniWork person={person} jobs={jobs} />}
         {atSelected && <p className="club-alumni-company-status">{atSelected}</p>}
         <ProfileLinks name={person.name} links={person.links} />
       </div>
@@ -151,7 +154,8 @@ const companyChoices = companies
     ),
   }))
   .filter((item) => item.count)
-  .sort((a, b) => b.count - a.count || a.company.name.localeCompare(b.company.name));
+  .sort((a, b) => b.count - a.count || a.company.name.localeCompare(b.company.name))
+  .slice(0, topCompanyCount);
 
 export function AlumniDirectory() {
   const [query, setQuery] = useState("");
@@ -192,6 +196,13 @@ export function AlumniDirectory() {
                   aria-label="Search alumni"
                 />
               </label>
+              {results.length > 1 && (
+                <nav className="club-alumni-batches" aria-label="Jump to a class">
+                  {results.map(({ batch }) => (
+                    <a key={batch} href={`#class-of-${batch}`} aria-label={`Class of ${batch}`}>{batch}</a>
+                  ))}
+                </nav>
+              )}
               <div className="club-alumni-companies">
                 <div className="club-alumni-company-list" role="group" aria-label="Filter by company">
                   <button
@@ -214,6 +225,7 @@ export function AlumniDirectory() {
                     </button>
                   ))}
                 </div>
+                <p className="club-alumni-company-hint">Search finds all {companies.length} companies.</p>
               </div>
             </div>
           </div>
