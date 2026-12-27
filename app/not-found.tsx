@@ -20,10 +20,6 @@ export default function NotFound() {
             className="club-not-found-art"
             priority
           />
-          <p className="club-eyebrow">
-            <span className="club-brand-dot" />
-            Error 404
-          </p>
           <h1 id="not-found-title">This page took a wrong turn.</h1>
           <p className="club-hero-description">
             The link may be old, or the page may have moved. Head back home to find events,

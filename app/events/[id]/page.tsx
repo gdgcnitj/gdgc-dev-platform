@@ -8,6 +8,7 @@ import {
   CalendarDays,
   Clock,
   MapPin,
+  Tag,
 } from "lucide-react";
 import { EventCarousel } from "@/components/events/event-carousel";
 import { EventSectionNav } from "@/components/events/event-section-nav";
@@ -92,6 +93,11 @@ export default async function EventPage({ params }: Props) {
         event.location?.name ??
         (event.location?.mode === "online" ? "Online" : undefined),
     },
+    {
+      icon: Tag,
+      label: "Type",
+      value: event.categoryLabel ?? eventKindLabels[event.kind],
+    },
   ].filter((fact) => fact.value || event.status === "scheduled");
   const hasDetails = Boolean(
     facts.length || registrationOpen || primarySection || event.website,
@@ -117,21 +123,12 @@ export default async function EventPage({ params }: Props) {
               className={`event-header-grid${hasDetails ? "" : " event-header-single"}`}
             >
               <div>
-                <div className="event-heading-labels">
-                  <p className="club-eyebrow">
-                    <span className="club-tone-dot" />
-                    {event.categoryLabel ?? eventKindLabels[event.kind]}
-                  </p>
-                  {event.status !== "completed" &&
-                    event.status !== "scheduled" && (
-                      <span
-                        className="event-state-note"
-                        data-status={event.status}
-                      >
-                        {eventStatusLabels[event.status]}
-                      </span>
-                    )}
-                </div>
+                {event.status !== "completed" &&
+                  event.status !== "scheduled" && (
+                    <p className="event-state-note" data-status={event.status}>
+                      {eventStatusLabels[event.status]}
+                    </p>
+                  )}
                 <h1 id="event-title">{event.title}</h1>
                 <p className="club-hero-description">{event.summary}</p>
                 {!completed &&

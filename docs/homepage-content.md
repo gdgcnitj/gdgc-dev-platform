@@ -122,6 +122,40 @@ Replace a placeholder with the person's details and remove `pending`.
 The search box matches names, roles, departments, companies, and batch years.
 When current leads graduate, add them to `alumni` with their batch and department.
 
+## HackMOL
+
+Edit `hackmolEditions` in `lib/content/hackmol.ts`.
+The HackMOL page lists editions with the newest first.
+Listing cards use the Devfolio cover, shown at the 16:9 Devfolio cover size.
+An edition without a cover shows its number instead.
+Each card links to its edition page. The website and Devfolio links are on that page.
+Earlier editions use two columns. On phones they stack in one column.
+Each edition has a detail page at `/hackmol/<slug>`, such as `/hackmol/7`.
+The page leaves out the photos or the team when an edition has none.
+The team grid shows three people in a row, with X, LinkedIn, and portfolio icons when those links are known.
+
+| Field | Content |
+| --- | --- |
+| `slug` | URL segment at `/hackmol/<slug>` |
+| `date` | Readable date, such as `28–29 March 2026`. Omit it when only the year is known |
+| `theme` | Edition theme or tagline from the official site |
+| `place` | Venue or `Online` |
+| `cover` | Devfolio cover for that edition |
+| `group` | Group photo from the edition, when one is in the public archive |
+| `website` | Official edition website, when the address still opens |
+| `devfolio` | Devfolio page for that edition |
+| `eventHref` | Local event recap, such as `/events/hackmol` |
+| `team` | Organizers with a name, a role when known, a portrait when one exists, and X, LinkedIn, or portfolio links when those profiles are public |
+
+Store new photos in `public/images/hackmol/<edition>/`.
+Use the Devfolio cover on the listing page and a real group photo on the edition page when they exist.
+Use an official team portrait when the edition site published one.
+Add an X, LinkedIn, or portfolio link only after it is found on the edition site or the person's own public profile.
+Do not invent missing dates, themes, photos, links, or team names.
+`hackmolHeroPhoto` is the photo beside the main heading.
+When you add an edition, update "Seven editions." in `components/hackmol/hackmol-archive.tsx` and `app/hackmol/opengraph-image.tsx`.
+HackMOL 7.0 also has an event page at `/events/hackmol`.
+
 ## Gallery
 
 Add items to `galleryMoments`.

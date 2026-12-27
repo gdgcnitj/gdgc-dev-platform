@@ -12,15 +12,8 @@
   gap: 64px;
   align-items: center;
 }
-.event-heading-labels {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
 .event-header h1 {
-  margin-block: 18px;
+  margin-bottom: 18px;
   font-size: clamp(48px, 7vw, 84px);
   font-weight: 500;
   line-height: 1.06;
@@ -37,7 +30,8 @@
   background: var(--club-paper);
   border-radius: 24px;
 }
-.event-essential-details:empty {
+.event-essential-details:empty,
+.event-essential-details .club-actions:empty {
   display: none;
 }
 .event-essential-details .club-actions {
@@ -556,7 +550,7 @@
     padding: 24px;
   }
   .event-facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 20px;
   }
   .event-facts > div {
@@ -653,7 +647,7 @@
   line-height: 1.6;
 }
 .challenge-header h1 {
-  margin-block: 12px 16px;
+  margin-bottom: 16px;
   font-size: clamp(36px, 5vw, 54px);
   font-weight: 500;
   letter-spacing: -0.04em;
@@ -885,6 +879,7 @@
   font-size: 13px;
 }
 .event-state-note {
+  margin-bottom: 12px;
   color: var(--club-action);
   font-size: 13px;
   font-weight: 500;
