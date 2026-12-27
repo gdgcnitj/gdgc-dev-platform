@@ -27,7 +27,7 @@ export const alumni: Alumnus[] = [
     name: "Karandeep Singh",
     initials: "KS",
     batch: 2026,
-    image: "/images/alumni/2026/karandeep.png",
+    image: "/images/alumni/2026/karandeep.webp",
     role: "Chapter lead",
     session: "2024–25",
     links: {
@@ -40,7 +40,7 @@ export const alumni: Alumnus[] = [
     name: "Arnav Anand",
     initials: "AA",
     batch: 2026,
-    image: "/images/alumni/2026/arnav.png",
+    image: "/images/alumni/2026/arnav.webp",
     department: "ui",
     role: "UI/UX lead",
     note: "The pookiest UI/UX lead ever.",
@@ -54,7 +54,7 @@ export const alumni: Alumnus[] = [
     name: "Arushi Gupta",
     initials: "AG",
     batch: 2026,
-    image: "/images/alumni/2026/arushi.png",
+    image: "/images/alumni/2026/arushi.webp",
     department: "wit",
     note: "The beginning of the WiT community.",
     links: {
@@ -67,7 +67,7 @@ export const alumni: Alumnus[] = [
     name: "Deepak Kumar",
     initials: "DK",
     batch: 2026,
-    image: "/images/alumni/2026/deepak.png",
+    image: "/images/alumni/2026/deepak.webp",
     department: "devsecops",
     note: "DevSecOps or Optum, he's the guy.",
     links: {
@@ -80,7 +80,7 @@ export const alumni: Alumnus[] = [
     name: "Gaurav Upadhyay",
     initials: "GU",
     batch: 2026,
-    image: "/images/alumni/2026/gaurav.jpeg",
+    image: "/images/alumni/2026/gaurav.webp",
     department: "web",
     note: "Always building and shipping for the web.",
     links: {
@@ -94,7 +94,7 @@ export const alumni: Alumnus[] = [
     name: "Himanshu Dania",
     initials: "HD",
     batch: 2026,
-    image: "/images/alumni/2026/himanshu.png",
+    image: "/images/alumni/2026/himanshu.webp",
     department: "ai",
     note: "Take his MS interview tips.",
     links: {
@@ -107,7 +107,7 @@ export const alumni: Alumnus[] = [
     name: "Joyjeet Banerjee",
     initials: "JB",
     batch: 2026,
-    image: "/images/alumni/2026/joyjeet.png",
+    image: "/images/alumni/2026/joyjeet.webp",
     department: "mobile",
     note: "Talk to him about futures first.",
     links: {
@@ -120,7 +120,7 @@ export const alumni: Alumnus[] = [
     name: "Saurabh Sahu",
     initials: "SS",
     batch: 2026,
-    image: "/images/alumni/2026/saurabh.jpeg",
+    image: "/images/alumni/2026/saurabh.webp",
     department: "cp",
     role: "CP lead",
     note: "The go-to person for CP and algorithms.",
@@ -183,7 +183,7 @@ export const alumni: Alumnus[] = [
     name: "Jayant Joshi",
     initials: "JJ",
     batch: 2027,
-    image: "/images/alumni/2027/jayant.PNG",
+    image: "/images/alumni/2027/jayant.webp",
     department: "ui",
     role: "UI/UX lead",
     links: {

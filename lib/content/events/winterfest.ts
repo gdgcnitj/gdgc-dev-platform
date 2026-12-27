@@ -21,7 +21,7 @@ export const winterfest = defineEvent({
   media: [
     {
       id: "cover",
-      src: "/images/events/winterfest.jpg",
+      src: "/images/events/winterfest.webp",
       alt: "Students cheer and pose for a group photo in a lecture hall",
       kind: "photo",
     },
