@@ -33,8 +33,7 @@ export const winterfest2027 = defineEvent({
   registration: {
     mode: "internal",
     form: "domain-event",
-    // Open this once the server accepts the form. See docs/event-content.md.
-    state: "upcoming",
+    state: "open",
     closesAt: "2027-02-01T00:00:00+05:30",
     eligibility: "Open to NIT Jalandhar students across all branches and years.",
   },

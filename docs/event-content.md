@@ -211,15 +211,18 @@ schedule on the event page together. Use midnight at the end of the last day, su
 A student is matched by email or roll number, so a second form adds domains and never
 repeats one. The checks cover the format of both, not who owns them.
 
-### Open registration
+### Before releasing an open form
 
-Deploying does not change the database. Keep `state: "upcoming"` until every step is done:
+A release goes live at once and does not change the database. With `state: "open"`, finish
+these steps first, or use `state: "upcoming"` until they are done:
 
-1. Release the pages.
-2. On the server, load the environment and run `npm run db:migrate` from the release
-   checkout. It uses the same verified connection as the website, and running it again is safe.
+1. On the server, set the database address and certificate from the
+   [environment guide](environment.md).
+2. Load that environment and run `npm run db:migrate` from a checkout of the code being
+   released. It uses the same verified connection as the website, and running it again is safe.
 3. Check that the web server accepts form submissions on the register page.
-4. Change `state` to `"open"`, release, and send one test registration.
+
+After the release, send one test registration.
 
 ### Export registrations
 
