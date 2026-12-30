@@ -220,7 +220,7 @@ these steps first, or use `state: "upcoming"` until they are done:
    [environment guide](environment.md).
 2. Load that environment and run `npm run db:migrate` from a checkout of the code being
    released. It uses the same verified connection as the website, and running it again is safe.
-3. Check that the web server accepts form submissions on the register page.
+3. Allow submissions on the register page in the [web server rules](deployment.md#web-server-rules).
 
 After the release, send one test registration.
 
