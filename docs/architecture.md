@@ -95,7 +95,7 @@ tables remain in the schema from an earlier version, so no migration drops them.
 | `compose.dev.yaml`             | Local PostgreSQL service                             |
 | `mprocs.yaml`                  | Development process list                             |
 | `Makefile`                     | Optional command shortcuts                           |
-| `drizzle.config.ts`            | Migration and Studio settings                        |
+| `drizzle.config.ts`            | Migration generator and Studio settings              |
 | `.github/workflows/ci.yml`     | PR and branch checks                                 |
 | `.github/workflows/deploy.yml` | Production deploy after a merge to `main`            |
 | `deploy/`                      | Instance bootstrap and the restricted deploy command |

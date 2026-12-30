@@ -9,9 +9,15 @@ async function main() {
     // Use the same verified TLS/CA configuration as the application runtime.
     await migrate(db, { migrationsFolder: "./drizzle" });
     console.log("Database migrations applied.");
-  } catch {
+  } catch (error) {
+    // The code names the cause, such as ECONNREFUSED, without printing the query or address.
+    const cause = error instanceof Error ? (error.cause ?? error) : undefined;
+    const code =
+      cause && typeof cause === "object" && "code" in cause
+        ? ` (${cause.code})`
+        : "";
     console.error(
-      "Database migration failed. Check configuration, migration history, and database access before deploying.",
+      `Database migration failed${code}. Check configuration, migration history, and database access before deploying.`,
     );
     process.exitCode = 1;
   } finally {
