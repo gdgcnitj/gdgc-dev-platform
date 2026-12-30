@@ -38,6 +38,24 @@ export const inductionSubmission = pgTable("induction_submission", {
   index("induction_submission_cycle_department_lookup").on(table.cycleId, table.departmentId, table.createdAt),
 ]);
 
+export const domainEventRegistration = pgTable("domain_event_registration", {
+  id: text().primaryKey().notNull(),
+  eventId: text("event_id").notNull(),
+  domainId: text("domain_id").notNull(),
+  name: text().notNull(),
+  email: text().notNull(),
+  rollNumber: text("roll_number").notNull(),
+  branch: text().notNull(),
+  year: text().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "string" }).defaultNow().notNull(),
+}, (table) => [
+  unique("domain_event_registration_event_domain_email_unique").on(table.eventId, table.domainId, table.email),
+  unique("domain_event_registration_event_domain_roll_unique").on(table.eventId, table.domainId, table.rollNumber),
+  index("domain_event_registration_event_email_lookup").on(table.eventId, table.email),
+  index("domain_event_registration_event_roll_lookup").on(table.eventId, table.rollNumber),
+  index("domain_event_registration_event_domain_lookup").on(table.eventId, table.domainId, table.createdAt),
+]);
+
 export const eventRegistration = pgTable("event_registration", {
 	id: text().primaryKey().notNull(),
 	eventId: text("event_id").notNull(),

@@ -65,6 +65,8 @@ export default async function EventPage({ params }: Props) {
   const applicationSection = sections.find(
     (section) => section.type === "applications",
   );
+  const domainEventForm =
+    registration.mode === "internal" && registration.form === "domain-event";
   const related = getRelatedEvents(event);
   const primarySection =
     sections.find(
@@ -132,7 +134,7 @@ export default async function EventPage({ params }: Props) {
                 <h1 id="event-title">{event.title}</h1>
                 <p className="club-hero-description">{event.summary}</p>
                 {!completed &&
-                  applicationSection &&
+                  (applicationSection || domainEventForm) &&
                   registration.mode === "internal" &&
                   registration.closesAt && (
                     <InductionDeadline closesAt={registration.closesAt} />
@@ -171,6 +173,13 @@ export default async function EventPage({ params }: Props) {
                           Explore domains
                           <ArrowRight size={17} aria-hidden="true" />
                         </a>
+                      </Button>
+                    ) : registrationOpen && domainEventForm ? (
+                      <Button asChild className="club-button">
+                        <Link href={`${eventPath(event)}/register`}>
+                          Register
+                          <ArrowRight size={17} aria-hidden="true" />
+                        </Link>
                       </Button>
                     ) : registrationOpen ? (
                       <Button asChild className="club-button">

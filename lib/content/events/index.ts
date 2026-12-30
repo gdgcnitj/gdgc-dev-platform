@@ -1,20 +1,25 @@
 import { inductions } from "./inductions-2026";
+import { getEventDomainProgram } from "@/lib/content/domain-events";
 import { getEventInduction } from "@/lib/content/inductions";
 import { bootcamp } from "./bootcamp";
 import { hackmol } from "./hackmol";
 import { minimol } from "./minimol";
 import { orientation } from "./orientation-2026";
 import { winterfest } from "./winterfest";
+import { winterfest2026 } from "./winterfest-2026";
+import { winterfest2027 } from "./winterfest-2027";
 import { winterWithMurphy } from "./winter-with-murphy";
 import type { ClubEvent } from "@/lib/events/schema";
 import { compareEventListing } from "@/lib/events/helpers";
 
 const events: ClubEvent[] = [
+  winterfest2027,
   winterWithMurphy,
   inductions,
   minimol,
   orientation,
   hackmol,
+  winterfest2026,
   winterfest,
   bootcamp,
 ];
@@ -36,6 +41,12 @@ for (const event of events) {
     !getEventInduction(event)
   )
     throw new Error(`Unknown or mismatched induction cycle for ${event.id}`);
+  if (
+    event.registration.mode === "internal" &&
+    event.registration.form === "domain-event" &&
+    !getEventDomainProgram(event)
+  )
+    throw new Error(`Unknown or mismatched domain program for ${event.id}`);
   const seen = new Set([event.id]);
   let parentId = event.parentEventId;
   while (parentId) {

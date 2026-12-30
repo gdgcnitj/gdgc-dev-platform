@@ -460,6 +460,21 @@
 .induction-flow .induction-application-heading {
   margin-inline: 0;
 }
+.domain-registration {
+  padding-block: 24px 64px;
+}
+.domain-registration .induction-application-heading {
+  margin-block: 14px 24px;
+}
+.domain-registration .induction-application-heading .club-eyebrow {
+  margin-block: 0 8px;
+}
+.domain-registration .induction-application-heading h1 {
+  margin-bottom: 0;
+}
+.domain-registration .induction-pick label {
+  padding: 18px;
+}
 .induction-form-surface {
   border: 1px solid var(--club-line);
   border-radius: 26px;

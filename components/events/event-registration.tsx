@@ -16,7 +16,8 @@ export function EventRegistration({ event }: { event: ClubEvent }) {
     registration.mode === "none" ||
     status === "none" ||
     (registration.mode === "internal" &&
-      registration.form === "department-interest")
+      (registration.form === "department-interest" ||
+        registration.form === "domain-event"))
   )
     return null;
   return (

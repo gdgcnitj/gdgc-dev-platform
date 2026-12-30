@@ -50,6 +50,13 @@
       "when": 1794397277198,
       "tag": "0006_induction_gender",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798655453974,
+      "tag": "0007_domain_event_registration",
+      "breakpoints": true
     }
   ]
 }

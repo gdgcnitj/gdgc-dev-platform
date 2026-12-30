@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { getEventDomainProgram } from "@/lib/content/domain-events";
 import { getEventInduction } from "@/lib/content/inductions";
+import { DomainSessions } from "@/components/events/domain-sessions";
 import { DepartmentChoices } from "@/components/inductions/department-choices";
 import {
   canRegister,
@@ -42,6 +44,18 @@ function SectionContent({
               ? event.registration.closesAt
               : undefined
           }
+        />
+      ) : null;
+    }
+    case "domain-sessions": {
+      const program = getEventDomainProgram(event);
+      return program ? (
+        <DomainSessions
+          program={program}
+          eventSlug={event.slug}
+          eventTitle={event.title}
+          open={canRegister(event)}
+          status={registrationStatus(event)}
         />
       ) : null;
     }
