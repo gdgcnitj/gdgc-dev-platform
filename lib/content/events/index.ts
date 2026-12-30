@@ -84,6 +84,18 @@ export function getFeaturedEvents(now = Date.now()) {
   );
 }
 
+/** The editions a series page such as WinterFest introduces, newest first. */
+export function getSeriesEditions(event: ClubEvent) {
+  return event.seriesId === event.id
+    ? allEvents.filter((other) => other.parentEventId === event.id)
+    : [];
+}
+
+// Listings show each edition, so the series page would only repeat them.
+export const listedEvents = allEvents.filter(
+  (event) => !getSeriesEditions(event).length,
+);
+
 export function getRelatedEvents(event: ClubEvent) {
   return allEvents.filter(
     (other) =>

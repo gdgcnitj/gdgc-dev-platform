@@ -14,7 +14,7 @@ export const winterfest2026 = defineEvent({
   color: "green",
   categoryLabel: "Workshops & contests",
   date: {
-    label: "January-February 2026",
+    label: "January–February 2026",
   },
   location: {
     mode: "in-person",

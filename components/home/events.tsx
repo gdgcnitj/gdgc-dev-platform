@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { EventCard } from "@/components/events/event-card";
 import { SectionHeading } from "@/components/home/section-heading";
-import { allEvents, getFeaturedEvents } from "@/lib/content/events";
+import { listedEvents, getFeaturedEvents } from "@/lib/content/events";
 import { socialLinks } from "@/lib/content/home";
 import { eventStart, eventSummary } from "@/lib/events/helpers";
 import type { ClubEvent } from "@/lib/events/schema";
@@ -49,12 +49,12 @@ function EventGroup({
 
 export function HomeEvents() {
   const featured = getFeaturedEvents();
-  const others = allEvents.filter((event) => !featured.includes(event));
+  const others = listedEvents.filter((event) => !featured.includes(event));
   const upcoming = others
     .filter((event) => event.status === "scheduled" || event.status === "live")
     .sort((a, b) => (eventStart(a) || Infinity) - (eventStart(b) || Infinity));
   const recent = others.filter((event) => event.status === "completed");
-  const hasUpcoming = allEvents.some(
+  const hasUpcoming = listedEvents.some(
     (event) => event.status === "scheduled" || event.status === "live",
   );
   // The first card on the page is large, so its group holds one more: 1 + 3.

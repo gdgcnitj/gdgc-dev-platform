@@ -10,9 +10,11 @@ export const domainSessionSchema = z.object({
   id: z.enum(departmentIds),
   title: copy,
   summary: copy,
-  dateLabel: copy.default("TBD"),
-  venue: copy.default("TBD"),
+  dateLabel: copy.default("To be announced"),
+  venue: copy.default("To be announced"),
   format: copy.default("Workshop & contest"),
+  // Optional: close one domain before the rest, such as when its workshop ends.
+  registrationClosesAt: z.iso.datetime({ offset: true }).optional(),
   sections: z.array(eventSectionSchema).min(1),
 });
 
@@ -39,6 +41,16 @@ export const domainEventProgramSchema = z
 export type DomainSession = z.infer<typeof domainSessionSchema>;
 export type DomainEventProgram = z.infer<typeof domainEventProgramSchema>;
 
+export function domainOpen(
+  domain: Pick<DomainSession, "registrationClosesAt">,
+  now = Date.now(),
+) {
+  return (
+    !domain.registrationClosesAt ||
+    now < Date.parse(domain.registrationClosesAt)
+  );
+}
+
 export function defineDomainEventProgram(
   input: z.input<typeof domainEventProgramSchema>,
 ): DomainEventProgram {
@@ -47,12 +59,8 @@ export function defineDomainEventProgram(
 
 export const domainRegistrationDetailsSchema = registrationSchema
   .pick({ name: true, email: true, branch: true, year: true })
-  .extend({
-    rollNumber: z
-      .string()
-      .trim()
-      .regex(/^\d{8}$/, "Enter your 8-digit roll number"),
-  })
+  // One spelling per student, so "24m103045" and "24M103045" count as the same.
+  .extend({ rollNumber: registrationSchema.shape.rollNumber.toUpperCase() })
   .strict();
 
 export type DomainRegistrationDetails = z.infer<

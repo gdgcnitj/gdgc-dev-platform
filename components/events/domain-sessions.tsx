@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BracketMark } from "@/components/inductions/bracket-mark";
 import { DepartmentIcon } from "@/components/inductions/department-icon";
 import { getDepartment } from "@/lib/content/departments";
 import { departments } from "@/lib/content/home";
-import type { DomainEventProgram } from "@/lib/domain-registration/schema";
+import {
+  domainOpen,
+  type DomainEventProgram,
+} from "@/lib/domain-registration/schema";
+import { inductionDeadlineLabel } from "@/lib/inductions/deadline";
 
 export function DomainSessions({
   program,
@@ -14,19 +18,20 @@ export function DomainSessions({
   eventTitle,
   open,
   status,
+  closesAt,
 }: {
   program: DomainEventProgram;
   eventSlug: string;
   eventTitle: string;
   open: boolean;
   status?: string;
+  closesAt?: string;
 }) {
   return (
     <>
       <p className="event-section-intro">
         Each club domain hosts its own workshop or competition track during{" "}
-        {eventTitle}. Explore any domain below for details, or register for as
-        many domains as you like in one go.
+        {eventTitle}. Open a domain below to see its plan.
       </p>
       <div className="induction-apply-banner" data-reveal="card">
         <BracketMark className="induction-apply-mark" />
@@ -34,16 +39,22 @@ export function DomainSessions({
           <h3>
             {program.maxDomains
               ? `Register for up to ${program.maxDomains} domains`
-              : "Register for one or multiple domains"}
+              : "Register for one or more domains"}
           </h3>
           <p>
             {open
-              ? "Pick every domain workshop you want to attend. There is no cap on how many you can join."
+              ? "One form covers every domain you pick."
               : status === "upcoming"
                 ? "Registration opens soon."
                 : status === "waitlist"
                   ? "Registration is on a waitlist."
                   : "Registration is closed."}
+            {open && closesAt && (
+              <>
+                <br />
+                Registration closes: {inductionDeadlineLabel(closesAt)}
+              </>
+            )}
           </p>
         </div>
         {open && (
@@ -73,9 +84,19 @@ export function DomainSessions({
                 <h3>{session.title}</h3>
               </div>
               <p>{session.summary}</p>
-              <p className="induction-lead">
-                {profile &&
-                  (profile.image ? (
+              <div className="club-event-meta">
+                <span>
+                  <CalendarDays size={16} aria-hidden="true" />
+                  {session.dateLabel}
+                </span>
+                <span>
+                  <MapPin size={16} aria-hidden="true" />
+                  {session.venue}
+                </span>
+              </div>
+              {profile && (
+                <p className="induction-lead">
+                  {profile.image ? (
                     <Image
                       src={profile.image}
                       alt=""
@@ -87,20 +108,12 @@ export function DomainSessions({
                     <span className="induction-lead-photo" aria-hidden="true">
                       {profile.initials}
                     </span>
-                  ))}
-                <span>
-                  {profile ? (
-                    <>
-                      Led by <strong>{profile.lead}</strong> · {session.venue} ·{" "}
-                      {session.dateLabel}
-                    </>
-                  ) : (
-                    <>
-                      {session.venue} · {session.dateLabel}
-                    </>
                   )}
-                </span>
-              </p>
+                  <span>
+                    Led by <strong>{profile.lead}</strong>
+                  </span>
+                </p>
+              )}
               <div className="induction-department-action">
                 <Link
                   className="club-text-link"
@@ -109,15 +122,20 @@ export function DomainSessions({
                   Workshop details
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
-                {open && (
-                  <Link
-                    className="club-text-link"
-                    href={`/events/${eventSlug}/register?domain=${session.id}`}
-                  >
-                    Register
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                )}
+                {open &&
+                  (domainOpen(session) ? (
+                    <Link
+                      className="club-text-link"
+                      href={`/events/${eventSlug}/register?domain=${session.id}`}
+                    >
+                      Register
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <span className="event-registration-note">
+                      Registration closed
+                    </span>
+                  ))}
               </div>
             </article>
           );

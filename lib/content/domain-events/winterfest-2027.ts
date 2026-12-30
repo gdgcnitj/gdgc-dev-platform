@@ -7,9 +7,10 @@ export const winterfest2027Program = defineDomainEventProgram({
       id: "web",
       title: "Web Development",
       summary:
-        "A 4-day offline Innovation League at NIT Jalandhar: 1 day of hands-on workshop kick-off followed by 3 daily team build challenges. Top performers earn direct entry to HackMOL 8.0.",
-      dateLabel: "20-24 January 2027 onwards (Tentative)",
-      venue: "Offline · NIT Jalandhar (TBD)",
+        "A 4-day offline Innovation League at NIT Jalandhar: a hands-on kick-off workshop, then three daily team builds. Top performers earn direct entry to HackMOL 8.0.",
+      dateLabel: "20–24 January 2027 onwards (tentative)",
+      registrationClosesAt: "2027-01-25T00:00:00+05:30",
+      venue: "NIT Jalandhar (room to be announced)",
       format: "4-day workshop & league",
       sections: [
         {
@@ -47,7 +48,7 @@ export const winterfest2027Program = defineDomainEventProgram({
                 "Interactive mentor-led session covering tools, architecture, and problem-solving workflow, followed by forming balanced teams.",
             },
             {
-              time: "Days 2-4",
+              time: "Days 2–4",
               title: "Three daily build challenges",
               description:
                 "One fresh project brief revealed each day. Teams build, test, and submit daily for evaluation, leaderboard points, and occasional wildcard bonus tasks, wrapping up with final scores on Day 4.",
@@ -81,8 +82,9 @@ export const winterfest2027Program = defineDomainEventProgram({
       id: "ai",
       title: "AI / ML",
       summary:
-        "A 3-day hands-on workshop on LLM internals, memory, tool calling, retrieval, and building custom agent harnesses, ending with a MuSiQue multi-hop retrieval harness contest.",
-      dateLabel: "3-8 January 2027 (Tentative)",
+        "A 3-day hands-on workshop on LLM internals, memory, tool calling, and retrieval, ending with a contest to build the best multi-hop retrieval harness.",
+      dateLabel: "3–8 January 2027 (tentative)",
+      registrationClosesAt: "2027-01-09T00:00:00+05:30",
       venue: "Online",
       format: "3-day workshop & contest",
       sections: [
@@ -159,7 +161,7 @@ export const winterfest2027Program = defineDomainEventProgram({
       title: "UI / UX",
       summary:
         "Design workshops and critique rounds focused on visual hierarchy, interaction design, and prototyping clean interfaces.",
-      dateLabel: "TBD",
+      dateLabel: "To be announced",
       venue: "Online",
       format: "Workshop & design challenge",
       sections: [
@@ -170,17 +172,18 @@ export const winterfest2027Program = defineDomainEventProgram({
           navLabel: "Overview",
           paragraphs: [
             "Learn practical interface and product design workflows with the UI/UX team, from wireframing to interactive prototypes.",
-            "Exact session topics, timings, and venue details will be announced soon.",
+            "Exact session topics and timings will be announced soon.",
           ],
         },
         {
           id: "schedule",
           type: "schedule",
+          hidden: true, // Show this section once it has real sessions.
           title: "Schedule & sessions",
           navLabel: "Schedule",
           items: [
             {
-              time: "TBD",
+              time: "To be announced",
               title: "Session details coming soon",
               description:
                 "Dates, timings, and session breakdown will be published here once finalized.",
@@ -194,7 +197,8 @@ export const winterfest2027Program = defineDomainEventProgram({
       title: "Competitive Programming",
       summary:
         "Algorithmic problem-solving sessions and a timed coding contest to sharpen data structures, math, and implementation speed.",
-      dateLabel: "9-11 January 2027 (Tentative)",
+      dateLabel: "9–11 January 2027 (tentative)",
+      registrationClosesAt: "2027-01-12T00:00:00+05:30",
       venue: "Online",
       format: "Session & coding contest",
       sections: [
@@ -205,17 +209,18 @@ export const winterfest2027Program = defineDomainEventProgram({
           navLabel: "Overview",
           paragraphs: [
             "Build stronger algorithmic thinking with the Competitive Programming team through guided problem discussions and a live contest.",
-            "Exact session topics, timings, and venue details will be announced soon.",
+            "Exact session topics and timings will be announced soon.",
           ],
         },
         {
           id: "schedule",
           type: "schedule",
+          hidden: true, // Show this section once it has real sessions.
           title: "Schedule & sessions",
           navLabel: "Schedule",
           items: [
             {
-              time: "TBD",
+              time: "To be announced",
               title: "Session details coming soon",
               description:
                 "Dates, timings, and session breakdown will be published here once finalized.",
@@ -228,8 +233,9 @@ export const winterfest2027Program = defineDomainEventProgram({
       id: "mobile",
       title: "App Development",
       summary:
-        "A 3-day hands-on workshop on mobile fundamentals, state management, Git & MVC architecture, and using AI agents as a disciplined engineering tool, followed by a 3-5 day app build challenge.",
-      dateLabel: "12-16 January 2027 (Tentative)",
+        "A 3-day hands-on workshop on mobile fundamentals, state management, Git, MVC, and building with AI agents, followed by a 3–5 day app build challenge.",
+      dateLabel: "12–16 January 2027 (tentative)",
+      registrationClosesAt: "2027-01-17T00:00:00+05:30",
       venue: "Online",
       format: "3-day workshop & build challenge",
       sections: [
@@ -251,7 +257,7 @@ export const winterfest2027Program = defineDomainEventProgram({
             {
               title: "Ship your own app",
               description:
-                "Take 3-5 days after the workshop to build your own mobile app, earn a participation certificate, and compete for a featured spotlight.",
+                "Take 3–5 days after the workshop to build your own mobile app, earn a participation certificate, and compete for a featured spotlight.",
             },
           ],
         },
@@ -271,7 +277,7 @@ export const winterfest2027Program = defineDomainEventProgram({
               time: "Day 2",
               title: "Git, GitHub, MVC & idea poll",
               description:
-                "Version control essentials with Git and GitHub, structuring apps with MVC, followed by a 2-3 hour idea submission window and a participant poll to pick the top app idea for Day 3.",
+                "Version control essentials with Git and GitHub, structuring apps with MVC, followed by a 2–3 hour idea submission window and a participant poll to pick the top app idea for Day 3.",
             },
             {
               time: "Day 3",
@@ -287,7 +293,7 @@ export const winterfest2027Program = defineDomainEventProgram({
           title: "Build challenge & recognition",
           navLabel: "Challenge",
           paragraphs: [
-            "After Day 3, you have 3-5 days to build and submit your own mobile application applying the architecture and workflow from the workshop.",
+            "After Day 3, you have 3–5 days to build and submit your own mobile application applying the architecture and workflow from the workshop.",
             "All participants with a complete submission receive a participation certificate, and the standout project will be recognized and featured by GDGC NITJ.",
           ],
         },
@@ -309,8 +315,8 @@ export const winterfest2027Program = defineDomainEventProgram({
       id: "devsecops",
       title: "DevSecOps",
       summary:
-        "A 3-day hands-on track covering reverse engineering, binary exploitation with a live game-hacking leaderboard challenge, and practical DevOps engineering.",
-      dateLabel: "3 days (TBD)",
+        "A 3-day hands-on track on reverse engineering, binary exploitation with a live game-hacking leaderboard, and practical DevOps engineering.",
+      dateLabel: "To be announced",
       venue: "Online",
       format: "3-day workshop & challenge",
       sections: [
@@ -356,7 +362,7 @@ export const winterfest2027Program = defineDomainEventProgram({
             },
             {
               time: "Day 3",
-              title: "DevOps hands-on session (Topic TBD)",
+              title: "DevOps hands-on session (topic to be announced)",
               description:
                 "Practical DevOps session covering either Git internals and building a lightweight version control system, or Docker, CI/CD, and a live deployment walkthrough.",
             },
@@ -369,7 +375,7 @@ export const winterfest2027Program = defineDomainEventProgram({
       title: "Creatives",
       summary:
         "Sessions and creative sprints exploring visual storytelling, brand design, motion graphics, and digital content creation.",
-      dateLabel: "TBD",
+      dateLabel: "To be announced",
       venue: "Online",
       format: "Workshop & creative sprint",
       sections: [
@@ -380,17 +386,18 @@ export const winterfest2027Program = defineDomainEventProgram({
           navLabel: "Overview",
           paragraphs: [
             "Explore visual storytelling and creative direction with the Creatives team through practical demonstrations and hands-on prompts.",
-            "Exact session topics, timings, and venue details will be announced soon.",
+            "Exact session topics and timings will be announced soon.",
           ],
         },
         {
           id: "schedule",
           type: "schedule",
+          hidden: true, // Show this section once it has real sessions.
           title: "Schedule & sessions",
           navLabel: "Schedule",
           items: [
             {
-              time: "TBD",
+              time: "To be announced",
               title: "Session details coming soon",
               description:
                 "Dates, timings, and session breakdown will be published here once finalized.",

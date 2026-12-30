@@ -14,7 +14,7 @@ export const winterfest2027 = defineEvent({
   visibility: "published",
   color: "green",
   date: {
-    label: "January 2027 (Tentative)",
+    label: "January 2027 (tentative)",
   },
   location: {
     mode: "hybrid",
@@ -33,11 +33,14 @@ export const winterfest2027 = defineEvent({
   registration: {
     mode: "internal",
     form: "domain-event",
-    state: "open",
+    // Open this once the server accepts the form. See docs/event-content.md.
+    state: "upcoming",
+    closesAt: "2027-02-01T00:00:00+05:30",
     eligibility: "Open to NIT Jalandhar students across all branches and years.",
   },
   homepage: {
     featured: true,
+    featuredUntil: "2027-02-01T00:00:00+05:30",
   },
   sections: [
     {
@@ -47,7 +50,7 @@ export const winterfest2027 = defineEvent({
       navLabel: "About",
       paragraphs: [
         "WinterFest brings every technical and creative domain of GDGC NITJ together for a focused run of practical workshops and competitions.",
-        "Pick the domains you want to explore. There is no limit on how many domain tracks you can register for, and each domain runs its own sessions, schedules, and challenges.",
+        "Pick the domains you want to explore. Each one runs its own sessions, schedule, and challenges.",
       ],
       cards: [
         {
@@ -58,7 +61,7 @@ export const winterfest2027 = defineEvent({
         {
           title: "Register across domains",
           description:
-            "Join a single workshop or sign up for as many domain tracks as you want with one quick form, with no domain limit.",
+            "Join a single workshop or as many as you like. One quick form covers them all.",
         },
       ],
     },
@@ -69,34 +72,42 @@ export const winterfest2027 = defineEvent({
       navLabel: "Schedule",
       items: [
         {
-          time: "3-8 January 2027 (Tentative)",
+          time: "3–8 January 2027",
+          startsOn: "2027-01-03",
+          endsOn: "2027-01-08",
           title: "AI / ML",
           description:
             "Online · 3-day hands-on workshop on LLM internals, memory, tool calling, retrieval, custom harnesses, and the MuSiQue benchmark contest.",
         },
         {
-          time: "9-11 January 2027 (Tentative)",
+          time: "9–11 January 2027",
+          startsOn: "2027-01-09",
+          endsOn: "2027-01-11",
           title: "Competitive Programming",
           description:
             "Online · Algorithmic problem-solving sessions and a timed coding contest.",
         },
         {
-          time: "12-16 January 2027 (Tentative)",
+          time: "12–16 January 2027",
+          startsOn: "2027-01-12",
+          endsOn: "2027-01-16",
           title: "App Development",
           description:
             "Online · 3-day workshop on mobile fundamentals, state management, Git & MVC, and building apps with AI agents, followed by a build challenge.",
         },
         {
-          time: "20-24 January 2027 onwards (Tentative)",
+          time: "20–24 January 2027 onwards",
+          startsOn: "2027-01-20",
+          endsOn: "2027-01-24",
           title: "Web Development",
           description:
-            "Offline at NIT Jalandhar · 4-day Innovation League (1-day workshop + 3 daily build challenges). Top performers earn direct entry to HackMOL 8.0.",
+            "NIT Jalandhar · 4-day Innovation League: a one-day workshop, then three daily build challenges. Top performers earn direct entry to HackMOL 8.0.",
         },
         {
-          time: "Dates to be announced (Tentative)",
+          time: "Dates to be announced",
           title: "UI / UX, DevSecOps & Creatives",
           description:
-            "Online · Tentative dates and detailed session plans will be updated here shortly.",
+            "Online · Dates and session plans will be added here soon.",
         },
       ],
     },

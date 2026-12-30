@@ -21,7 +21,12 @@ import {
 } from "@/lib/content/domain-events";
 import { eventPages, getEvent } from "@/lib/content/events";
 import { departments } from "@/lib/content/home";
-import { canRegister, eventPath } from "@/lib/events/helpers";
+import { domainOpen } from "@/lib/domain-registration/schema";
+import {
+  canRegister,
+  eventPath,
+  registrationStatus,
+} from "@/lib/events/helpers";
 import type { EventSection } from "@/lib/events/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -66,7 +71,12 @@ export default async function DomainSessionPage({ params }: Props) {
 
   const identity = getDepartment(session.id)!;
   const lead = departments.find((item) => item.id === session.id);
-  const registrationOpen = canRegister(event);
+  const registrationOpen = canRegister(event) && domainOpen(session);
+  const registrationNote = registrationOpen
+    ? undefined
+    : registrationStatus(event) === "upcoming" && domainOpen(session)
+      ? "Registration opens soon."
+      : "Registration is closed.";
   const otherDomains = program.domains.filter((item) => item.id !== session.id);
 
   const sections: EventSection[] = [
@@ -127,6 +137,9 @@ export default async function DomainSessionPage({ params }: Props) {
                     </div>
                   ))}
                 </dl>
+                {registrationNote && (
+                  <p className="event-registration-note">{registrationNote}</p>
+                )}
                 <div className="club-actions">
                   {registrationOpen && (
                     <Button asChild className="club-button">

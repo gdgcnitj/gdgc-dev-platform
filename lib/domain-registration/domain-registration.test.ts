@@ -4,13 +4,40 @@ import {
   getEventDomainProgram,
   getEventDomainSession,
 } from "@/lib/content/domain-events";
-import { getEvent, getRelatedEvents } from "@/lib/content/events";
+import {
+  allEvents,
+  getEvent,
+  getRelatedEvents,
+  getSeriesEditions,
+  listedEvents,
+} from "@/lib/content/events";
 import { winterfest2027Program } from "@/lib/content/domain-events/winterfest-2027";
+import type { ClubEvent } from "@/lib/events/schema";
 import { domainRegistrationsCsv } from "./csv";
-import { prepareDomainRegistration } from "./submission";
+import { domainOpen } from "./schema";
+import { prepareDomainRegistration as prepare } from "./submission";
 
-const winterfest = getEvent("winterfest-2027")!;
-assert.ok(winterfest, "winterfest-2027 event must be published");
+const published = getEvent("winterfest-2027")!;
+assert.ok(published, "winterfest-2027 event must be published");
+
+// The rules are tested on an open copy at a fixed time, whatever the live page says today.
+function withState(state: "upcoming" | "open" | "closed"): ClubEvent {
+  const event = structuredClone(published);
+  assert.equal(event.registration.mode, "internal");
+  if (event.registration.mode === "internal") event.registration.state = state;
+  return event;
+}
+const winterfest = withState("open");
+const beforeEvent = Date.parse("2027-01-01T12:00:00+05:30");
+
+function prepareDomainRegistration(
+  event: ClubEvent,
+  program: typeof winterfest2027Program,
+  input: unknown,
+  now = beforeEvent,
+) {
+  return prepare(event, program, input, now);
+}
 
 const validInput = () => ({
   name: " Test Student ",
@@ -50,14 +77,18 @@ test("prepareDomainRegistration normalizes valid input and allows all 7 domains"
   }
 });
 
-test("roll number must be strictly 8 digits", () => {
-  for (const badRoll of ["1234567", "123456789", "2410304A", "24 10304", ""]) {
+test("roll numbers follow the same rule as the other forms", () => {
+  const roll = (rollNumber: string) => {
     const result = prepareDomainRegistration(winterfest, winterfest2027Program, {
       ...validInput(),
-      rollNumber: badRoll,
+      rollNumber,
     });
-    assert.equal(result.ok, false, `Expected "${badRoll}" to be rejected`);
-  }
+    return result.ok ? result.data.rollNumber : undefined;
+  };
+  assert.equal(roll(" 24103045 "), "24103045");
+  assert.equal(roll("24m103045"), "24M103045");
+  for (const bad of ["12345", "1234567890123", "24 10304", "24-103045", ""])
+    assert.equal(roll(bad), undefined, `Expected "${bad}" to be rejected`);
 });
 
 test("email must be an @nitj.ac.in institute address", () => {
@@ -97,23 +128,59 @@ test("rejects excluded domains, empty domains, extra fields, and honeypot", () =
   assert.equal(bot.ok, false);
 });
 
-test("rejects submissions when registration is closed or deadline passed", () => {
-  const closedEvent = {
-    ...structuredClone(winterfest),
-    registration: {
-      ...winterfest.registration,
-      mode: "internal" as const,
-      form: "domain-event" as const,
-      state: "closed" as const,
-    },
+test("rejects submissions before opening, after closing, and past the deadline", () => {
+  const attempt = (event: ClubEvent, now?: number) => {
+    const result = prepareDomainRegistration(
+      event,
+      winterfest2027Program,
+      { ...validInput(), domains: ["ui"] },
+      now,
+    );
+    return result.ok ? "ok" : result.code;
   };
-  const result = prepareDomainRegistration(
-    closedEvent,
-    winterfest2027Program,
-    validInput(),
+  assert.equal(attempt(withState("open")), "ok");
+  assert.equal(attempt(withState("upcoming")), "closed");
+  assert.equal(attempt(withState("closed")), "closed");
+  const last = Date.parse("2027-01-31T23:59:59+05:30");
+  assert.equal(attempt(winterfest, last), "ok");
+  assert.equal(attempt(winterfest, last + 1000), "closed");
+});
+
+test("a finished workshop closes while the others stay open", () => {
+  const afterAi = Date.parse("2027-01-09T09:00:00+05:30");
+  const attempt = (domains: string[]) =>
+    prepareDomainRegistration(
+      winterfest,
+      winterfest2027Program,
+      { ...validInput(), domains },
+      afterAi,
+    );
+  assert.equal(attempt(["web", "ui"]).ok, true);
+  const closed = attempt(["web", "ai"]);
+  assert.ok(!closed.ok);
+  assert.equal(closed.code, "invalid");
+  assert.match(closed.error, /closed for AI \/ ML\. Remove it/);
+  assert.equal(domainOpen({}, afterAi), true);
+});
+
+test("each workshop page has a summary that fits in a search result and a visible section", () => {
+  for (const domain of winterfest2027Program.domains) {
+    assert.ok(domain.summary.length <= 160, `${domain.id}: ${domain.summary.length}`);
+    assert.ok(domain.sections.some((section) => !section.hidden), domain.id);
+  }
+});
+
+test("listings show the WinterFest editions and leave out the series page", () => {
+  const series = getEvent("winterfest")!;
+  assert.deepEqual(
+    getSeriesEditions(series).map((event) => event.id),
+    ["winterfest-2027", "winterfest-2026"],
   );
-  assert.equal(result.ok, false);
-  if (!result.ok) assert.equal(result.code, "closed");
+  assert.ok(allEvents.includes(series));
+  assert.deepEqual(
+    allEvents.filter((event) => !listedEvents.includes(event)),
+    [series],
+  );
 });
 
 test("domainRegistrationsCsv neutralizes spreadsheet formula prefixes", () => {

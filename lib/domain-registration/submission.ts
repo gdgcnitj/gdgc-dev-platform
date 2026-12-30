@@ -1,6 +1,7 @@
 import type { ClubEvent } from "@/lib/events/schema";
 import { canRegister } from "@/lib/events/helpers";
 import {
+  domainOpen,
   domainRegistrationSchema,
   type DomainEventProgram,
 } from "./schema";
@@ -40,6 +41,17 @@ export function prepareDomainRegistration(
   }
 
   const { name, email, rollNumber, branch, year, domains } = parsed.data;
+  const closed = program.domains.filter(
+    (domain) => domains.includes(domain.id) && !domainOpen(domain, now),
+  );
+  if (closed.length) {
+    return {
+      ok: false as const,
+      code: "invalid" as const,
+      error: `Registration has closed for ${closed.map((domain) => domain.title).join(", ")}. Remove ${closed.length === 1 ? "it" : "them"} and try again.`,
+    };
+  }
+
   return {
     ok: true as const,
     data: {

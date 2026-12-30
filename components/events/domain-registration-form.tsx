@@ -6,20 +6,26 @@ import { ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { submitDomainRegistration } from "@/app/events/[id]/register/actions";
 import { DepartmentIcon } from "@/components/inductions/department-icon";
 import { SuccessMark } from "@/components/inductions/bracket-mark";
-import {
-  InductionDeadline,
-  useInductionDeadline,
-} from "@/components/inductions/deadline";
+import { useInductionDeadline } from "@/components/inductions/deadline";
 import { Button } from "@/components/ui/button";
 import { getDepartment, type DepartmentId } from "@/lib/content/departments";
 import { branches, years } from "@/lib/content/registration";
-import { inductionDeadlinePassed } from "@/lib/inductions/deadline";
+import {
+  inductionDeadlineLabel,
+  inductionDeadlinePassed,
+} from "@/lib/inductions/deadline";
 import {
   domainRegistrationSchema,
   emptyDomainRegistrationDraft,
-  type DomainEventProgram,
   type DomainRegistrationDraft,
 } from "@/lib/domain-registration/schema";
+
+export type DomainChoice = {
+  id: DepartmentId;
+  title: string;
+  detail: string;
+  open: boolean;
+};
 
 function Field({
   id,
@@ -54,7 +60,8 @@ export function DomainRegistrationForm({
   eventId,
   eventSlug,
   eventTitle,
-  program,
+  domains,
+  maxDomains,
   open,
   status,
   closesAt,
@@ -63,14 +70,15 @@ export function DomainRegistrationForm({
   eventId: string;
   eventSlug: string;
   eventTitle: string;
-  program: DomainEventProgram;
+  domains: DomainChoice[];
+  maxDomains?: number;
   open: boolean;
   status: string;
   closesAt?: string;
   initialDomain?: string;
 }) {
-  const validInitial = program.domains.find(
-    (domain) => domain.id === initialDomain,
+  const validInitial = domains.find(
+    (domain) => domain.id === initialDomain && domain.open,
   )?.id;
   const [selected, setSelected] = useState<DepartmentId[]>(
     validInitial ? [validInitial] : [],
@@ -92,7 +100,9 @@ export function DomainRegistrationForm({
 
   const remaining = useInductionDeadline(closesAt);
   const expired = closedByServer || remaining?.totalSeconds === 0;
-  const allowedIds = program.domains.map((domain) => domain.id);
+  const allowedIds = domains
+    .filter((domain) => domain.open)
+    .map((domain) => domain.id);
 
   function toggleDomain(domainId: DepartmentId) {
     setErrors((current) => {
@@ -105,7 +115,7 @@ export function DomainRegistrationForm({
       if (current.includes(domainId)) {
         return current.filter((item) => item !== domainId);
       }
-      if (program.maxDomains && current.length >= program.maxDomains) {
+      if (maxDomains && current.length >= maxDomains) {
         return current;
       }
       return [...current, domainId];
@@ -134,10 +144,9 @@ export function DomainRegistrationForm({
     }
 
     const payload = { ...draft, domains: selected, leaveBlank };
-    const parsed = domainRegistrationSchema(
-      allowedIds,
-      program.maxDomains,
-    ).safeParse(payload);
+    const parsed = domainRegistrationSchema(allowedIds, maxDomains).safeParse(
+      payload,
+    );
 
     if (!parsed.success) {
       const nextErrors: Record<string, string> = {};
@@ -183,7 +192,7 @@ export function DomainRegistrationForm({
     return ids
       .map(
         (id) =>
-          program.domains.find((item) => item.id === id)?.title ??
+          domains.find((item) => item.id === id)?.title ??
           getDepartment(id)?.inductionTitle ??
           id,
       )
@@ -220,11 +229,11 @@ export function DomainRegistrationForm({
           role="status"
         >
           <SuccessMark />
-          <h2 ref={heading} tabIndex={-1}>
+          <h1 ref={heading} tabIndex={-1}>
             {receipt.status === "created"
-              ? "You're registered."
+              ? "You’re registered."
               : "Already registered."}
-          </h2>
+          </h1>
           <p>
             {receipt.status === "created"
               ? `Your registration for ${formatDomainNames(receipt.domains)} in ${eventTitle} is confirmed.`
@@ -262,18 +271,22 @@ export function DomainRegistrationForm({
   return (
     <div className="induction-flow">
       <div className="induction-application-heading">
-        <p className="club-eyebrow">{eventTitle} · Registration</p>
         <h1>Register for {eventTitle}</h1>
       </div>
-      {closesAt && <InductionDeadline closesAt={closesAt} />}
       <div className="induction-form-surface">
         <form noValidate onSubmit={onSubmit}>
           <div className="induction-form-intro">
-            <p className="club-eyebrow">Domain-wise registration</p>
             <h2>Choose your domains and enter your details</h2>
             <p>
-              Select every domain workshop you want to join. There is no limit
-              on how many domains you can register for.
+              {maxDomains
+                ? `Choose up to ${maxDomains} domains.`
+                : "Choose as many domains as you like."}
+              {closesAt && (
+                <>
+                  <br />
+                  Registration closes: {inductionDeadlineLabel(closesAt)}
+                </>
+              )}
             </p>
           </div>
 
@@ -300,31 +313,29 @@ export function DomainRegistrationForm({
                 className="induction-choice-count"
                 aria-live="polite"
               >
-                {selected.length} of {program.domains.length} selected
+                {selected.length} of {allowedIds.length} selected
               </p>
               <ul className="induction-pick-grid">
-                {program.domains.map((session) => {
+                {domains.map((session) => {
                   const identity = getDepartment(session.id)!;
                   const checked = selected.includes(session.id);
-                  const full =
-                    !checked &&
-                    Boolean(
-                      program.maxDomains &&
-                        selected.length >= program.maxDomains,
-                    );
+                  const unavailable =
+                    !session.open ||
+                    (!checked &&
+                      Boolean(maxDomains && selected.length >= maxDomains));
                   return (
                     <li
                       key={session.id}
                       className="induction-pick"
                       data-tone={identity.color}
                       data-selected={checked ? "" : undefined}
-                      data-disabled={full ? "" : undefined}
+                      data-disabled={unavailable ? "" : undefined}
                     >
                       <label>
                         <input
                           type="checkbox"
                           checked={checked}
-                          disabled={full}
+                          disabled={unavailable}
                           onChange={() => toggleDomain(session.id)}
                         />
                         <span className="induction-department-icon">
@@ -333,7 +344,9 @@ export function DomainRegistrationForm({
                         <span className="induction-pick-text">
                           <strong>{session.title}</strong>
                           <span>
-                            {session.venue} · {session.dateLabel}
+                            {session.open
+                              ? session.detail
+                              : "Registration closed"}
                           </span>
                         </span>
                         <span className="induction-pick-mark" aria-hidden="true">
@@ -371,16 +384,17 @@ export function DomainRegistrationForm({
               <Field
                 id="reg-rollNumber"
                 label="Roll number"
-                hint="8-digit NITJ roll number."
+                hint="As printed on your NITJ ID card."
                 error={errors.rollNumber}
               >
                 <input
                   id="reg-rollNumber"
                   name="rollNumber"
                   type="text"
-                  inputMode="numeric"
+                  autoCapitalize="characters"
+                  spellCheck={false}
                   autoComplete="off"
-                  maxLength={8}
+                  maxLength={12}
                   required
                   value={draft.rollNumber}
                   aria-invalid={errors.rollNumber ? true : undefined}
@@ -459,9 +473,9 @@ export function DomainRegistrationForm({
             </div>
           </fieldset>
 
-          {alert && (
+          {(alert || expired) && (
             <p className="club-form-alert" role="alert">
-              {alert}
+              {alert || "Registration is closed. The deadline has passed."}
             </p>
           )}
 
