@@ -12,6 +12,8 @@ Pages use server components unless they declare `"use client"`.
 | `app/hackmol/`                                 | HackMOL archive and a detail page for each edition                                                         |
 | `app/events/`                                  | Searchable archive, shared event page, challenge archive, scoped styles, and registration server action    |
 | `app/events/[id]/apply/`                       | Single induction application, legacy department redirects, and submission server action                    |
+| `app/events/[id]/register/`                    | Domain-wise event registration form and transactional submission server action                             |
+| `app/events/[id]/[domain]/`                    | Static domain workshop/track subpages for domain-wise events (such as WinterFest 2027)                     |
 | `app/forms/mobile26/`                          | Unlisted app-dev response form. It is not linked from navigation or events.                                |
 | `components/`                                  | Website components                                                                                         |
 | `components/ui/`                               | Shared UI components                                                                                       |
@@ -21,6 +23,8 @@ Pages use server components unless they declare `"use client"`.
 | `lib/content/inductions/`, `lib/inductions/`   | Versioned induction questions/expectations, validation, transactional submission storage, and tests        |
 | `components/inductions/`                       | Department cards, expectations sheet, and the four-step application flow                                   |
 | `scripts/export-inductions.ts`                 | Operator-only read-only CSV export of induction responses                                                  |
+| `lib/content/domain-events/`, `lib/domain-registration/` | Domain-wise event programs, shared Zod validation, transactional storage, CSV formatter, and tests |
+| `scripts/export-domain-registrations.ts`       | Operator-only read-only CSV export of domain event registrations                                           |
 | `lib/content/events/`                          | Validated event registry and one content file per event                                                    |
 | `lib/events/`                                  | Event schema and types, authoring presets, display helpers, registration availability checks, and tests    |
 | `components/events/`                           | Shared carousel, event cards, directory filters, content sections, registration form, and challenge viewer |
@@ -91,7 +95,7 @@ tables remain in the schema from an earlier version, so no migration drops them.
 | `compose.dev.yaml`             | Local PostgreSQL service                             |
 | `mprocs.yaml`                  | Development process list                             |
 | `Makefile`                     | Optional command shortcuts                           |
-| `drizzle.config.ts`            | Migration and Studio settings                        |
+| `drizzle.config.ts`            | Migration generator and Studio settings              |
 | `.github/workflows/ci.yml`     | PR and branch checks                                 |
 | `.github/workflows/deploy.yml` | Production deploy after a merge to `main`            |
 | `deploy/`                      | Instance bootstrap and the restricted deploy command |

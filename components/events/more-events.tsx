@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EventCard } from "@/components/events/event-card";
-import { allEvents, getRelatedEvents } from "@/lib/content/events";
+import { listedEvents, getRelatedEvents } from "@/lib/content/events";
 import { eventSummary } from "@/lib/events/helpers";
 import type { ClubEvent } from "@/lib/events/schema";
 
 /** Up to three other events, starting after this one so each page suggests a different set. */
 export function MoreEvents({ event }: { event: ClubEvent }) {
-  const position = allEvents.indexOf(event) + 1;
+  const position = listedEvents.indexOf(event) + 1;
   const related = getRelatedEvents(event);
-  const events = [...allEvents.slice(position), ...allEvents.slice(0, position)]
+  const events = [...listedEvents.slice(position), ...listedEvents.slice(0, position)]
     .filter((other) => other !== event && !related.includes(other))
     .slice(0, 3);
   if (!events.length) return null;

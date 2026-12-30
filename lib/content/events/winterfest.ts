@@ -3,26 +3,27 @@ import { defineEvent } from "@/lib/events/schema";
 export const winterfest = defineEvent({
   id: "winterfest",
   slug: "winterfest",
+  seriesId: "winterfest",
   title: "WinterFest",
   kind: "festival",
+  categoryLabel: "Annual workshop series",
   summary:
-    "Seminars in AI, UI/UX, full-stack development, and cybersecurity. Contest winners got direct entry to HackMOL 6.0.",
+    "GDGC NITJ's flagship annual workshop series featuring hands-on sessions, learning tracks, and competitions led by our domains every winter.",
   status: "completed",
   visibility: "published",
   color: "green",
-  categoryLabel: "Workshops & contests",
   date: {
-    label: "January–February 2025",
+    label: "Every winter",
   },
   location: {
-    mode: "in-person",
-    name: "WE-1, NIT Jalandhar",
+    mode: "hybrid",
+    name: "NIT Jalandhar & Online",
   },
   media: [
     {
       id: "cover",
       src: "/images/events/winterfest.webp",
-      alt: "Students cheer and pose for a group photo in a lecture hall",
+      alt: "Students gathered in a lecture hall during GDGC NITJ WinterFest",
       kind: "photo",
     },
   ],
@@ -32,12 +33,26 @@ export const winterfest = defineEvent({
   },
   sections: [
     {
-      id: "archive",
-      type: "notice",
-      hidden: true, // Show this section once it has real content.
-      title: "We're Working on Bringing This Content",
-      label: "Archiving in Progress",
-      body: "We are currently compiling the session slide decks, workshop resources, competition recaps, and project demos from WinterFest. The complete archive covering our AI, UI/UX, full-stack web, and cybersecurity tracks will be published here shortly.",
+      id: "about",
+      type: "story",
+      title: "About WinterFest",
+      navLabel: "About",
+      paragraphs: [
+        "WinterFest is GDGC NITJ's flagship annual workshop series. Every winter, our domains come together to run hands-on sessions, guided builds, and friendly competitions for students across campus.",
+        "Explore the editions below to see what is coming up in WinterFest 2027 or revisit WinterFest 2026.",
+      ],
+      cards: [
+        {
+          title: "Hands-on learning",
+          description:
+            "Practical, code-along workshops and guided sessions designed to help students build real projects.",
+        },
+        {
+          title: "Domain-led every winter",
+          description:
+            "Each club domain hosts its own focused track, from AI/ML and web development to UI/UX, CP, mobile, DevSecOps, and creatives.",
+        },
+      ],
     },
   ],
 });

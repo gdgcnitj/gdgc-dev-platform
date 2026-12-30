@@ -157,6 +157,9 @@
   line-height: 1.6;
   margin: 0 0 16px;
 }
+.induction-department .club-event-meta {
+  margin: 0 0 18px;
+}
 .induction-department-action {
   display: flex;
   flex-wrap: wrap;
@@ -459,6 +462,30 @@
 }
 .induction-flow .induction-application-heading {
   margin-inline: 0;
+}
+.domain-registration {
+  padding-block: 24px 64px;
+}
+.domain-registration .induction-application-heading {
+  margin-block: 14px 24px;
+}
+.domain-registration .induction-application-heading h1 {
+  margin-bottom: 0;
+}
+.domain-registration .induction-pick label {
+  padding: 18px;
+}
+.event-essential-details .event-registration-note {
+  margin-top: 18px;
+}
+.event-registration-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--club-muted);
+}
+/* Lines up with the text link beside it. */
+.induction-department-action .event-registration-note {
+  margin-top: 8px;
 }
 .induction-form-surface {
   border: 1px solid var(--club-line);

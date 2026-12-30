@@ -23,6 +23,12 @@ function databaseSsl() {
 const pool = new Pool({
   connectionString,
   ssl: databaseSsl(),
+  // Without a limit, an unreachable database keeps a form waiting for over a minute.
+  connectionTimeoutMillis: 10_000,
 });
+
+// An idle connection can drop, such as when the database restarts. With no listener
+// Node.js treats that as a crash; the pool opens a new connection when it needs one.
+pool.on("error", () => console.error("idle database connection lost"));
 
 export const db = drizzle(pool);

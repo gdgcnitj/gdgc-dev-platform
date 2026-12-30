@@ -53,8 +53,9 @@ export const problemStatementSchema = z.object({
   bonusPoints: z.array(copy).optional(),
 });
 
-const sections = z.discriminatedUnion("type", [
+export const eventSectionSchema = z.discriminatedUnion("type", [
   section.extend({ type: z.literal("applications") }),
+  section.extend({ type: z.literal("domain-sessions") }),
   section.extend({
     type: z.literal("story"),
     paragraphs: z.array(copy).min(1),
@@ -183,6 +184,12 @@ const registration = z.union([
     .strict(),
   registrationDetails
     .extend({
+      mode: z.literal("internal"),
+      form: z.literal("domain-event"),
+    })
+    .strict(),
+  registrationDetails
+    .extend({
       mode: z.literal("external"),
       provider: copy,
       url: webUrl,
@@ -261,7 +268,7 @@ export const eventSchema = z
     website: z.object({ label: copy, url: webUrl }).optional(),
     seriesId: id.optional(),
     parentEventId: id.optional(),
-    sections: z.array(sections),
+    sections: z.array(eventSectionSchema),
   })
   .superRefine((event, context) => {
     const issue = (message: string, path: (string | number)[]) =>
@@ -321,6 +328,22 @@ export const eventSchema = z
       ]);
     if (inductionForm && !applicationSections.some((item) => !item.hidden))
       issue("Department-interest forms need a visible applications section", [
+        "sections",
+      ]);
+    const domainSections = event.sections.filter(
+      (item) => item.type === "domain-sessions",
+    );
+    const domainEventForm =
+      event.registration.mode === "internal" &&
+      event.registration.form === "domain-event";
+    if (domainSections.length > 1)
+      issue("Use one domain-sessions section per event", ["sections"]);
+    if (domainSections.length && !domainEventForm)
+      issue("Domain-sessions sections require a domain-event form", [
+        "registration",
+      ]);
+    if (domainEventForm && !domainSections.some((item) => !item.hidden))
+      issue("Domain-event forms need a visible domain-sessions section", [
         "sections",
       ]);
     const challenges = event.sections.find(

@@ -20,7 +20,7 @@
     "db:down": "docker compose -f compose.dev.yaml down",
     "db:logs": "docker compose -f compose.dev.yaml logs --follow postgres",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
+    "db:migrate": "node --import tsx scripts/migrate-database.ts",
     "db:studio": "drizzle-kit studio",
     "inductions:pdfs": "node --import tsx scripts/induction-expectations/build.ts"
   },
