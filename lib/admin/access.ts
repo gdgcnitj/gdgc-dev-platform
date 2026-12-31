@@ -2,13 +2,13 @@ import { and, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { adminAccount, adminGrant, adminSession, db } from "@/lib/database";
 import { getAdminAuth } from "./auth";
 import { getMembership, getOwnTeams } from "./github";
-import type { Permissions } from "./permissions";
+import type { HeldGrant } from "./permissions";
 
 export type AdminPerson = {
   ok: true;
   login: string;
   githubId: string;
-  permissions: Permissions;
+  permissions: { owner: boolean; grants: HeldGrant[] };
   /** Reads the organization's members and teams on the person's behalf. */
   githubToken(): Promise<string | undefined>;
 };
@@ -67,6 +67,11 @@ export async function checkAdminAccess(requestHeaders: Headers): Promise<AdminAc
   // Read on every request, so removed access ends at once.
   const grants = await db
     .select({
+      id: adminGrant.id,
+      subjectType: adminGrant.subjectType,
+      subjectName: adminGrant.subjectName,
+      createdBy: adminGrant.createdBy,
+      expiresAt: adminGrant.expiresAt,
       role: adminGrant.role,
       collectionId: adminGrant.collectionId,
       sectionId: adminGrant.sectionId,
@@ -90,7 +95,8 @@ export async function checkAdminAccess(requestHeaders: Headers): Promise<AdminAc
           eq(adminGrant.subjectType, "everyone"),
         ),
       ),
-    );
+    )
+    .orderBy(adminGrant.createdAt);
   return {
     ok: true,
     login: session.user.name,

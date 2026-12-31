@@ -12,6 +12,14 @@ export const roleLabels: Record<AdminRole, string> = {
 export type Scope = { collectionId: string | null; sectionId: string | null };
 export type Grant = Scope & { role: AdminRole; sensitive: boolean };
 export type Permissions = { owner: boolean; grants: Grant[] };
+/** A grant that reaches a person directly, through a team, or as a member. */
+export type HeldGrant = Grant & {
+  id: string;
+  subjectType: "person" | "team" | "everyone";
+  subjectName: string;
+  createdBy: string;
+  expiresAt: Date | null;
+};
 
 const rank = (role: AdminRole) => adminRoles.indexOf(role);
 
