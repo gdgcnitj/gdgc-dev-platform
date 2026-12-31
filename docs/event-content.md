@@ -70,6 +70,7 @@ Event kinds do not restrict which sections are allowed. The suggestions in
 | Type           | Content                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `applications` | Department interest forms configured by the event registration preset; see [induction forms](induction-content.md)         |
+| `domain-sessions` | The workshops of a [domain-wise event](#domain-wise-events), with a link to each one and to the form                    |
 | `story`        | `paragraphs` and optional `cards` (`title`, `description`)                                                                 |
 | `notice`       | `body` and optional short `label`                                                                                          |
 | `list`         | `items` and optional `style` (`bullets` or `numbered`); useful for learning outcomes, prerequisites, rules, or eligibility |
@@ -167,6 +168,8 @@ The `campus` preset keeps the existing NITJ email, roll number, course, branch,
 year, phone, and department-interest validation in `lib/content/registration.ts`.
 Inductions use the separate `department-interest` preset and versioned questions,
 with their own storage and server action. See [induction forms](induction-content.md).
+Events with one workshop per domain use the `domain-event` preset; see
+[Domain-wise events](#domain-wise-events).
 The campus preset is not a generic team registration form. Use an external provider for other
 registration flows until a separately validated internal preset is implemented.
 
@@ -182,6 +185,61 @@ submission and only accepts internal registrations. Waitlist and closed states
 do not submit to the campus form. Existing deduplication, rate limits, and
 honeypot checks remain in place. No database migration is needed.
 
+## Domain-wise events
+
+An event such as WinterFest 2027 has one workshop per club domain and a single form
+that covers all of them. It needs three things:
+
+- `registration` with `mode: "internal"` and `form: "domain-event"`.
+- One visible `domain-sessions` section.
+- A program in `lib/content/domain-events/` with the same `eventId`, added to `index.ts`.
+
+Each domain in the program has a title, summary, `dateLabel`, `venue`, `format`, and its
+own sections. It gets a page at `/events/<slug>/<domain>`. The form is at
+`/events/<slug>/register`, and `?domain=<domain>` selects a domain in advance.
+
+| Setting                | Effect                                                                    |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `state`, `closesAt`    | Open or close the whole form                                              |
+| `registrationClosesAt` | On one domain: close it early, such as at the end of its last day         |
+| `maxDomains`           | On the program: limit how many domains a student can pick. No limit if omitted |
+
+When a workshop moves, change its `dateLabel`, its `registrationClosesAt`, and the
+schedule on the event page together. Use midnight at the end of the last day, such as
+`2027-01-09T00:00:00+05:30` for 8 January.
+
+A student is matched by email or roll number, so a second form adds domains and never
+repeats one. The checks cover the format of both, not who owns them.
+
+### Before releasing an open form
+
+A release goes live at once and does not change the database. With `state: "open"`, finish
+these steps first, or use `state: "upcoming"` until they are done:
+
+1. On the server, set the database address and certificate from the
+   [environment guide](environment.md).
+2. Load that environment and run `npm run db:migrate` from a checkout of the code being
+   released. It uses the same verified connection as the website, and running it again is safe.
+3. Allow submissions on the register page in the [web server rules](deployment.md#web-server-rules).
+
+After the release, send one test registration.
+
+### Export registrations
+
+An operator with database access can export a CSV. Keep it private and out of the repository.
+
+```sh
+node --import tsx scripts/export-domain-registrations.ts --event winterfest-2027 > ~/Downloads/winterfest-2027.csv
+```
+
+Add `--domain web` for one domain.
+
+## Series
+
+A series page introduces its editions, such as `/events/winterfest`. Give it a `seriesId`
+equal to its own `id`, and give each edition that `seriesId` and `parentEventId`. The
+page links to the newest edition. Listings show the editions and leave out the series page.
+
 ## Link previews
 
 Each event page gets a share image at build time. It shows the event kind, title, date,
@@ -196,12 +254,15 @@ duplicate event IDs/slugs, missing parents, and cycles. Empty optional sections
 should be omitted rather than filled with invented content.
 
 ```sh
-node --import tsx --test lib/events/events.test.ts
+node --import tsx --test lib/events/events.test.ts lib/domain-registration/domain-registration.test.ts
+npm run db:migrate
+DOMAIN_TEST_DATABASE_URL="$DATABASE_URL" node --import tsx --test lib/domain-registration/store.integration.test.ts
 npm run check
 npm run build
 ```
 
-CI runs the event tests. Also check the homepage, `/events`, every edited event,
+The PostgreSQL test needs a separate database whose name ends in `_test` or `_ci`, and
+removes only its own rows. CI runs all of these. Also check the homepage, `/events`, every edited event,
 and any challenge links on desktop and phone widths. Verify image crops, the
 carousel and full screen viewer, keyboard navigation, search and type filtering, missing-data
 states, and that registration actions agree with the event's actual state.

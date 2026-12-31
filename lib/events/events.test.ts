@@ -297,10 +297,12 @@ test("the archive preserves event IDs, routes, assets, winners and MiniMol chall
   assert.deepEqual(
     allEvents.map((event) => event.id),
     [
+      "winterfest-2027",
       "inductions-2026",
       "minimol",
       "orientation-2026",
       "hackmol",
+      "winterfest-2026",
       "winterfest",
       "bootcamp",
     ],

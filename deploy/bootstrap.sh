@@ -137,7 +137,14 @@ http {
   include /etc/nginx/conf.d/*.conf;
 }
 EOF
-install -m 644 -o root -g root "${HERE}/nginx-gdgc.conf" /etc/nginx/conf.d/gdgc.conf
+# The live settings name the HTTPS certificate, and nginx refuses to load them without it.
+certificate=/etc/letsencrypt/live/gdgc.hackmol.com/fullchain.pem
+install -d -o root -g root -m 755 /var/www/acme
+if [[ -f "$certificate" ]]; then
+  install -m 644 -o root -g root "${HERE}/nginx-gdgc.conf" /etc/nginx/conf.d/gdgc.conf
+else
+  install -m 644 -o root -g root "${HERE}/nginx-gdgc-setup.conf" /etc/nginx/conf.d/gdgc.conf
+fi
 rm -f /etc/nginx/conf.d/default.conf
 nginx -t
 if getenforce 2>/dev/null | grep -qx Enforcing; then
@@ -147,8 +154,15 @@ systemctl enable --now nginx
 systemctl reload nginx
 
 install -m 644 -o root -g root "${HERE}/gdgc-web.service" /etc/systemd/system/gdgc-web.service
+if [[ -f "$certificate" ]]; then
+  install -m 644 -o root -g root "${HERE}/gdgc-certbot-renew.service" /etc/systemd/system/gdgc-certbot-renew.service
+  install -m 644 -o root -g root "${HERE}/gdgc-certbot-renew.timer" /etc/systemd/system/gdgc-certbot-renew.timer
+fi
 systemctl daemon-reload
 systemctl enable gdgc-web
+if [[ -f "$certificate" ]]; then
+  systemctl enable --now gdgc-certbot-renew.timer
+fi
 
 hostnamectl set-hostname gdgc-web
 git config --system protocol.file.allow never || true
@@ -163,4 +177,8 @@ sudo -u gdgc -H git -C "$SRC" config core.hooksPath /dev/null
 sudo -u gdgc -H git -C "$SRC" config core.symlinks false
 sudo -u gdgc -H git config --global advice.detachedHead false
 
+if [[ ! -f "$certificate" ]]; then
+  echo "The website stays closed until the server has an HTTPS certificate."
+  echo "Get one with the steps in docs/deployment.md, then run this script again."
+fi
 echo "bootstrap complete"

@@ -20,12 +20,18 @@ import { HomeMotion } from "@/components/home/home-motion";
 import { InductionDeadline } from "@/components/inductions/deadline";
 import { StructuredData } from "@/components/structured-data";
 import { Button } from "@/components/ui/button";
-import { eventPages, getEvent, getRelatedEvents } from "@/lib/content/events";
+import {
+  eventPages,
+  getEvent,
+  getRelatedEvents,
+  getSeriesEditions,
+} from "@/lib/content/events";
 import {
   canRegister,
   eventDate,
   eventPath,
   eventTime,
+  registrationStatus,
   visibleSections,
 } from "@/lib/events/helpers";
 import { eventKindLabels, eventStatusLabels } from "@/lib/events/labels";
@@ -65,7 +71,14 @@ export default async function EventPage({ params }: Props) {
   const applicationSection = sections.find(
     (section) => section.type === "applications",
   );
+  const domainEventForm =
+    registration.mode === "internal" && registration.form === "domain-event";
   const related = getRelatedEvents(event);
+  const [latestEdition] = getSeriesEditions(event);
+  const domainSection =
+    domainEventForm && !completed
+      ? sections.find((section) => section.type === "domain-sessions")
+      : undefined;
   const primarySection =
     sections.find(
       (section) => section.type === "results" || section.type === "resources",
@@ -153,6 +166,11 @@ export default async function EventPage({ params }: Props) {
                       ))}
                     </dl>
                   )}
+                  {domainSection && registrationStatus(event) === "upcoming" && (
+                    <p className="event-registration-note">
+                      Registration opens soon.
+                    </p>
+                  )}
                   <div className="club-actions">
                     {registrationOpen && registration.mode === "external" ? (
                       <Button asChild className="club-button">
@@ -172,12 +190,33 @@ export default async function EventPage({ params }: Props) {
                           <ArrowRight size={17} aria-hidden="true" />
                         </a>
                       </Button>
+                    ) : registrationOpen && domainEventForm ? (
+                      <Button asChild className="club-button">
+                        <Link href={`${eventPath(event)}/register`}>
+                          Register
+                          <ArrowRight size={17} aria-hidden="true" />
+                        </Link>
+                      </Button>
                     ) : registrationOpen ? (
                       <Button asChild className="club-button">
                         <a href="#registration">
                           Register
                           <ArrowRight size={17} aria-hidden="true" />
                         </a>
+                      </Button>
+                    ) : domainSection && !registrationOpen ? (
+                      <Button asChild className="club-button">
+                        <a href={`#section-${domainSection.id}`}>
+                          Explore domains
+                          <ArrowRight size={17} aria-hidden="true" />
+                        </a>
+                      </Button>
+                    ) : latestEdition ? (
+                      <Button asChild className="club-button">
+                        <Link href={eventPath(latestEdition)}>
+                          See {latestEdition.title}
+                          <ArrowRight size={17} aria-hidden="true" />
+                        </Link>
                       </Button>
                     ) : primarySection ? (
                       <Button asChild className="club-button">

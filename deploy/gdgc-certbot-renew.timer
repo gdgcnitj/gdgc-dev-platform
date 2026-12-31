@@ -1,0 +1,8 @@
+[Unit]
+Description=Check GDGC origin certificate renewal
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=4h
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -1,7 +1,7 @@
 import { EventDirectory } from "@/components/events/event-directory";
 import { HomeFooter } from "@/components/home/footer";
 import { HomeMotion } from "@/components/home/home-motion";
-import { allEvents } from "@/lib/content/events";
+import { listedEvents } from "@/lib/content/events";
 import { eventSummary } from "@/lib/events/helpers";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 export default function EventsPage() {
   return (
     <HomeMotion>
-      <EventDirectory events={allEvents.map(eventSummary)} />
+      <EventDirectory events={listedEvents.map(eventSummary)} />
       <HomeFooter />
     </HomeMotion>
   );

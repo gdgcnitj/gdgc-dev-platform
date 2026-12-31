@@ -1,0 +1,5 @@
+[Unit]
+Description=Renew GDGC origin certificate
+[Service]
+Type=oneshot
+ExecStart=/opt/gdgc-certbot/bin/certbot renew --quiet --deploy-hook "/usr/bin/systemctl reload nginx"
