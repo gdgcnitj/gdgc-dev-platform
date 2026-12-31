@@ -15,6 +15,7 @@ Pages use server components unless they declare `"use client"`.
 | `app/events/[id]/register/`                    | Domain-wise event registration form and transactional submission server action                             |
 | `app/events/[id]/[domain]/`                    | Static domain workshop/track subpages for domain-wise events (such as WinterFest 2027)                     |
 | `app/forms/mobile26/`                          | Unlisted app-dev response form. It is not linked from navigation or events.                                |
+| `app/admin/`, `lib/admin/`, `components/admin/` | Private admin panel with GitHub sign-in. See [admin panel](admin-panel.md)                                 |
 | `components/`                                  | Website components                                                                                         |
 | `components/ui/`                               | Shared UI components                                                                                       |
 | `components/home-hero.tsx`, `components/home/` | Home-page sections, artwork, and photo frames                                                              |
@@ -73,7 +74,7 @@ URL slugs; the migration preserves all existing IDs and URLs.
 Induction applications use a separate table with one complete snapshot per cycle,
 department, and normalized email, at most two departments per email or roll number.
 The shared application layout keeps the draft in client memory and tab session
-storage; there is no sign-in, public lookup, or editing of saved responses.
+storage; applicants have no sign-in, public lookup, or editing of saved responses.
 Server submissions validate the current version and availability, and PostgreSQL
 enforces duplicates, the department cap, and transactional attempt budgets. See [induction content](induction-content.md).
 
@@ -83,8 +84,9 @@ A remote database also uses the CA certificate at `DATABASE_CA_PATH`.
 Keep database code in server components, server actions, or request handlers.
 Use named `GET` and `POST` exports for App Router request handlers.
 
-The site has no member sign-in. The `user`, `account`, `session`, and `verification`
-tables remain in the schema from an earlier version, so no migration drops them.
+Only the [admin panel](admin-panel.md) has sign-in, with its own `admin_*` tables. The
+`user`, `account`, `session`, and `verification` tables remain in the schema from an
+earlier version, so no migration drops them. Nothing reads them.
 
 ## Setup files
 

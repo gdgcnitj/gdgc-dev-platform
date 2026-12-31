@@ -152,3 +152,86 @@ export const session = pgTable("session", {
 		}).onDelete("cascade"),
 	unique("session_token_unique").on(table.token),
 ]);
+
+// Sign-in for the admin panel at /admin. Only active members of the GitHub organization have rows here.
+export const adminUser = pgTable("admin_user", {
+  id: text().primaryKey().notNull(),
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  emailVerified: boolean("email_verified").default(false).notNull(),
+  image: text(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const adminSession = pgTable("admin_session", {
+  id: text().primaryKey().notNull(),
+  userId: text("user_id").notNull().references(() => adminUser.id, { onDelete: "cascade" }),
+  token: text().notNull().unique(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("admin_session_user").on(table.userId)]);
+
+export const adminAccount = pgTable("admin_account", {
+  id: text().primaryKey().notNull(),
+  userId: text("user_id").notNull().references(() => adminUser.id, { onDelete: "cascade" }),
+  providerId: text("provider_id").notNull(),
+  // The GitHub account number.
+  accountId: text("account_id").notNull(),
+  // Tokens are encrypted before they are stored.
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: timestamp("access_token_expires_at", { withTimezone: true }),
+  refreshTokenExpiresAt: timestamp("refresh_token_expires_at", { withTimezone: true }),
+  scope: text(),
+  password: text(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  unique("admin_account_provider_account_unique").on(table.providerId, table.accountId),
+  index("admin_account_user").on(table.userId),
+]);
+
+export const adminVerification = pgTable("admin_verification", {
+  id: text().primaryKey().notNull(),
+  identifier: text().notNull(),
+  value: text().notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("admin_verification_identifier").on(table.identifier)]);
+
+// Who may see what in the admin panel. An empty collection or section means all of them.
+export const adminGrant = pgTable("admin_grant", {
+  id: text().primaryKey().notNull(),
+  subjectType: text("subject_type").$type<"person" | "team" | "everyone">().notNull(),
+  // The GitHub number of the person or team, or "everyone".
+  subjectId: text("subject_id").notNull(),
+  subjectName: text("subject_name").notNull(),
+  role: text().$type<"view" | "download" | "manager" | "owner">().notNull(),
+  collectionId: text("collection_id"),
+  sectionId: text("section_id"),
+  // Phone numbers and gender.
+  sensitive: boolean().default(false).notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  createdBy: text("created_by").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [
+  unique("admin_grant_subject_scope_unique")
+    .on(table.subjectType, table.subjectId, table.collectionId, table.sectionId)
+    .nullsNotDistinct(),
+]);
+
+// Sign-ins, downloads, and access changes. The panel only ever adds rows here.
+export const adminHistory = pgTable("admin_history", {
+  id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  actorId: text("actor_id").notNull(),
+  actorLogin: text("actor_login").notNull(),
+  action: text().notNull(),
+  detail: text().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("admin_history_created").on(table.createdAt)]);

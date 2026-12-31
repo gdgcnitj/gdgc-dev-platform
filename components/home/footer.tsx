@@ -23,6 +23,7 @@ const footerGroups = [
       { label: "Alumni", href: "/alumni" },
       { label: "GDG chapter page", href: socialLinks.chapter },
       { label: "dsc@nitj.ac.in", href: socialLinks.email },
+      { label: "Member sign-in", href: "/admin" },
     ],
   },
 ];
@@ -83,7 +84,9 @@ export function HomeFooter() {
                     {group.links.map((link) => (
                       <li key={link.href}>
                         {link.href.startsWith("/") || link.href.startsWith("#") ? (
-                          <Link href={link.href}>{link.label}</Link>
+                          <Link href={link.href} prefetch={link.href === "/admin" ? false : undefined}>
+                            {link.label}
+                          </Link>
                         ) : (
                           <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
                             {link.label}

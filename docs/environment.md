@@ -13,6 +13,11 @@ Git ignores `.env` and keeps `.env.example` as the shared example.
 | `DATABASE_URL` | App and Drizzle database connection | See `.env.example` |
 | `DATABASE_CA_PATH` | CA certificate for a remote Postgres connection | `/etc/gdgc/rds-ca.pem` on the server |
 | `FORM_HASH_SECRET` | Keys the hashes used for form attempt limits | Generate at least 32 characters |
+| `ADMIN_URL` | Origin of the admin panel. Production can leave it out | `http://localhost:3000` |
+| `ADMIN_AUTH_SECRET` | Signs admin sessions and encrypts stored GitHub tokens | Generate at least 32 characters |
+| `ADMIN_GITHUB_CLIENT_ID` | Client ID of the panel's GitHub App | From the app's settings page |
+| `ADMIN_GITHUB_CLIENT_SECRET` | Client secret of the same app | From the app's settings page |
+| `ADMIN_OWNER_GITHUB_IDS` | GitHub account numbers of the panel's first owners | `123,456` |
 
 The example database password applies only to local development.
 Production reads `/etc/gdgc/env` on the `gdgc-web` instance. That file stays on
