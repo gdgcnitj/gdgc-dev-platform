@@ -79,7 +79,8 @@ seeded from `develop` so the site was up before this workflow existed on
 release does not install it, so change both together.
 
 Pages can only be read by default. nginx refuses every form submission except on the
-pages that have their own block, such as `/events/winterfest-2027/register`. It also
+pages that have their own block, such as `/events/winterfest-2027/register`. The
+[admin panel](admin-panel.md) has one for signing in, signing out, and changing access. It also
 answers 503 for the earlier sign-in, application, and `/forms` pages.
 
 To open another form, copy the WinterFest block and change its path. Keep `location =`,
