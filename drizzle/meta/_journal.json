@@ -57,6 +57,13 @@
       "when": 1798655453974,
       "tag": "0007_domain_event_registration",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798745906711,
+      "tag": "0008_admin_panel",
+      "breakpoints": true
     }
   ]
 }
