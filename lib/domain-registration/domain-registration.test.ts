@@ -49,20 +49,22 @@ const validInput = () => ({
   leaveBlank: "",
 });
 
-test("winterfest-2027 program has all 7 domains excluding Women in Tech and no cap", () => {
+test("winterfest-2027 program has all 5 participating domains and no cap", () => {
   const program = getEventDomainProgram(winterfest);
   assert.ok(program);
-  assert.equal(program.domains.length, 7);
+  assert.equal(program.domains.length, 5);
   assert.equal(program.maxDomains, undefined);
   assert.equal(getEventDomainSession(winterfest, "wit"), undefined);
+  assert.equal(getEventDomainSession(winterfest, "ui"), undefined);
+  assert.equal(getEventDomainSession(winterfest, "creatives"), undefined);
   assert.ok(getEventDomainSession(winterfest, "web"));
-  assert.ok(getEventDomainSession(winterfest, "creatives"));
+  assert.ok(getEventDomainSession(winterfest, "devsecops"));
   assert.ok(
     getRelatedEvents(winterfest).some((other) => other.id === "winterfest"),
   );
 });
 
-test("prepareDomainRegistration normalizes valid input and allows all 7 domains", () => {
+test("prepareDomainRegistration normalizes valid input and allows all 5 domains", () => {
   const allDomains = winterfest2027Program.domains.map((d) => d.id);
   const result = prepareDomainRegistration(winterfest, winterfest2027Program, {
     ...validInput(),
@@ -101,11 +103,13 @@ test("email must be an @nitj.ac.in institute address", () => {
 });
 
 test("rejects excluded domains, empty domains, extra fields, and honeypot", () => {
-  const withWit = prepareDomainRegistration(winterfest, winterfest2027Program, {
-    ...validInput(),
-    domains: ["wit"],
-  });
-  assert.equal(withWit.ok, false);
+  for (const excluded of ["wit", "ui", "creatives"]) {
+    const result = prepareDomainRegistration(winterfest, winterfest2027Program, {
+      ...validInput(),
+      domains: [excluded],
+    });
+    assert.equal(result.ok, false, `Expected "${excluded}" to be rejected`);
+  }
 
   const emptyDomains = prepareDomainRegistration(
     winterfest,
@@ -133,7 +137,7 @@ test("rejects submissions before opening, after closing, and past the deadline",
     const result = prepareDomainRegistration(
       event,
       winterfest2027Program,
-      { ...validInput(), domains: ["ui"] },
+      { ...validInput(), domains: ["web"] },
       now,
     );
     return result.ok ? "ok" : result.code;
@@ -141,7 +145,7 @@ test("rejects submissions before opening, after closing, and past the deadline",
   assert.equal(attempt(withState("open")), "ok");
   assert.equal(attempt(withState("upcoming")), "closed");
   assert.equal(attempt(withState("closed")), "closed");
-  const last = Date.parse("2027-01-31T23:59:59+05:30");
+  const last = Date.parse("2027-01-29T23:59:59+05:30");
   assert.equal(attempt(winterfest, last), "ok");
   assert.equal(attempt(winterfest, last + 1000), "closed");
 });
@@ -155,7 +159,7 @@ test("a finished workshop closes while the others stay open", () => {
       { ...validInput(), domains },
       afterAi,
     );
-  assert.equal(attempt(["web", "ui"]).ok, true);
+  assert.equal(attempt(["web", "devsecops"]).ok, true);
   const closed = attempt(["web", "ai"]);
   assert.ok(!closed.ok);
   assert.equal(closed.code, "invalid");

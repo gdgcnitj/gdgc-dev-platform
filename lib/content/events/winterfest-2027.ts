@@ -9,12 +9,13 @@ export const winterfest2027 = defineEvent({
   kind: "festival",
   categoryLabel: "Workshops & contests",
   summary:
-    "GDGC NITJ's domain-led winter series of hands-on workshops, learning tracks, and friendly competitions across seven club domains.",
+    "GDGC NITJ's domain-led winter series of hands-on workshops, learning tracks, and friendly competitions across five club domains.",
   status: "scheduled",
   visibility: "published",
   color: "green",
   date: {
-    label: "January 2027 (tentative)",
+    label: "3-29 January 2027",
+    timeLabel: "Varies by domain",
   },
   location: {
     mode: "hybrid",
@@ -34,12 +35,12 @@ export const winterfest2027 = defineEvent({
     mode: "internal",
     form: "domain-event",
     state: "open",
-    closesAt: "2027-02-01T00:00:00+05:30",
+    closesAt: "2027-01-30T00:00:00+05:30",
     eligibility: "Open to NIT Jalandhar students across all branches and years.",
   },
   homepage: {
     featured: true,
-    featuredUntil: "2027-02-01T00:00:00+05:30",
+    featuredUntil: "2027-01-30T00:00:00+05:30",
   },
   sections: [
     {
@@ -48,14 +49,14 @@ export const winterfest2027 = defineEvent({
       title: "About WinterFest",
       navLabel: "About",
       paragraphs: [
-        "WinterFest brings every technical and creative domain of GDGC NITJ together for a focused run of practical workshops and competitions.",
+        "WinterFest brings GDGC NITJ's technical domains together for a focused run of practical workshops and competitions.",
         "Pick the domains you want to explore. Each one runs its own sessions, schedule, and challenges.",
       ],
       cards: [
         {
-          title: "Seven domain tracks",
+          title: "Five domain tracks",
           description:
-            "Hands-on workshops and competitions led by Web Development, AI/ML, UI/UX, Competitive Programming, App Development, DevSecOps, and Creatives.",
+            "Hands-on workshops and competitions led by Web Development, AI/ML, Competitive Programming, App Development, and DevSecOps.",
         },
         {
           title: "Register across domains",
@@ -67,46 +68,48 @@ export const winterfest2027 = defineEvent({
     {
       id: "schedule",
       type: "schedule",
-      title: "Tentative schedule",
+      title: "Schedule",
       navLabel: "Schedule",
       items: [
         {
-          time: "3–8 January 2027",
+          time: "3-7 January 2027",
           startsOn: "2027-01-03",
-          endsOn: "2027-01-08",
+          endsOn: "2027-01-07",
           title: "AI / ML",
           description:
             "Online · 3-day hands-on workshop on LLM internals, memory, tool calling, retrieval, custom harnesses, and the MuSiQue benchmark contest.",
         },
         {
-          time: "9–11 January 2027",
-          startsOn: "2027-01-09",
-          endsOn: "2027-01-11",
+          time: "8-9 January 2027",
+          startsOn: "2027-01-08",
+          endsOn: "2027-01-09",
           title: "Competitive Programming",
           description:
-            "Online · Algorithmic problem-solving sessions and a timed coding contest.",
+            "Online · 2-day interactive track covering Codeforces IDE setup, interactive problems, and a Dynamic Programming masterclass.",
         },
         {
-          time: "12–16 January 2027",
-          startsOn: "2027-01-12",
-          endsOn: "2027-01-16",
+          time: "10-12 January 2027",
+          startsOn: "2027-01-10",
+          endsOn: "2027-01-12",
+          title: "DevSecOps",
+          description:
+            "Online · 3-day hands-on track on reverse engineering, binary exploitation with a live game-hacking leaderboard, and DevOps engineering.",
+        },
+        {
+          time: "13-15 January 2027",
+          startsOn: "2027-01-13",
+          endsOn: "2027-01-15",
           title: "App Development",
           description:
-            "Online · 3-day workshop on mobile fundamentals, state management, Git & MVC, and building apps with AI agents, followed by a build challenge.",
+            "Online · 3-day workshop on mobile fundamentals, state management, Git & MVC, and AI-assisted development, followed by a 3-5 day build project.",
         },
         {
-          time: "20–24 January 2027 onwards",
-          startsOn: "2027-01-20",
-          endsOn: "2027-01-24",
+          time: "27-29 January 2027",
+          startsOn: "2027-01-27",
+          endsOn: "2027-01-29",
           title: "Web Development",
           description:
-            "NIT Jalandhar · 4-day Innovation League: a one-day workshop, then three daily build challenges. Top performers earn direct entry to HackMOL 8.0.",
-        },
-        {
-          time: "Dates to be announced",
-          title: "UI / UX, DevSecOps & Creatives",
-          description:
-            "Online · Dates and session plans will be added here soon.",
+            "NIT Jalandhar · 3-day Innovation League: a one-day workshop, then two daily build sessions. Top performers earn direct entry to HackMOL 8.0.",
         },
       ],
     },
