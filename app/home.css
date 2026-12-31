@@ -899,7 +899,23 @@ html:has(.club-home) { scroll-behavior: smooth; }
   font-size: 16px;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
-.club-form-field select { appearance: auto; }
+/* Browsers put their own dropdown arrow against the edge, so every dropdown uses this one. */
+:is(.club-form-field, .challenge-select, .admin-form, .admin-sort) select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 20px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+@media (forced-colors: active) {
+  :is(.club-form-field, .challenge-select, .admin-form, .admin-sort) select:not([multiple]) {
+    appearance: auto;
+    background-image: none;
+  }
+}
 .club-form-field textarea {
   height: auto;
   min-height: 140px;

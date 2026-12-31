@@ -29,7 +29,7 @@ export default async function AdminAccessPage() {
   const manages = (collectionId: string | null, sectionId: string | null) =>
     can(permissions, { collectionId, sectionId, role: "manager" });
   const scopes = [
-    { id: null, title: "All forms, including future ones", sections: departmentCatalog },
+    { id: null, title: "All forms", sections: departmentCatalog },
     ...collections.map(({ collection }) => collection),
   ]
     .map(({ id, title, sections }) => ({

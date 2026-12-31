@@ -151,6 +151,7 @@ export function AccessForm({ owner, sensitive, members, teams, scopes, today }: 
                 </option>
               ))}
             </select>
+            {scope.id === null && <span>Includes forms added later.</span>}
           </label>
           <label>
             Domain
