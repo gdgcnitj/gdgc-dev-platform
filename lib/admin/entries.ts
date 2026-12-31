@@ -16,10 +16,17 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
   month: "short",
   year: "numeric",
 });
+const date = new Intl.DateTimeFormat("en-GB", {
+  ...zone,
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
 const time = new Intl.DateTimeFormat("en-GB", { ...zone, ...minutes, second: "2-digit" });
 const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" });
 
 export const formatDateTime = (value: string | Date) => dateTime.format(new Date(value));
+export const formatDay = (value: Date) => date.format(value);
 export const formatTime = (value: Date) => time.format(value);
 export const indianDay = (value: Date) => day.format(value);
 

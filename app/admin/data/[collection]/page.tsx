@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AccessNotes } from "@/components/admin/access-notes";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { EntriesView } from "@/components/admin/entries-view";
+import { accessNotes } from "@/lib/admin/access-notes";
 import { getCollection } from "@/lib/admin/collections";
 import { entryList } from "@/lib/admin/entries";
 import { requireAdminPage } from "@/lib/admin/guard";
@@ -23,6 +25,19 @@ export default async function AdminCollectionPage({ params }: Props) {
     return collection.sections.filter(({ id }) => allowed(null) || allowed(id));
   };
 
+  // Only what applies to this form.
+  const notes = accessNotes(
+    {
+      owner: permissions.owner,
+      grants: permissions.grants.filter(
+        ({ collectionId, sectionId }) =>
+          (collectionId === null || collectionId === collection.id) &&
+          (sectionId === null || collection.sections.some(({ id }) => id === sectionId)),
+      ),
+    },
+    new Map([[collection.id, collection.title]]),
+  );
+
   return (
     <div className="club-container admin-page">
       <AdminHeader person={person} />
@@ -35,7 +50,9 @@ export default async function AdminCollectionPage({ params }: Props) {
         columns={collection.columns.filter(({ list }) => list)}
         hasDetails={collection.columns.some(({ list }) => !list)}
         initial={await entryList(permissions, collection)}
-      />
+      >
+        <AccessNotes notes={notes} />
+      </EntriesView>
     </div>
   );
 }
