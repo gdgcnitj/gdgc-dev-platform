@@ -7,11 +7,11 @@ export const winterfest2027Program = defineDomainEventProgram({
       id: "web",
       title: "Web Development",
       summary:
-        "A 4-day offline Innovation League at NIT Jalandhar: a hands-on kick-off workshop, then three daily team builds. Top performers earn direct entry to HackMOL 8.0.",
-      dateLabel: "20–24 January 2027 onwards (tentative)",
-      registrationClosesAt: "2027-01-25T00:00:00+05:30",
+        "A 3-day offline Innovation League at NIT Jalandhar: a kick-off workshop, then two daily team build sessions. Top performers earn direct entry to HackMOL 8.0.",
+      dateLabel: "27-29 January 2027",
+      registrationClosesAt: "2027-01-30T00:00:00+05:30",
       venue: "NIT Jalandhar (room to be announced)",
-      format: "4-day workshop & league",
+      format: "3-day workshop & league",
       sections: [
         {
           id: "overview",
@@ -19,7 +19,7 @@ export const winterfest2027Program = defineDomainEventProgram({
           title: "About the Innovation League",
           navLabel: "Overview",
           paragraphs: [
-            "WinterFest Web Development runs as an offline, 4-day Innovation League at NIT Jalandhar. You kick off with a hands-on workshop on Day 1, form mixed-skill teams, and ship a real project each day across three build days.",
+            "WinterFest Web Development runs as an offline, 3-day Innovation League at NIT Jalandhar. You kick off with a hands-on workshop on Day 1, form mixed-skill teams, and ship a real project each day across two build sessions.",
             "Every daily submission is evaluated on a consistent scorecard to update the league leaderboard, and top performers earn direct entry to HackMOL 8.0.",
           ],
           cards: [
@@ -31,14 +31,14 @@ export const winterfest2027Program = defineDomainEventProgram({
             {
               title: "Direct entry to HackMOL 8.0",
               description:
-                "Consistent performance across the three build days earns top performers direct entry to NIT Jalandhar's flagship hackathon, HackMOL 8.0.",
+                "Consistent performance across the two build sessions earns top performers direct entry to NIT Jalandhar's flagship hackathon, HackMOL 8.0.",
             },
           ],
         },
         {
           id: "schedule",
           type: "schedule",
-          title: "4-day format",
+          title: "3-day format",
           navLabel: "Schedule",
           items: [
             {
@@ -48,10 +48,10 @@ export const winterfest2027Program = defineDomainEventProgram({
                 "Interactive mentor-led session covering tools, architecture, and problem-solving workflow, followed by forming balanced teams.",
             },
             {
-              time: "Days 2–4",
-              title: "Three daily build challenges",
+              time: "Days 2-3",
+              title: "Two daily build sessions",
               description:
-                "One fresh project brief revealed each day. Teams build, test, and submit daily for evaluation, leaderboard points, and occasional wildcard bonus tasks, wrapping up with final scores on Day 4.",
+                "One fresh project brief revealed each day. Teams build, test, and submit daily for evaluation, leaderboard points, and occasional wildcard bonus tasks, wrapping up with final scores on Day 3.",
             },
           ],
         },
@@ -83,8 +83,8 @@ export const winterfest2027Program = defineDomainEventProgram({
       title: "AI / ML",
       summary:
         "A 3-day hands-on workshop on LLM internals, memory, tool calling, and retrieval, ending with a contest to build the best multi-hop retrieval harness.",
-      dateLabel: "3–8 January 2027 (tentative)",
-      registrationClosesAt: "2027-01-09T00:00:00+05:30",
+      dateLabel: "3-7 January 2027",
+      registrationClosesAt: "2027-01-08T00:00:00+05:30",
       venue: "Online",
       format: "3-day workshop & contest",
       sections: [
@@ -157,73 +157,54 @@ export const winterfest2027Program = defineDomainEventProgram({
       ],
     },
     {
-      id: "ui",
-      title: "UI / UX",
-      summary:
-        "Design workshops and critique rounds focused on visual hierarchy, interaction design, and prototyping clean interfaces.",
-      dateLabel: "To be announced",
-      venue: "Online",
-      format: "Workshop & design challenge",
-      sections: [
-        {
-          id: "overview",
-          type: "story",
-          title: "About this track",
-          navLabel: "Overview",
-          paragraphs: [
-            "Learn practical interface and product design workflows with the UI/UX team, from wireframing to interactive prototypes.",
-            "Exact session topics and timings will be announced soon.",
-          ],
-        },
-        {
-          id: "schedule",
-          type: "schedule",
-          hidden: true, // Show this section once it has real sessions.
-          title: "Schedule & sessions",
-          navLabel: "Schedule",
-          items: [
-            {
-              time: "To be announced",
-              title: "Session details coming soon",
-              description:
-                "Dates, timings, and session breakdown will be published here once finalized.",
-            },
-          ],
-        },
-      ],
-    },
-    {
       id: "cp",
       title: "Competitive Programming",
       summary:
-        "Algorithmic problem-solving sessions and a timed coding contest to sharpen data structures, math, and implementation speed.",
-      dateLabel: "9–11 January 2027 (tentative)",
-      registrationClosesAt: "2027-01-12T00:00:00+05:30",
+        "A 2-day interactive track covering Codeforces IDE setup, interactive problems, dynamic programming fundamentals, and a Dynamic Programming masterclass.",
+      dateLabel: "8-9 January 2027",
+      registrationClosesAt: "2027-01-10T00:00:00+05:30",
       venue: "Online",
-      format: "Session & coding contest",
+      format: "2-day workshop & masterclass",
       sections: [
         {
           id: "overview",
           type: "story",
-          title: "About this track",
+          title: "About WinterFest CP",
           navLabel: "Overview",
           paragraphs: [
-            "Build stronger algorithmic thinking with the Competitive Programming team through guided problem discussions and a live contest.",
-            "Exact session topics and timings will be announced soon.",
+            "A focused 2-day track led by the Competitive Programming team to help you get set up for contests and build strong Dynamic Programming fundamentals.",
+            "Day 1 covers practical Codeforces workflow, interactive problems, and introductory DP concepts, leading into a full Dynamic Programming masterclass on Day 2.",
+          ],
+          cards: [
+            {
+              title: "Setup & interactive problems",
+              description:
+                "Get your IDE ready for Codeforces, learn how interactive problems work, and build the base concepts for Dynamic Programming.",
+            },
+            {
+              title: "Dynamic Programming masterclass",
+              description:
+                "Dedicated Day 2 deep-dive covering core DP patterns, state formulation, transitions, and problem-solving techniques.",
+            },
           ],
         },
         {
           id: "schedule",
           type: "schedule",
-          hidden: true, // Show this section once it has real sessions.
-          title: "Schedule & sessions",
+          title: "2-day workshop plan",
           navLabel: "Schedule",
           items: [
             {
-              time: "To be announced",
-              title: "Session details coming soon",
+              time: "Day 1",
+              title: "IDE setup, interactive problems & DP preliminaries",
               description:
-                "Dates, timings, and session breakdown will be published here once finalized.",
+                "Interactive session covering basic IDE setup for Codeforces, approaching interactive problems, and preliminary concepts for Dynamic Programming.",
+            },
+            {
+              time: "Day 2",
+              title: "Masterclass on Dynamic Programming",
+              description:
+                "A focused masterclass exploring Dynamic Programming patterns, state design, transitions, and contest problem-solving strategies.",
             },
           ],
         },
@@ -233,11 +214,11 @@ export const winterfest2027Program = defineDomainEventProgram({
       id: "mobile",
       title: "App Development",
       summary:
-        "A 3-day hands-on workshop on mobile fundamentals, state management, Git, MVC, and building with AI agents, followed by a 3–5 day app build challenge.",
-      dateLabel: "12–16 January 2027 (tentative)",
-      registrationClosesAt: "2027-01-17T00:00:00+05:30",
+        "A 3-day hands-on workshop on mobile fundamentals, state management, Git & MVC, and AI-assisted development, followed by a 3-5 day build project.",
+      dateLabel: "13-15 January 2027",
+      registrationClosesAt: "2027-01-16T00:00:00+05:30",
       venue: "Online",
-      format: "3-day workshop & build challenge",
+      format: "3-day workshop & build project",
       sections: [
         {
           id: "overview",
@@ -245,19 +226,19 @@ export const winterfest2027Program = defineDomainEventProgram({
           title: "About WinterFest App Dev",
           navLabel: "Overview",
           paragraphs: [
-            "A practical 3-day workshop led by the App Development team. We cover mobile fundamentals, state management, Git/GitHub workflows, and MVC architecture before showing how to leverage AI agents as an engineering tool, not a crutch, to ship clean mobile apps.",
-            "Participants also shape the live Day 3 build: at the end of Day 2, everyone can pitch an app idea, and the community votes on the concept we build together the next day.",
+            "A structured, 3-day hands-on workshop led by the App Development team covering mobile fundamentals, state management, Git/GitHub, MVC architecture, and responsible AI-assisted development.",
+            "Participants also help shape Day 3: at the end of Day 2, everyone can submit an app idea via a 2-3 hour Google Form, the top three go to a poll, and the winning idea is built live on Day 3.",
           ],
           cards: [
             {
-              title: "AI as a tool, not a shortcut",
+              title: "Foundations & AI-assisted workflow",
               description:
-                "Build solid foundations first, then learn a structured, architecture-first workflow for working with AI agents without losing code quality.",
+                "Learn mobile UI, state management, Git, and MVC first, then see how to turn ideas into architecture plans and work responsibly with AI agents.",
             },
             {
-              title: "Ship your own app",
+              title: "Final project & recognition",
               description:
-                "Take 3–5 days after the workshop to build your own mobile app, earn a participation certificate, and compete for a featured spotlight.",
+                "Take 3-5 days (to be finalised) to build an original mobile app. Participation certificates go to all valid submissions, with special recognition proposed for the best project.",
             },
           ],
         },
@@ -269,32 +250,32 @@ export const winterfest2027Program = defineDomainEventProgram({
           items: [
             {
               time: "Day 1",
-              title: "App dev fundamentals & state management",
+              title: "Fundamentals of Mobile Application Development",
               description:
-                "Core building blocks of mobile development, what state management is, why it matters, and how to organize UI state cleanly.",
+                "Native and cross-platform approaches, development environment and project structure, UI building blocks (components, layouts, and navigation), and state management (definition, importance, common approaches, local state, and shared app-wide state).",
             },
             {
               time: "Day 2",
-              title: "Git, GitHub, MVC & idea poll",
+              title: "Version Control, Application Architecture & Idea Poll",
               description:
-                "Version control essentials with Git and GitHub, structuring apps with MVC, followed by a 2–3 hour idea submission window and a participant poll to pick the top app idea for Day 3.",
+                "Version control essentials, Git (repositories, commits, branches, merging), GitHub (remotes, push/pull, pull requests, README files), and structuring mobile apps with Model-View-Controller (MVC). Activity: submit app ideas via a 2-3 hour Google Form; the top three go to a poll and the winning idea is built live on Day 3.",
             },
             {
               time: "Day 3",
-              title: "Building the winning idea with AI agents",
+              title: "AI-Assisted Mobile Application Development",
               description:
-                "Live walkthrough of building the poll-winning mobile app using AI agents, focusing on disciplined engineering practices rather than unguided code generation.",
+                "AI as a development tool (capabilities, limitations, and responsible use), turning an idea into requirements, features, and an architecture plan, effective prompting with AI agents, live step-by-step development of the poll-winning app, and reviewing, testing, and debugging AI-generated code.",
             },
           ],
         },
         {
           id: "challenge",
           type: "story",
-          title: "Build challenge & recognition",
-          navLabel: "Challenge",
+          title: "Final project & recognition",
+          navLabel: "Final project",
           paragraphs: [
-            "After Day 3, you have 3–5 days to build and submit your own mobile application applying the architecture and workflow from the workshop.",
-            "All participants with a complete submission receive a participation certificate, and the standout project will be recognized and featured by GDGC NITJ.",
+            "Duration: 3-5 days (to be finalised). Design and build an original mobile application applying the architecture and workflow covered during the workshop.",
+            "Participation certificates are awarded to all participants who submit the required items, with special recognition proposed for the best project.",
           ],
         },
         {
@@ -304,9 +285,9 @@ export const winterfest2027Program = defineDomainEventProgram({
           navLabel: "Submission",
           style: "bullets",
           items: [
-            "Your app idea and a short overview of what it does.",
-            "A GitHub repository link with your application source code.",
-            "A short demo video showcasing your working mobile app.",
+            "App idea and a brief overview of what it solves.",
+            "GitHub repository containing your application source code.",
+            "A short demo video showcasing your working mobile application.",
           ],
         },
       ],
@@ -316,7 +297,8 @@ export const winterfest2027Program = defineDomainEventProgram({
       title: "DevSecOps",
       summary:
         "A 3-day hands-on track on reverse engineering, binary exploitation with a live game-hacking leaderboard, and practical DevOps engineering.",
-      dateLabel: "To be announced",
+      dateLabel: "10-12 January 2027",
+      registrationClosesAt: "2027-01-13T00:00:00+05:30",
       venue: "Online",
       format: "3-day workshop & challenge",
       sections: [
@@ -365,42 +347,6 @@ export const winterfest2027Program = defineDomainEventProgram({
               title: "DevOps hands-on session (topic to be announced)",
               description:
                 "Practical DevOps session covering either Git internals and building a lightweight version control system, or Docker, CI/CD, and a live deployment walkthrough.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "creatives",
-      title: "Creatives",
-      summary:
-        "Sessions and creative sprints exploring visual storytelling, brand design, motion graphics, and digital content creation.",
-      dateLabel: "To be announced",
-      venue: "Online",
-      format: "Workshop & creative sprint",
-      sections: [
-        {
-          id: "overview",
-          type: "story",
-          title: "About this track",
-          navLabel: "Overview",
-          paragraphs: [
-            "Explore visual storytelling and creative direction with the Creatives team through practical demonstrations and hands-on prompts.",
-            "Exact session topics and timings will be announced soon.",
-          ],
-        },
-        {
-          id: "schedule",
-          type: "schedule",
-          hidden: true, // Show this section once it has real sessions.
-          title: "Schedule & sessions",
-          navLabel: "Schedule",
-          items: [
-            {
-              time: "To be announced",
-              title: "Session details coming soon",
-              description:
-                "Dates, timings, and session breakdown will be published here once finalized.",
             },
           ],
         },
