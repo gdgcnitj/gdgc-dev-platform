@@ -1,6 +1,6 @@
 import { adminOrganization } from "./config";
 
-export type Membership = "member" | "not-member" | "unknown";
+export type Membership = "member" | "not-member" | "not-installed" | "unknown";
 
 function githubGet(path: string, token: string) {
   return fetch(`https://api.github.com${path}`, {
@@ -37,6 +37,10 @@ export async function getMembership(token: string): Promise<Membership> {
       token,
     );
     if (response.status === 401 || response.status === 404) return "not-member";
+    // GitHub refuses with 403 when the app is not installed on the organization or lacks
+    // the Members permission. It also uses 403 for its rate limit.
+    if (response.status === 403 && response.headers.get("x-ratelimit-remaining") !== "0")
+      return "not-installed";
     if (!response.ok) return "unknown";
     const { state } = (await response.json()) as { state?: unknown };
     return state === "active" ? "member" : "not-member";

@@ -57,15 +57,19 @@ An organization owner does this once. Open the
 | --- | --- |
 | Name | GDGC NITJ Admin |
 | Homepage URL | `https://gdgc.hackmol.com` |
-| Callback URL | `https://gdgc.hackmol.com/admin/auth/callback/github` |
+| Callback URL, also shown as Redirect URI | `https://gdgc.hackmol.com/admin/auth/callback/github` |
 | Expire user authorization tokens | On |
 | Webhook, Active | Off |
 | Organization permissions, Members | Read-only |
 | Every other permission | No access |
 | Where can this app be installed | Only on this account |
 
-After creating it, choose **Install App** and install it on `gdgcnitj`. Then choose
-**Generate a new client secret** on the app's page. GitHub shows the secret once.
+Then finish these two steps in the left menu of the app's page:
+
+1. Choose **Install App** and install it on `gdgcnitj`. Creating the app does not install it.
+   Without this step, nobody can sign in, and the sign-in page says so.
+2. Choose **Credentials** and create a client secret. GitHub shows it once. The panel does
+   not use a private key, which is the `.pem` file that GitHub downloads.
 
 For local work, register a second app with the callback
 `http://localhost:3000/admin/auth/callback/github`. Do not use the live secret on a laptop.

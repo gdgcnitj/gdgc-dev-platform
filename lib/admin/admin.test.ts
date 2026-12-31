@@ -49,7 +49,12 @@ test("only an active membership counts, and an unclear answer is never a yes", a
     answer(status);
     assert.equal(await getMembership("t"), "not-member");
   }
-  for (const status of [403, 429, 500]) {
+  answer(403, { state: "active" });
+  assert.equal(await getMembership("t"), "not-installed");
+  globalThis.fetch = async () =>
+    new Response(null, { status: 403, headers: { "x-ratelimit-remaining": "0" } });
+  assert.equal(await getMembership("t"), "unknown");
+  for (const status of [429, 500]) {
     answer(status, { state: "active" });
     assert.equal(await getMembership("t"), "unknown");
   }

@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { APIError } from "better-auth/api";
 import type { GithubProfile } from "better-auth/social-providers";
 import { eq } from "drizzle-orm";
 import {
@@ -12,6 +13,11 @@ import {
 import { readAdminConfig, type AdminConfig } from "./config";
 import { getGithubProfile, getMembership } from "./github";
 import { recordHistory } from "./history";
+
+/** Ends a sign-in before anything about the person is stored, and says why. */
+function refuse(error: "github" | "not-installed" | "not-member"): never {
+  throw new APIError("FOUND", undefined, { location: `/admin/sign-in?error=${error}` });
+}
 
 function createAuth(config: AdminConfig) {
   return betterAuth({
@@ -37,12 +43,13 @@ function createAuth(config: AdminConfig) {
         // A GitHub App has fixed permissions and ignores scopes.
         disableDefaultScope: true,
         overrideUserInfoOnSignIn: true,
-        // Returning null ends the sign-in before anything about the person is stored.
         async getUserInfo({ accessToken }) {
           if (!accessToken) return null;
           const profile = await getGithubProfile(accessToken);
-          if (!profile) return null;
-          if ((await getMembership(accessToken)) !== "member") return null;
+          if (!profile) return refuse("github");
+          const membership = await getMembership(accessToken);
+          if (membership !== "member")
+            return refuse(membership === "unknown" ? "github" : membership);
           return {
             user: {
               name: profile.login,

@@ -123,12 +123,21 @@ test(
       assert.ok(getAdminAuth());
       assert.deepEqual(await access(""), { ok: false, reason: "signed-out" });
 
-      // Someone who has not accepted an invitation is refused, and nothing is stored.
-      membership = () => Response.json({ state: "pending" });
-      const pending = await signIn("owner");
-      assert.match(pending.response.headers.get("location")!, /\/admin\/sign-in\?error=/);
-      assert.ok(!cookiesFrom(pending.response).includes("session_token"));
-      assert.equal((await db.select().from(adminUser)).length, 0);
+      // Anyone who is not confirmed as a member is told why, and nothing is stored.
+      for (const [reason, answer] of [
+        ["not-member", () => Response.json({ state: "pending" })],
+        ["not-member", () => new Response(null, { status: 404 })],
+        ["not-installed", () => new Response(null, { status: 403 })],
+        ["github", () => new Response(null, { status: 503 })],
+      ] as const) {
+        membership = answer;
+        const { response } = await signIn("owner");
+        assert.equal(response.status, 302);
+        assert.equal(response.headers.get("location"), `/admin/sign-in?error=${reason}`);
+        assert.ok(!cookiesFrom(response).includes("session_token"));
+        assert.equal((await db.select().from(adminUser)).length, 0);
+        assert.equal((await db.select().from(adminAccount)).length, 0);
+      }
 
       membership = () => Response.json({ state: "active" });
       const owner = await signIn("owner");
