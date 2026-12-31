@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Download, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { EntryList } from "@/lib/admin/entries";
@@ -20,6 +20,8 @@ type Props = {
   columns: Column[];
   hasDetails: boolean;
   initial: EntryList;
+  /** Shown under the heading. */
+  children?: ReactNode;
 };
 type Field = { label: string; kind?: Column["kind"]; value: string };
 type Details =
@@ -37,6 +39,7 @@ export function EntriesView({
   columns,
   hasDetails,
   initial,
+  children,
 }: Props) {
   const [list, setList] = useState(initial);
   const [status, setStatus] = useState<"live" | "retrying" | "ended">("live");
@@ -163,6 +166,7 @@ export function EntriesView({
           </Button>
         )}
       </div>
+      {children}
 
       <div className="admin-tools">
         <label className="club-alumni-search">

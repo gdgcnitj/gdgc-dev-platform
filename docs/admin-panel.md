@@ -13,7 +13,8 @@ can. Anyone else is turned away before anything about them is stored. The panel 
 membership and teams again every five minutes. If GitHub does not answer, it stays closed.
 A session lasts eight hours.
 
-A new member sees totals only. Everything else is given on **People and access**.
+A new member sees totals only. Everything else is given on **People and access**. The
+overview and each form tell people what they were given, and by whom.
 
 ## Roles
 

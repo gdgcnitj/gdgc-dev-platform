@@ -301,6 +301,9 @@ test(
 
       // The lead manages AI everywhere. Phone and gender stay hidden.
       assert.deepEqual(await give(boss, { subject: "@Lead", role: "manager", sectionId: "ai" }), { ok: true });
+      const [held] = (await lead()).permissions.grants;
+      assert.equal(held.createdBy, "owner");
+      assert.equal(held.subjectType, "person");
       const seen = await read(lead);
       assert.deepEqual(seen.map(({ sections }) => sections), [["ai"]]);
       assert.match(seen[0].values.answers, /Why AI\?\nBecause/);
@@ -338,6 +341,12 @@ test(
       );
       assert.equal((await read(junior, inductions, "download")).length, 1);
       assert.equal((await read(namesake)).length, 0);
+      // People see only their own access, and who gave it.
+      assert.deepEqual(
+        (await junior()).permissions.grants.map(({ subjectName, createdBy }) => [subjectName, createdBy]),
+        [["AI/ML", "lead"]],
+      );
+      assert.deepEqual((await namesake()).permissions.grants, []);
       juniorTeams = [];
       t.mock.timers.enable({ apis: ["Date"], now: Date.now() + 6 * 60 * 1000 });
       assert.equal((await read(junior)).length, 0);

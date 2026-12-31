@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { readAdminConfig } from "./config";
+import { accessNotes } from "./access-notes";
 import { entriesCsv, groupEntries } from "./entries";
 import { getGithubProfile, getMembership, getOwnTeams, listMembers } from "./github";
 import {
@@ -11,6 +12,7 @@ import {
   type Column,
   type Entry,
   type Grant,
+  type HeldGrant,
 } from "./permissions";
 import { selectEntries } from "./select-entries";
 
@@ -121,6 +123,54 @@ test("a grant covers its own scope and role, and nothing wider", () => {
   assert.equal(can(split, { ...request, sensitive: true }), true);
   assert.equal(can(split, { ...request, role: "download" }), true);
   assert.equal(can(split, { ...request, role: "download", sensitive: true }), false);
+});
+
+test("people are told what they were given, and by whom", () => {
+  const titles = new Map([["winterfest-2027", "WinterFest 2027"]]);
+  const say = (changes: Partial<HeldGrant>, owner = false) =>
+    accessNotes(
+      {
+        owner,
+        grants: [
+          {
+            ...grant(),
+            id: "1",
+            subjectType: "person",
+            subjectName: "junior",
+            createdBy: "RishiAhuja",
+            expiresAt: null,
+            ...changes,
+          },
+        ],
+      },
+      titles,
+    ).map(({ who, thing, by, detail }) => `${who} ${thing} by ${by}. ${detail}`)[0];
+
+  assert.equal(
+    say({ collectionId: "winterfest-2027", sectionId: "ai" }),
+    "You've been granted access to AI entries in WinterFest 2027 by RishiAhuja. You can view entries.",
+  );
+  assert.equal(
+    say({
+      role: "download",
+      sensitive: true,
+      collectionId: "winterfest-2027",
+      expiresAt: new Date("2027-01-30T23:59:59+05:30"),
+    }),
+    "You've been granted access to WinterFest 2027 by RishiAhuja. You can view and download entries. This includes phone numbers and gender. This access ends after 30 Jan 2027.",
+  );
+  assert.equal(
+    say({ role: "manager", subjectType: "team", subjectName: "AI/ML", sectionId: "ai" }),
+    "Your AI/ML team has been granted access to AI entries in all forms by RishiAhuja. You can view and download entries, and give others access to them.",
+  );
+  assert.match(say({ subjectType: "everyone" }), /^All members have been granted access to all forms by /);
+  // A form that was removed later still has a line.
+  assert.match(say({ collectionId: "gone" }), /access to gone by /);
+  assert.equal(
+    say({ role: "owner" }, true),
+    "You've been made an owner by RishiAhuja. You can see and change everything here.",
+  );
+  assert.equal(say({}, true), undefined);
 });
 
 test("managers pass on only viewing and downloading, inside their scope", () => {
