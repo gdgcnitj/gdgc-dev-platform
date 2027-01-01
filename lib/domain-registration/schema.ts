@@ -8,6 +8,8 @@ const copy = z.string().trim().min(1);
 
 export const domainSessionSchema = z.object({
   id: z.enum(departmentIds),
+  // Optional co-hosting domain when two domains run one combined workshop.
+  coHostId: z.enum(departmentIds).optional(),
   title: copy,
   summary: copy,
   dateLabel: copy.default("To be announced"),

@@ -70,7 +70,15 @@ export default async function DomainSessionPage({ params }: Props) {
   if (!event || !program || !session) notFound();
 
   const identity = getDepartment(session.id)!;
-  const lead = departments.find((item) => item.id === session.id);
+  const leadIds = [
+    session.id,
+    ...(session.coHostId && session.coHostId !== session.id
+      ? [session.coHostId]
+      : []),
+  ];
+  const leads = leadIds
+    .map((leadId) => departments.find((item) => item.id === leadId))
+    .filter((item) => item !== undefined);
   const registrationOpen = canRegister(event) && domainOpen(session);
   const registrationNote = registrationOpen
     ? undefined
@@ -81,20 +89,18 @@ export default async function DomainSessionPage({ params }: Props) {
 
   const sections: EventSection[] = [
     ...session.sections.filter((section) => !section.hidden),
-    ...(lead
+    ...(leads.length > 0
       ? [
           {
             id: "lead",
             type: "speakers" as const,
-            title: "Domain lead",
-            navLabel: "Lead",
-            people: [
-              {
-                name: lead.lead,
-                role: `${session.title} lead`,
-                ...(lead.image ? { image: lead.image } : {}),
-              },
-            ],
+            title: leads.length > 1 ? "Domain leads" : "Domain lead",
+            navLabel: leads.length > 1 ? "Leads" : "Lead",
+            people: leads.map((lead) => ({
+              name: lead.lead,
+              role: `${getDepartment(lead.id)?.inductionTitle ?? lead.title} lead`,
+              ...(lead.image ? { image: lead.image } : {}),
+            })),
           },
         ]
       : []),
