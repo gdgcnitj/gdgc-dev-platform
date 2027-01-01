@@ -293,6 +293,76 @@ export const winterfest2027Program = defineDomainEventProgram({
       ],
     },
     {
+      id: "ui",
+      coHostId: "creatives",
+      title: "UI / UX & Creatives",
+      summary:
+        "A 2-day workshop with UI/UX and Creatives covering design fundamentals across mediums and hands-on Figma, from Auto Layout to prototyping.",
+      dateLabel: "25-26 January 2027",
+      registrationClosesAt: "2027-01-27T00:00:00+05:30",
+      venue: "Online",
+      format: "2-day workshop",
+      sections: [
+        {
+          id: "overview",
+          type: "story",
+          title: "About WinterFest UI / UX & Creatives",
+          navLabel: "Overview",
+          paragraphs: [
+            "A combined 2-day workshop hosted by the UI/UX and Creatives teams. Day 1 builds strong fundamentals across visual and product design disciplines, and Day 2 dives into practical Figma workflows.",
+            "Whether you are starting from scratch or refining your design process, you will walk away with a clear mental model of modern design and how to build clean, scalable interfaces in Figma.",
+          ],
+          cards: [
+            {
+              title: "Design foundations",
+              description:
+                "Understand how visual identity, layout, typography, and storytelling work across branding, digital, print, web, product, and motion.",
+            },
+            {
+              title: "Hands-on Figma",
+              description:
+                "Move beyond basics with Auto Layout, reusable components, styles and variables, Smart Animate prototyping, and Dev Mode handoff.",
+            },
+          ],
+        },
+        {
+          id: "schedule",
+          type: "schedule",
+          title: "2-day workshop plan",
+          navLabel: "Schedule",
+          items: [
+            {
+              time: "Day 1",
+              title: "Basics of Design",
+              description:
+                "A guided tour of core design disciplines: branding and visual identity, print and packaging, digital graphics, web and product design, illustration, motion, environmental graphics, and campaign visuals.",
+            },
+            {
+              time: "Day 2",
+              title: "Advanced Figma",
+              description:
+                "Practical Figma workflows covering foundations and wireframing, responsive UI and accessibility checks, Auto Layout, components and variants, styles and variables, interactive prototyping, design systems, and Dev Mode handoff.",
+            },
+          ],
+        },
+        {
+          id: "topics",
+          type: "list",
+          title: "Key topics covered",
+          navLabel: "Topics",
+          style: "bullets",
+          items: [
+            "Day 1 (Identity & media): Branding, logos, color, typography, print layouts, and packaging.",
+            "Day 1 (Digital & product): Social media graphics, presentations, websites, dashboards, wireframes, prototypes, and user flows.",
+            "Day 1 (Storytelling & space): Illustration, icons, motion graphics, signage, displays, and coordinated event campaigns.",
+            "Day 2 (Structure & layout): Frames, constraints, grids, low-fidelity wireframes, responsive design, and nested Auto Layout.",
+            "Day 2 (Systems & theming): Components, variants, properties, reusable libraries, color and type styles, variables, modes, and design tokens.",
+            "Day 2 (Prototype & ship): Interactive flows, overlays, Smart Animate, contrast and accessibility checks, branching, Dev Mode handoff, and clean file organization.",
+          ],
+        },
+      ],
+    },
+    {
       id: "devsecops",
       title: "DevSecOps",
       summary:
@@ -309,18 +379,18 @@ export const winterfest2027Program = defineDomainEventProgram({
           navLabel: "Overview",
           paragraphs: [
             "A 3-day hands-on track led by the DevSecOps team, combining low-level security fundamentals with practical DevOps workflows.",
-            "You start by learning how programs behave in memory and how binaries are analyzed and exploited, put those skills into practice in a live leaderboard challenge on Day 2, and wrap up with a practical DevOps session on Day 3.",
+            "You start by learning how programs behave in memory and how binaries are analyzed and exploited, put those skills into practice in a live 2D game-hacking contest on Day 2, and wrap up with Git internals, Docker basics, and an AI-assisted VCS build on Day 3.",
           ],
           cards: [
             {
-              title: "Reverse engineering & binary exploitation",
+              title: "Cybersecurity (Days 1-2)",
               description:
-                "Explore memory layouts, registers, debuggers, and static and dynamic analysis, backed by a live game exploitation demo.",
+                "Games are just binaries, so reverse engineer them. Learn the fundamentals of memory, debuggers, and static/dynamic analysis, then apply them in a live 2D game-hacking contest to climb the leaderboard.",
             },
             {
-              title: "Live challenge & DevOps session",
+              title: "DevOps (Day 3)",
               description:
-                "Exploit a custom game binary on a live leaderboard on Day 2, followed by a hands-on DevOps engineering session on Day 3.",
+                "Stop using Git like magic and build your own. Learn Git internals and a quick primer on Docker essentials, then wrap up by building your own version control system with AI assistance.",
             },
           ],
         },
@@ -338,15 +408,15 @@ export const winterfest2027Program = defineDomainEventProgram({
             },
             {
               time: "Day 2",
-              title: "Hands-on game exploitation challenge",
+              title: "2D game hacking contest",
               description:
-                "Apply Day 1 techniques to analyze and exploit a custom game binary in a competitive challenge tracked on a live leaderboard.",
+                "Put your reverse engineering and exploitation skills to work on a provided 2D game: hacking levels, manipulating state, and unlocking progression to climb past other participants on a live leaderboard.",
             },
             {
               time: "Day 3",
-              title: "DevOps hands-on session (topic to be announced)",
+              title: "Git internals, Docker basics & AI-assisted VCS build",
               description:
-                "Practical DevOps session covering either Git internals and building a lightweight version control system, or Docker, CI/CD, and a live deployment walkthrough.",
+                "Understand how Git actually works under the hood, get a quick primer on Docker essentials (containers vs. VMs, core CLI commands, and image/Compose basics), and finish with the main build: creating your own version control system with AI assistance.",
             },
           ],
         },

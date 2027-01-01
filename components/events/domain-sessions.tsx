@@ -68,7 +68,15 @@ export function DomainSessions({
       <div className="induction-department-grid">
         {program.domains.map((session, index) => {
           const identity = getDepartment(session.id)!;
-          const profile = departments.find((item) => item.id === session.id);
+          const leadIds = [
+            session.id,
+            ...(session.coHostId && session.coHostId !== session.id
+              ? [session.coHostId]
+              : []),
+          ];
+          const profiles = leadIds
+            .map((id) => departments.find((item) => item.id === id))
+            .filter((item) => item !== undefined);
           return (
             <article
               className="induction-department"
@@ -94,23 +102,33 @@ export function DomainSessions({
                   {session.venue}
                 </span>
               </div>
-              {profile && (
+              {profiles.length > 0 && (
                 <p className="induction-lead">
-                  {profile.image ? (
-                    <Image
-                      src={profile.image}
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="induction-lead-photo"
-                    />
-                  ) : (
-                    <span className="induction-lead-photo" aria-hidden="true">
-                      {profile.initials}
-                    </span>
+                  {profiles.map((profile) =>
+                    profile.image ? (
+                      <Image
+                        key={profile.id}
+                        src={profile.image}
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="induction-lead-photo"
+                      />
+                    ) : (
+                      <span
+                        key={profile.id}
+                        className="induction-lead-photo"
+                        aria-hidden="true"
+                      >
+                        {profile.initials}
+                      </span>
+                    ),
                   )}
                   <span>
-                    Led by <strong>{profile.lead}</strong>
+                    Led by{" "}
+                    <strong>
+                      {profiles.map((profile) => profile.lead).join(" & ")}
+                    </strong>
                   </span>
                 </p>
               )}

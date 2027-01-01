@@ -9,7 +9,7 @@ export const winterfest2027 = defineEvent({
   kind: "festival",
   categoryLabel: "Workshops & contests",
   summary:
-    "GDGC NITJ's domain-led winter series of hands-on workshops, learning tracks, and friendly competitions across five club domains.",
+    "GDGC NITJ's domain-led winter series of hands-on workshops and competitions across six tracks led by seven club domains.",
   status: "scheduled",
   visibility: "published",
   color: "green",
@@ -54,9 +54,9 @@ export const winterfest2027 = defineEvent({
       ],
       cards: [
         {
-          title: "Five domain tracks",
+          title: "Six workshop tracks",
           description:
-            "Hands-on workshops and competitions led by Web Development, AI/ML, Competitive Programming, App Development, and DevSecOps.",
+            "Hands-on workshops and competitions across Web Development, AI/ML, Competitive Programming, App Development, DevSecOps, and a combined UI/UX & Creatives track.",
         },
         {
           title: "Register across domains",
@@ -93,7 +93,7 @@ export const winterfest2027 = defineEvent({
           endsOn: "2027-01-12",
           title: "DevSecOps",
           description:
-            "Online · 3-day hands-on track on reverse engineering, binary exploitation with a live game-hacking leaderboard, and DevOps engineering.",
+            "Online · 3-day hands-on track on reverse engineering, a live 2D game-hacking contest, Git internals, Docker basics, and an AI-assisted VCS build.",
         },
         {
           time: "13-15 January 2027",
@@ -102,6 +102,14 @@ export const winterfest2027 = defineEvent({
           title: "App Development",
           description:
             "Online · 3-day workshop on mobile fundamentals, state management, Git & MVC, and AI-assisted development, followed by a 3-5 day build project.",
+        },
+        {
+          time: "25-26 January 2027",
+          startsOn: "2027-01-25",
+          endsOn: "2027-01-26",
+          title: "UI / UX & Creatives",
+          description:
+            "Online · Combined 2-day workshop covering Basics of Design and Advanced Figma workflows.",
         },
         {
           time: "27-29 January 2027",

@@ -49,14 +49,14 @@ const validInput = () => ({
   leaveBlank: "",
 });
 
-test("winterfest-2027 program has all 5 participating domains and no cap", () => {
+test("winterfest-2027 program has all 6 participating tracks and no cap", () => {
   const program = getEventDomainProgram(winterfest);
   assert.ok(program);
-  assert.equal(program.domains.length, 5);
+  assert.equal(program.domains.length, 6);
   assert.equal(program.maxDomains, undefined);
   assert.equal(getEventDomainSession(winterfest, "wit"), undefined);
-  assert.equal(getEventDomainSession(winterfest, "ui"), undefined);
   assert.equal(getEventDomainSession(winterfest, "creatives"), undefined);
+  assert.equal(getEventDomainSession(winterfest, "ui")?.coHostId, "creatives");
   assert.ok(getEventDomainSession(winterfest, "web"));
   assert.ok(getEventDomainSession(winterfest, "devsecops"));
   assert.ok(
@@ -64,7 +64,7 @@ test("winterfest-2027 program has all 5 participating domains and no cap", () =>
   );
 });
 
-test("prepareDomainRegistration normalizes valid input and allows all 5 domains", () => {
+test("prepareDomainRegistration normalizes valid input and allows all 6 tracks", () => {
   const allDomains = winterfest2027Program.domains.map((d) => d.id);
   const result = prepareDomainRegistration(winterfest, winterfest2027Program, {
     ...validInput(),
@@ -103,7 +103,7 @@ test("email must be an @nitj.ac.in institute address", () => {
 });
 
 test("rejects excluded domains, empty domains, extra fields, and honeypot", () => {
-  for (const excluded of ["wit", "ui", "creatives"]) {
+  for (const excluded of ["wit", "creatives"]) {
     const result = prepareDomainRegistration(winterfest, winterfest2027Program, {
       ...validInput(),
       domains: [excluded],
