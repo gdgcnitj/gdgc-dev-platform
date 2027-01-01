@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { submitDomainRegistration } from "@/app/events/[id]/register/actions";
 import { DepartmentIcon } from "@/components/inductions/department-icon";
@@ -98,6 +98,14 @@ export function DomainRegistrationForm({
   }>();
   const heading = useRef<HTMLHeadingElement>(null);
 
+  // The confirmation replaces a much longer form, so go straight to it once it
+  // is on the page. Otherwise phones can stay at the footer.
+  useEffect(() => {
+    if (!receipt) return;
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [receipt]);
+
   const remaining = useInductionDeadline(closesAt);
   const expired = closedByServer || remaining?.totalSeconds === 0;
   const allowedIds = domains
@@ -185,7 +193,6 @@ export function DomainRegistrationForm({
       domains: result.domains,
       alreadyRegistered: result.alreadyRegistered,
     });
-    requestAnimationFrame(() => heading.current?.focus());
   }
 
   function formatDomainNames(ids: readonly DepartmentId[]) {
